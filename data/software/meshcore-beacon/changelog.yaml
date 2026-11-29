@@ -1,7 +1,74 @@
 source: github
 repo: MeshCore-Beacon/beacon-server
-updatedAt: '2026-11-28T18:00:19.668Z'
+updatedAt: '2026-11-29T16:48:15.737Z'
 releases:
+  - version: v2.3.1
+    name: v2.3.1
+    datetime: '2026-11-29T16:25:50Z'
+    url: https://github.com/MeshCore-Beacon/beacon-server/releases/tag/v2.3.1
+    prerelease: false
+    notes: >-
+      # Beacon Server 2.3.1
+
+
+      Pair this release with [Beacon Web
+      2.3.1](https://github.com/MeshCore-Beacon/beacon-web/releases/tag/v2.3.1) and BEACON Mobile
+      2.3.1. Client floors are unchanged: server 2.3.1 still works with Beacon Web 2.3.0 and BEACON
+      Mobile 2.3.0.
+
+
+      Migrations 090 to 094 run on start and are quick: small columns, new empty tables and one
+      partial index. See [Upgrading to 2.3.1 from
+      2.3.0](https://github.com/MeshCore-Beacon/beacon-docs/blob/main/docs/upgrading.md#upgrading-to-231-from-230).
+
+
+      ## Breaking: `accounts.public_url` is removed
+
+      The server now builds its public address from the environment: `https://` plus `WEB_DOMAIN`,
+      or plus `DOMAIN` when `WEB_DOMAIN` is not set. The Docker stacks already set `DOMAIN`, so most
+      installs need nothing. A leftover `public_url` is ignored and logs a warning. With accounts on
+      and no `DOMAIN`, startup stops with an error naming it. If your `public_url` named a different
+      host, set `WEB_DOMAIN` to it before upgrading, or mailed links change host.
+
+
+      ## New
+
+      - **Source brokers.** Packet detail lists every broker a packet arrived through (`brokers`),
+      and `GET /brokers/sources` lists the brokers observers were seen on. This works on every
+      server, using the names of its broker connections.
+
+      - **Rebroadcasters.** `MQTT_BROKER_n_REBROADCAST=true` marks a broker that forwards from other
+      MeshCore brokers and tags each message with its source. Beacon connects to it with MQTT 5 and
+      shows the real source broker names. Most deployments connect straight to their brokers and
+      will not use this; it is mainly for MeshMapper, which reads many brokers through one
+      rebroadcaster.
+
+      - **Broker names.** `MQTT_BROKER_n_NAME` gives a broker connection a name to show instead of
+      `mqtt1` or `mqtt2`.
+
+      - **Signed claims and readings.** A polling claim or reading that carries a signature is
+      verified with the observer's key and dropped when it is wrong. The reply RSSI the firmware now
+      sends is stored, and the poller view returns each repeater's `latestReadingRssi` and
+      `latestReadingSigned`.
+
+      - **Foreign observers.** `polling.foreign_claims: check` tells this server's own polling
+      observers from ones that follow another server. Foreign observers are never a poller or
+      standby and get no requests; their readings are stored and marked. They are still tagged a
+      poller (`isPoller`, with `isForeignPoller`). Off by default.
+
+      - **Per-radio slot limit.** A claim's `max_slots` and `poll_interval` are stored, and an
+      observer's slot limit follows what it reports, 8 when it reports none.
+
+      - **Mail.** `mail.tls_skip_verify: true` sends mail through a server whose certificate cannot
+      be verified, such as a self-signed one. Off by default.
+
+      - Asking for telemetry on a repeater a foreign observer already checks needs
+      `acknowledgeForeign`, and answers `409 foreign_poller` without it.
+
+
+      ## Fixes
+
+      - A telemetry request's status change now updates its `updatedAt`.
   - version: v2.3.0
     name: v2.3.0
     datetime: '2026-11-28T16:04:31Z'
@@ -492,9 +559,3 @@ releases:
     url: https://github.com/MeshCore-Beacon/beacon-server/releases/tag/v1.2.0
     prerelease: false
     notes: "### New features\r\n\r\n**CORS support**\r\n- Configurable CORS headers for cross-origin frontend deployments\r\n\r\n**Node type breakdown**\r\n- New `GET /api/v1/stats/node-types` endpoint returning node counts by type (companion, repeater, room server, sensor)\r\n- Supports the same multi-IATA and region filtering as all other stats endpoints\r\n\r\n**Multi-IATA and region filtering on stats endpoints**\r\n- All `/stats/*` endpoints now accept `iatas`, `iata`, `regionId`, and `region` query params\r\n- Previously only a single exact-match IATA was supported\r\n- Top nodes chart now returns data correctly in the default all-regions view\r\n\r\n### Bug fixes\r\n\r\n**Observer telemetry**\r\n- Timestamps were being returned in seconds instead of milliseconds — now consistent with the rest of the API\r\n- Bucketed telemetry (`6h`, `24h` intervals) was grouping by hour-of-day rather than by time window, causing incorrect bucket boundaries and near-zero deltas in the 30-day view\r\n- Running total fields (`airtime_tx_pct`, `airtime_rx_pct`, `receive_errors`) were being averaged across buckets instead of computing the delta — now correctly returns increase per bucket\r\n\r\n### Maintenance\r\n\r\n- Removed unused queries\r\n- Updated dependencies (SHOULDERS.md)\r\n- CodeQL security scanning via GitHub integration\r\n\r\n**Full Changelog**: https://github.com/MeshCore-Beacon/beacon-server/compare/v1.1.0...v1.2.0"
-  - version: v1.1.0
-    name: v1.1.0 Redis!
-    datetime: '2026-06-09T21:15:15Z'
-    url: https://github.com/MeshCore-Beacon/beacon-server/releases/tag/v1.1.0
-    prerelease: false
-    notes: "## v1.1.0 — Redis caching layer\r\n\r\nThis release adds an optional Redis-backed caching layer that reduces redundant\r\nPostgreSQL reads for read-heavy, slow-changing endpoints.\r\n\r\n### What's new\r\n\r\n- **Redis cache layer** (`internal/cache`) — a `CachedReader` wraps the database\r\n  store and transparently caches responses using a generic `getOrSet` helper with\r\n  graceful degradation. If Redis is unavailable, all reads fall through to\r\n  PostgreSQL with no impact on availability.\r\n- **Explicit cache invalidation** — node and observer cache entries are\r\n  invalidated immediately on upsert from the ingest path, keeping detail\r\n  responses accurate despite caching.\r\n- **TTL-based expiry** for stats and reference data, with a per-category\r\n  override system and a global fallback. Defaults to 1h, aligned with the\r\n  materialized view refresh cycle.\r\n- **Fully optional** — set `REDIS_ADDR` to enable. Unset, Beacon behaves\r\n  exactly as before.\r\n\r\n### Configuration\r\n\r\nAdd to `.env`:\r\n```env\r\nREDIS_ADDR=localhost:6379\r\nREDIS_PASSWORD=\r\nREDIS_DB=0\r\n```\r\n\r\nAdd to `config.yaml` (all optional, defaults to 1h):\r\n```yaml\r\ncache:\r\n  ttl: \"1h\"\r\n  ttls:\r\n    stats: \"1h\"\r\n    reference: \"1h\"\r\n    nodes: \"1h\"\r\n    observers: \"1h\"\r\n```"
