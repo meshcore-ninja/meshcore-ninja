@@ -1,7 +1,71 @@
 source: github
 repo: MeshCore-Beacon/beacon-server
-updatedAt: '2026-11-29T16:48:15.737Z'
+updatedAt: '2026-11-29T23:47:57.130Z'
 releases:
+  - version: v2.3.3
+    name: v2.3.3
+    datetime: '2026-11-29T23:29:33Z'
+    url: https://github.com/MeshCore-Beacon/beacon-server/releases/tag/v2.3.3
+    prerelease: false
+    notes: >-
+      # Beacon Server 2.3.3
+
+
+      Pair this release with [Beacon Web
+      2.3.2](https://github.com/MeshCore-Beacon/beacon-web/releases/tag/v2.3.2). Client floors are
+      unchanged: older web and app builds keep working.
+
+
+      Migration 095 runs on start and adds one small partial index on `repeater_readings`. No config
+      changes. See [Upgrading to 2.3.3 from
+      2.3.2](https://github.com/MeshCore-Beacon/beacon-docs/blob/main/docs/upgrading.md#upgrading-to-233-from-232).
+
+
+      ## New
+
+      - **Local pollers.** An observer that sends telemetry readings and no claim, as the observer
+      firmware's local mode does, is now tagged a poller. Its node has `isPoller` and the new
+      `isLocalPoller` while it has no stored claim and one of its readings arrived in the last 24
+      hours. When a claim arrives from it, it becomes one of the server's own pollers or a foreign
+      one instead.
+
+      - **Poller view for a local poller.** `GET /nodes/{nodeId}/poller` returns a `null` claim and
+      lists the repeaters the observer sent readings for in the last 24 hours, newest first, up to
+      32, each with its latest reading time, reply RSSI and whether it was signed.
+
+      - The `poller` filter of `GET /nodes` and the `isPoller` flag on live node updates count local
+      pollers.
+
+
+      This only applies with `polling.foreign_claims: check`, because a reading with no claim behind
+      it is only stored then.
+  - version: v2.3.2
+    name: v2.3.2
+    datetime: '2026-11-29T18:54:31Z'
+    url: https://github.com/MeshCore-Beacon/beacon-server/releases/tag/v2.3.2
+    prerelease: false
+    notes: >-
+      # Beacon Server 2.3.2
+
+
+      A fix release for servers that read a rebroadcaster. If you do not set
+      `MQTT_BROKER_n_REBROADCAST`, nothing changes for you.
+
+
+      No migrations, no config changes and no API changes. Beacon Web and BEACON Mobile stay on
+      2.3.1, and client floors are unchanged.
+
+
+      ## Fixes
+
+      - **Rebroadcaster connections over `ws://` and `wss://` now work with mosquitto 2.1.** With
+      `MQTT_BROKER_n_REBROADCAST=true`, Beacon connected with MQTT 5, then the broker closed the
+      connection as a malformed packet on subscribe, every 5 seconds, and nothing was ingested.
+      Beacon was sending one MQTT packet as several websocket frames. Each packet now goes out as
+      one frame. Plain TCP connections (`mqtt://`, `mqtts://`) were not affected.
+
+      - The websocket dial for that connection now gives up after the 15 second connect timeout
+      instead of waiting forever on a server that accepts the connection and never answers.
   - version: v2.3.1
     name: v2.3.1
     datetime: '2026-11-29T16:25:50Z'
@@ -547,15 +611,3 @@ releases:
     url: https://github.com/MeshCore-Beacon/beacon-server/releases/tag/v1.3.1
     prerelease: false
     notes: "### Traces & Pings\r\nSingle-hop traces are now classified as pings and tagged accordingly. The `/traces` list response now includes the path and SNR values from the most complete observation of each trace, making it possible to assess signal quality and hop progression at a glance without opening the detail view. A new `type` query parameter allows filtering traces by `TRACE` or `PING`.\r\n\r\n### Routes\r\nSingle-hop routes are no longer stored — direct links are already captured by neighbor relationships, making them redundant.\r\n\r\n### Nodes\r\n`knownNeighborCount` added to node summaries, and `publicKey` added to node neighbor responses.\r\n\r\n### Database Migrations\r\nMigrations are now embedded in the binary and applied automatically on startup, removing the dependency on external tooling or container entrypoints. Existing deployments will bootstrap cleanly on first run.\r\n\r\n**Full Changelog**: https://github.com/MeshCore-Beacon/beacon-server/compare/v1.3.0...v1.3.1"
-  - version: v1.2.1
-    name: 'BUGFIX: v1.2.1'
-    datetime: '2026-06-10T20:49:35Z'
-    url: https://github.com/MeshCore-Beacon/beacon-server/releases/tag/v1.2.1
-    prerelease: false
-    notes: Just a silly bug in a query for radio preset stats.
-  - version: v1.2.0
-    name: v1.2.0
-    datetime: '2026-06-10T20:23:22Z'
-    url: https://github.com/MeshCore-Beacon/beacon-server/releases/tag/v1.2.0
-    prerelease: false
-    notes: "### New features\r\n\r\n**CORS support**\r\n- Configurable CORS headers for cross-origin frontend deployments\r\n\r\n**Node type breakdown**\r\n- New `GET /api/v1/stats/node-types` endpoint returning node counts by type (companion, repeater, room server, sensor)\r\n- Supports the same multi-IATA and region filtering as all other stats endpoints\r\n\r\n**Multi-IATA and region filtering on stats endpoints**\r\n- All `/stats/*` endpoints now accept `iatas`, `iata`, `regionId`, and `region` query params\r\n- Previously only a single exact-match IATA was supported\r\n- Top nodes chart now returns data correctly in the default all-regions view\r\n\r\n### Bug fixes\r\n\r\n**Observer telemetry**\r\n- Timestamps were being returned in seconds instead of milliseconds — now consistent with the rest of the API\r\n- Bucketed telemetry (`6h`, `24h` intervals) was grouping by hour-of-day rather than by time window, causing incorrect bucket boundaries and near-zero deltas in the 30-day view\r\n- Running total fields (`airtime_tx_pct`, `airtime_rx_pct`, `receive_errors`) were being averaged across buckets instead of computing the delta — now correctly returns increase per bucket\r\n\r\n### Maintenance\r\n\r\n- Removed unused queries\r\n- Updated dependencies (SHOULDERS.md)\r\n- CodeQL security scanning via GitHub integration\r\n\r\n**Full Changelog**: https://github.com/MeshCore-Beacon/beacon-server/compare/v1.1.0...v1.2.0"
