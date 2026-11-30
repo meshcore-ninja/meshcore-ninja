@@ -1,7 +1,37 @@
 source: github
 repo: smikme/meshapp
-updatedAt: '2026-11-18T21:44:18.137Z'
+updatedAt: '2026-11-30T20:56:26.635Z'
 releases:
+  - version: v2.4.2-unstable.34
+    name: MeshApp v2.4.2-unstable.34
+    datetime: '2026-11-30T20:30:19Z'
+    url: https://github.com/smikme/meshapp/releases/tag/v2.4.2-unstable.34
+    prerelease: true
+    notes: >-
+      ## What's Changed
+
+      * Replace authenticated direct RPC sessions on reconnect by @smikme in
+      https://github.com/smikme/meshapp/pull/42
+
+
+
+      **Full Changelog**:
+      https://github.com/smikme/meshapp/compare/v2.4.2-unstable.33...v2.4.2-unstable.34
+  - version: v2.4.2-unstable.33
+    name: MeshApp v2.4.2-unstable.33
+    datetime: '2026-11-30T16:07:45Z'
+    url: https://github.com/smikme/meshapp/releases/tag/v2.4.2-unstable.33
+    prerelease: true
+    notes: >-
+      ## What's Changed
+
+      * Add diagnostics for occupied direct RPC sessions by @smikme in
+      https://github.com/smikme/meshapp/pull/41
+
+
+
+      **Full Changelog**:
+      https://github.com/smikme/meshapp/compare/v2.4.2-unstable.32...v2.4.2-unstable.33
   - version: v2.4.2-unstable.32
     name: MeshApp v2.4.2-unstable.32
     datetime: '2026-11-18T18:55:54Z'
@@ -230,15 +260,3 @@ releases:
     url: https://github.com/smikme/meshapp/releases/tag/v2.3.3
     prerelease: false
     notes: '- BLE Logs fix on windows'
-  - version: v2.3.1
-    name: MeshApp v2.3.1
-    datetime: '2026-07-04T12:38:57Z'
-    url: https://github.com/smikme/meshapp/releases/tag/v2.3.1
-    prerelease: false
-    notes: "- PacketMonitorWindow filters fix\r\n- RPC Documents update"
-  - version: v2.3.0
-    name: MeshApp v2.3.0
-    datetime: '2026-07-03T09:33:33Z'
-    url: https://github.com/smikme/meshapp/releases/tag/v2.3.0
-    prerelease: false
-    notes: "## New\r\n\r\n- Added remote access to MeshApp: the app can now be used through RPC, including remote host and standalone RPC server modes.\r\n- Remote mode now supports chats, nodes, settings, map, telemetry, LoRa monitoring, and traceroute.\r\n- Added MQTT filters to make it easier to show only the traffic you need.\r\n- MQTT traffic monitoring can now decrypt packets.\r\n- Added a Windows launcher and a separate helper process for BLE.\r\n- Expanded Lua scripting with chat reactions and tools for marking nodes as favorite or ignored.\r\n\r\n## Improved\r\n\r\n- Chat is more comfortable to use: the chat window now resizes more smoothly.\r\n- Chat history and direct message handling were improved.\r\n- Replies now work better when a user name contains emoji.\r\n- Nodes, settings, connections, map, and telemetry screens work better in both local and remote modes.\r\n- Signal reception quality calculation was improved.\r\n- Lua API and RPC documentation was updated.\r\n\r\n## Fixed\r\n\r\n- Fixed a possible memory leak in packet monitoring, chat, and logs.\r\n- Fixed macOS notifications.\r\n- Fixed the new message indicator.\r\n- Fixed direct message deletion so related saved data is removed correctly.\r\n- Fixed several Windows BLE issues, including device name handling and discovery quality.\r\n- Fixed the size of the dropdown in MQTT downlink filter settings.\r\n- Fixed smaller issues in the settings screen and multi-node selection."
