@@ -1,7 +1,13 @@
 source: github
 repo: meshcore-dev/meshcore-cli
-updatedAt: '2026-11-11T21:06:57.899Z'
+updatedAt: '2026-11-30T06:55:26.635Z'
 releases:
+  - version: v1.6.11
+    name: v1.6.11
+    datetime: '2026-11-30T00:28:56Z'
+    url: https://github.com/meshcore-dev/meshcore-cli/releases/tag/v1.6.11
+    prerelease: false
+    notes: "Support for push telemetry\r\n* `sub_telemetry`\r\n* `unsub_telemetry`\r\n* `add_handle telemetry ...`\r\n\r\n**Full Changelog**: https://github.com/meshcore-dev/meshcore-cli/compare/v1.6.10...v1.6.11"
   - version: v1.6.10
     name: v1.6.10
     datetime: '2026-11-11T19:06:19Z'
@@ -116,9 +122,3 @@ releases:
     url: https://github.com/meshcore-dev/meshcore-cli/releases/tag/v1.2.0
     prerelease: false
     notes: "There has been some major improvements in latest 1.1.x versions and I think it's time for 1.2\r\n\r\nNewest features:\r\n* channel support\r\n* enhanced login (prompts for login in chat mode and saves password, can be forget using `fp`\r\n* BLE cx issues fixes (and no more ugly stacktrace but a retry instead)\r\n* traces support (can also do trace without param for a contact, in this case path to the contact is used)"
-  - version: v1.1.0
-    name: v1.1.0
-    datetime: '2025-07-13T15:21:52Z'
-    url: https://github.com/meshcore-dev/meshcore-cli/releases/tag/v1.1.0
-    prerelease: false
-    notes: "Decided to draft 1.1 with the upcoming of sensor nodes, this one should evolve a lot but 1.1 is the one with sensors support ...\r\n\r\nMain improvements in 1.1 are :\r\n* better connection handling\r\n* better contact management (there is now a pending list when manual_add_contacts is set to True)\r\n* initial support for sensors\r\n* possibility to display incoming adverts and path changes\r\n\r\nAnd some improvements that were in 1.0.x branch but not advertised\r\n* `get fstats` command\r\n* get/set chanel information"

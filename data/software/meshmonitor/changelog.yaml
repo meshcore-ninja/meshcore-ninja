@@ -1,7 +1,141 @@
 source: github
 repo: Yeraze/meshmonitor
-updatedAt: '2026-11-26T22:52:22.670Z'
+updatedAt: '2026-11-30T06:55:37.980Z'
 releases:
+  - version: v4.18.1-rc10
+    name: v4.18.1-rc10
+    datetime: '2026-11-30T00:03:09Z'
+    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.1-rc10
+    prerelease: true
+    notes: >-
+      # MeshMonitor v4.18.1-rc10
+
+
+      > [!WARNING]
+
+      > This is a **pre-release** for testing. It may contain bugs. Use it on non-critical installs
+      and report issues on GitHub.
+
+
+      ## Summary
+
+
+      Meshtastic and MeshCore chat can now show MCOimg IM3/IM4 images. You can insert them from the
+      composer, and previews and notifications show them as a label. Walkabout can take position
+      fixes from a GPS attached to the MeshMonitor host, through gpsd or a serial NMEA device. Each
+      source has its own admin-only setting for this. MeshCore nodes can be given a battery
+      chemistry, so MeshMonitor shows an estimated battery percent from voltage. Each Telemetry
+      Dashboard panel now opens a detail view with its own time range and drag-to-zoom. The Add
+      Widget dialog has a node picker and can request telemetry when you add a widget. Fixes:
+      Android keeps one chat for DMs relayed through a Virtual Node, and node notes no longer vanish
+      on reload or on other devices.
+
+
+      ## Features
+
+      - feat(walkabout): host GPS position source via gpsd or serial NMEA (#6604) — #6607
+
+      - feat(battery): per-node battery chemistry and estimated battery percent (#6600) — #6603
+
+      - feat(dashboard): Add Widget node picker with optional telemetry query (#6599) — #6602
+
+      - feat(telemetry): per-panel detail modal with own range and drag-to-zoom (#6598) — #6601
+
+      - feat(mco-image): render MCOimg IM3 images in chat (#6586, phase 1) — #6587
+
+      - feat(mco-image): render MCOimg IM4 images with captions (#6586, phase 2) — #6589
+
+      - feat(mco-image): insert IM3/IM4 images from the composer (#6586, phase 3) — #6590
+
+      - feat(mco-image): show image messages as a label in previews and notifications — #6597
+
+
+      ## Bug Fixes
+
+      - fix(virtual-node): mark mirrored client DM pki_encrypted so Android keeps one chat (#6595) —
+      #6596
+
+      - fix(nodes): node notes vanish on reload and on other devices (#3921) — #6591
+
+
+      ## Tests / CI
+
+      - test(mco-image): allow 5 s for the lazy codec chunk in render tests — #6593
+
+      - chore: bump version to 4.18.1-rc10 — #6608
+
+
+      ## Translations
+
+      - Translations update from Hosted Weblate — #6567
+
+
+      ## Issues Resolved
+
+      - #6604 Walkabout: host GPS position source (gpsd / serial NMEA)
+
+      - #6600 MeshCore: per-node battery chemistry setting to show estimated battery percent from
+      voltage
+
+      - #6599 Add Widget: node picker for telemetry widgets, with optional telemetry query
+
+      - #6598 Telemetry Dashboard: per-panel detail view with finer time resolution
+
+      - #6595 Messages show as separate sent/received chats on Android when using a VN
+
+      - #6592 MCOimg: show im3:/im4: images outside the chat stream
+
+      - #6586 IM3 and IM4 images in Meshtastic and MeshCore chat
+
+      - #3921 Node notes vanish on reload and on other devices
+
+
+      ## New Contributors
+
+      - Thanks to @ljis120301 for their first contribution in #6591!
+
+
+      ## Upgrade Notes
+
+      Adds two database migrations (252: battery chemistry overrides; 253:
+      `coverage_walkabout_sessions.positionSource`). They run on startup and needs no action. Host
+      GPS on Docker needs the gpsd host to be reachable from the container, or the serial device
+      passed through.
+
+
+      **Full Changelog**: https://github.com/Yeraze/meshmonitor/compare/v4.18.1-rc9...v4.18.1-rc10
+
+
+      ## 🚀 MeshMonitor v4.18.1-rc10
+
+
+      ### 📦 Installation
+
+
+      **Docker (recommended):**
+
+      ```bash
+
+      docker run -d \
+        --name meshmonitor \
+        -p 8080:3001 \
+        -v meshmonitor-data:/data \
+        ghcr.io/Yeraze/meshmonitor:4.18.1-rc10
+      ```
+
+
+      ### 🧪 Testing
+
+      ✅ All tests passed
+
+      ✅ TypeScript checks passed
+
+      ✅ Docker images built for linux/amd64, linux/arm64, linux/arm/v7
+
+
+      ### 📋 Changes
+
+      See commit history for detailed changes.
   - version: v4.18.1-rc9
     name: v4.18.1-rc9
     datetime: '2026-11-26T21:28:44Z'
@@ -2204,125 +2338,3 @@ releases:
       - **Automation:** airtime-cutoff
 
       …
-  - version: v4.17.2-rc8
-    name: v4.17.2-rc8
-    datetime: '2026-11-02T18:16:00Z'
-    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.17.2-rc8
-    prerelease: true
-    notes: >-
-      # MeshMonitor v4.17.2-rc8
-
-
-      > ⚠️ **Pre-release (release candidate).** For testing only — do not point a production
-      deployment at this build. Please report anything that looks off.
-
-
-      This eighth release candidate for 4.17.2 adds a few MeshCore and Reticulum conveniences on top
-      of the security and reliability work from the earlier RCs. MeshCore repeaters get a one-click
-      **discover.neighbors** button in Remote Admin (repeater-only, receive-only gated). The
-      Automation Engine can now **send and reply over Reticulum (LXMF)**, including replying to the
-      triggering message, with clear skips where a send doesn't apply. A **TX-safety regression is
-      fixed**: a receive-only radio no longer reads as transmit-enabled after a reconnect, so a LoRa
-      save can't silently re-enable TX. Proxy-signed-in users are now recognized on the very first
-      auth-status request. MeshCore no longer crashes on room posts arriving from serial or TCP
-      radios. Reticulum also gains an RNode interface-status panel, a position-free Connections
-      topology view, a Pin sidebar control, and the Unified map can now colour node markers by
-      source. Rounded out with the usual translation and dependency updates (including croner 11).
-
-
-      ## Features
-
-      - **MeshCore:** `discover.neighbors` quick-action button in Remote Admin for repeaters (#6146,
-      closes #3351)
-
-      - **Reticulum:** send and reply over Reticulum (LXMF) from the Automation Engine (#6145,
-      closes #6143)
-
-      - **Reticulum:** RNode interface status on the Info page + battery/Ch/Air in the header
-      (#6131, closes #6120)
-
-      - **Reticulum:** position-free Connections topology view on the Map page (#6130, closes #6119)
-
-      - **Reticulum:** Pin sidebar control in the main nav (#6126, closes #6118)
-
-      - **Map:** colour node markers by source on the Unified / Map Analysis map (#6129, closes
-      #6125)
-
-
-      ## Bug Fixes
-
-      - **meshtastic:** default `lora.txEnabled` to false when a device config omits it — fixes a
-      receive-only radio reading as TX-enabled and a LoRa save re-enabling TX (#6144, closes #6142)
-
-      - **auth:** recognize proxy-signed-in users on the first `/auth/status` request (#6031)
-
-      - **meshcore:** stop crashing on room posts delivered from serial and TCP radios (#6122)
-
-      - **messages:** unread DMs sort to top of the conversation dropdown, stable while open; fixes
-      iOS scroll jump (#6128, closes #6115, #6116)
-
-      - **meshcore:** channel auto-scroll to new messages + scroll expanded repeater list into view
-      (#6127, closes #6124)
-
-
-      ## Docs
-
-      - Blog post previewing the 4.17.2 security hardening and reliability fixes (#6117)
-
-
-      ## Dependencies
-
-      - croner 10 → 11 (#6141), react-i18next (#6139), lucide-react (#6138), maplibre-gl (#6137),
-      @tanstack/react-query (#6135) + devtools (#6140), rollup platform binaries (#6134, #6136),
-      @types/node (#6132), production-dependencies group — 8 updates (#6133)
-
-
-      ## Translations
-
-      - Hosted Weblate update (#6020)
-
-
-      ## Issues Resolved
-
-      #3351, #6143, #6142, #6125, #6124, #6120, #6119, #6118, #6116, #6115
-
-
-      ## Contributors
-
-      Thanks to external contributors this cycle: @enricolorenzoni59 (first contribution — #6122)
-      and @geirgp (#6031).
-
-
-      **Full changelog:** https://github.com/Yeraze/meshmonitor/compare/v4.17.2-rc7...v4.17.2-rc8
-
-
-      ## 🚀 MeshMonitor v4.17.2-rc8
-
-
-      ### 📦 Installation
-
-
-      **Docker (recommended):**
-
-      ```bash
-
-      docker run -d \
-        --name meshmonitor \
-        -p 8080:3001 \
-        -v meshmonitor-data:/data \
-        ghcr.io/Yeraze/meshmonitor:4.17.2-rc8
-      ```
-
-
-      ### 🧪 Testing
-
-      ✅ All tests passed
-
-      ✅ TypeScript checks passed
-
-      ✅ Docker images built for linux/amd64, linux/arm64, linux/arm/v7
-
-
-      ### 📋 Changes
-
-      See commit history for detailed changes.
