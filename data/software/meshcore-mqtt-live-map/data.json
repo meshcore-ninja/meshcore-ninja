@@ -5,15 +5,15 @@
     "githubForks": 23,
     "githubWatchers": 3,
     "githubOpenIssues": 0,
-    "githubContributors": 11,
+    "githubContributors": 13,
     "releaseDownloads": 0,
     "latestReleaseDownloads": 0,
-    "lastChecked": "2026-11-30"
+    "lastChecked": "2026-12-01"
   },
   "verification": {
     "sourceAvailable": true,
     "releasesAvailable": true,
     "ciBuilds": true,
-    "lastChecked": "2026-11-30"
+    "lastChecked": "2026-12-01"
   }
 }
