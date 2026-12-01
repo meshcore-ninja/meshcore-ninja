@@ -1,7 +1,116 @@
 source: github
 repo: Yeraze/meshmonitor
-updatedAt: '2026-11-30T06:55:37.980Z'
+updatedAt: '2026-12-01T10:28:40.891Z'
 releases:
+  - version: v4.18.1
+    name: v4.18.1
+    datetime: '2026-12-01T01:50:53Z'
+    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.1
+    prerelease: false
+    notes: >-
+      # MeshMonitor v4.18.1
+
+
+      ## Summary
+
+
+      v4.18.1 rolls up ten release candidates of work since v4.18.0. Unified Messages can now send:
+      a composer, replies, tapbacks and delivery status, with a rate limit, a send audit and a
+      per-user sender list. Walkabout coverage arrives: capture phone or host GPS (gpsd / serial
+      NMEA) positions, view coverage on an H3 hex map with per-source SNR bands, and import or
+      export sessions and Coverage Report CSV/GeoJSON. MCOimg IM3/IM4 images now render in chat and
+      can be inserted from the composer on both Meshtastic and MeshCore. Solar monitoring is rebuilt
+      per node on Open-Meteo sunlight and cloud cover, and telemetry charts can show each node's own
+      time zone. MeshCore gains Auto Resend until the required repeaters hear a message, a queue for
+      manual actions that waits for the next RF slot, guided `start ota` for repeaters and room
+      servers, room-post clearing and re-sync, and per-node battery chemistry for an estimated
+      battery percent. A new read-only Firmware Status report checks MeshCore releases, with a
+      per-source release channel. The Telemetry Dashboard gets a per-panel detail view with
+      drag-to-zoom and a node picker for new widgets, and automations gain AI channel summaries,
+      with a ready-made AI Conversation Summary template in the gallery. Several scheduler bugs
+      where a settings save re-timed or disabled Auto Traceroute, Time Sync, remote admin scans, key
+      repair and LocalStats are fixed. The LXC template is smaller, and `meshmonitor-update` can
+      install a pre-built runtime and never leaves the app down.
+
+
+      ## Upgrade Notes
+
+
+      - **Anonymous sending is now opt-in (#6502).** If you gave the `anonymous` account
+      channel/messages write grants so visitors could send, turn on **Settings → Public instance →
+      Allow anonymous sending** after upgrading; until then those sends get 401.
+
+      - **forecast.solar is removed (#6555).** Solar estimates now come from Open-Meteo per node;
+      review the new Open-Meteo settings. See the blog post from #6561 for details.
+
+      - **Helm chart default node IP is now empty (#6467).** Set `meshtasticNodeIp` (or configure
+      sources in the UI) if you relied on the old placeholder.
+
+
+      ## Features
+
+
+      - Unified Messages send groundwork: rate limit, send audit, sender list (#3045 P1) #6492
+
+      - Send composer on Unified Messages (#3045 P2) #6494
+
+      - Reply, tapback and delivery status on Unified Messages (#3045 P3) #6496
+
+      - Walkabout capture and storage (#5891 P1) #6570
+
+      - Walkabout H3 hex map (#5891 P2) #6572
+
+      - Import Coverage Report CSV/GeoJSON (#5891 P3) #6574
+
+      - Repeaters only chip on all map panels (#5891 P4) #6576
+
+      - Per-source SNR bands for the walkabout hex map #6580
+
+      - Export and import walkabout sessions #6581
+
+      - Walkabout host GPS position source via gpsd or serial NMEA #6607
+
+      - MCOimg: render IM3 images in chat #6587
+
+      - MCOimg: render IM4 images with captions #6589
+
+      - MCOimg: insert IM3/IM4 images from the composer #6590
+
+      - MCOimg: show image messages as a label in previews and notifications #6597
+
+      - Per-node Open-Meteo sunlight + cloud cover backend #6554
+
+      - Open-Meteo settings, per-node chart overlay and Analysis report; remove forecast.solar #6555
+
+      - Per-node time zone for telemetry charts #6556
+
+      - Node time zone on Unified Telemetry, packet-rate, transport and trace SNR charts #6560
+
+      - Telemetry per-panel detail modal with own range and drag-to-zoom #6601
+
+      - Dashboard Add Widget node picker with optional telemetry query #6602
+
+      - Per-node battery chemistry and estimated battery percent #6603
+
+      - AI channel summaries automation step #6584
+
+      - AI Conversation Summary template in the Automation Template Gallery #6622
+
+      - Automation Engine honors the per-source airtime cutoff #6476
+
+      - Point built-in automations at the Automation Engine #6475
+
+      - Script Secrets store for user-script API keys #6477
+
+      - MeshCore: Auto Resend until the required repeaters hear it #6488
+
+      - MeshCore: manual actions queue for the next RF slot with a countdown #6497
+
+      - MeshCore: clear stored room posts and re-sync #6582
+
+      - MeshCore: show last-hop SNR/RSSI in 
+
+      …
   - version: v4.18.1-rc10
     name: v4.18.1-rc10
     datetime: '2026-11-30T00:03:09Z'
@@ -2232,109 +2341,3 @@ releases:
       ### 📋 Changes
 
       See commit history for detailed changes.
-  - version: v4.17.2
-    name: v4.17.2
-    datetime: '2026-11-03T21:58:32Z'
-    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.17.2
-    prerelease: false
-    notes: >-
-      # MeshMonitor v4.17.2
-
-
-      MeshMonitor 4.17.2 is a large reliability-and-security release that promotes the 4.17.2 RC
-      series (rc1–rc8) plus a handful of follow-ups. The headline is a full security-hardening pass
-      (findings C1–C9 and more): script-engine RCE holes closed, remote argv-injection via OTA node
-      names blocked, SSRF holes closed with admin-gated global settings, a nonce-based CSP that
-      drops `unsafe-inline`/`unsafe-eval`, channel-PSK and backup authorization tightened,
-      per-source authorization enforced on automation run-now, and stored-XSS escaped in map popups.
-      It adds first-class **Reticulum (LXMF)** support — automation send/reply, an RNode
-      interface-status panel, a position-free Connections topology view, a Pin sidebar control, and
-      persisted announce. MeshCore gains Rooms sort/custom-order, a `discover.neighbors` repeater
-      button, a ducting overlay, receipt-time message ordering, and a room-post crash fix.
-      Meshtastic gains a free-form remote-admin CLI console, `DeviceMetadata.ble_address`
-      decode/display, an `add_contact`-before-`set_favorite_node` fix for remote favorites, a
-      receive-only TX-safety fix, and first-request proxy auth. The map picks up live packet
-      traffic, per-source and per-role markers, and a unified Map tab, alongside a 13-PR performance
-      sweep (delta polls, socket coalescing, on-demand bundle loading, response compression).
-      Rounded out with dependency updates (including croner 11) and translations.
-
-
-      ## Security
-
-      - Close script-engine RCE holes — C1 (#6089)
-
-      - Prevent remote argv injection via OTA node names in script runner (#6090)
-
-      - Nonce-based CSP; drop `unsafe-inline`/`unsafe-eval` from `script-src` (#6092)
-
-      - Close SSRF holes and admin-gate global settings — C7 (#6098)
-
-      - Harden auth/session/DB surfaces — C9 (#6097)
-
-      - Enforce per-source authz on automation run-now — C8/AUTHZ-07 (#6095)
-
-      - Gate channel PSK exposure + channel-db ownership — C4 (#6093)
-
-      - Confine backup file paths and tighten backup authz — C3 (#6094)
-
-      - Gate per-source forwarding toggle on automation enable (#6096)
-
-      - Escape GeoJSON popup/tooltip HTML to kill stored XSS (#6065)
-
-      - Context-encode analytics values and admin-gate analytics settings (#6091)
-
-      - Validate API token before skipping CSRF (#6088)
-
-
-      ## Features
-
-      - **Reticulum:** send and reply over Reticulum (LXMF) from the Automation Engine (#6145)
-
-      - **Reticulum:** RNode interface status on the Info page + battery/Ch/Air header (#6131)
-
-      - **Reticulum:** position-free Connections topology view on the Map page (#6130)
-
-      - **Reticulum:** Pin sidebar control in the main nav (#6126)
-
-      - **Reticulum:** persisted LXMF display name, Announce now, periodic announce (#6013)
-
-      - **Virtual Node:** replay missed text messages when a client reconnects, so an Android app
-      that was backgrounded no longer shows a gap (#6171, closes #6160) — opt-in
-
-      - **Meshtastic:** free-form remote-admin CLI console (#6156)
-
-      - **Meshtastic:** decode and show `DeviceMetadata.ble_address` (#6158)
-
-      - **Meshtastic:** send `add_contact` before `set_favorite_node` so remote favorites stick
-      (#6155)
-
-      - **Meshtastic:** configurable default source (#6021)
-
-      - **MeshCore:** Rooms list sort dropdown + custom order, and click-to-deselect (#6152)
-
-      - **MeshCore:** `discover.neighbors` quick-action button for repeaters (#6146)
-
-      - **MeshCore:** ducting overlay on the per-source map (#5993)
-
-      - **MeshCore:** order DMs/channel messages by receipt time (#5994)
-
-      - **MeshCore:** purge non-favourite nodes from device config (#6110)
-
-      - **MeshCore:** clear Trace SNR history per contact (#5995)
-
-      - **MeshCore:** Auto Ping for Companion sources (#5962)
-
-      - **Map:** live packet traffic on the map (#5971)
-
-      - **Map:** colour node markers by source on the Unified map (#6129)
-
-      - **Map:** distinct markers and badges per node role (#6014)
-
-      - **Nav:** one Map tab across source types; MeshCore shows the map first on mobile (#5969)
-
-      - **Telemetry:** retry burst + cooldown for missed scheduled pulls (#6042); merge objective
-      telemetry across sources (#5966)
-
-      - **Automation:** airtime-cutoff
-
-      …
