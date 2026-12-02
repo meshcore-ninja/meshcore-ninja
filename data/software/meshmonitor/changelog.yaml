@@ -1,7 +1,118 @@
 source: github
 repo: Yeraze/meshmonitor
-updatedAt: '2026-12-01T10:28:40.891Z'
+updatedAt: '2026-12-02T10:22:20.518Z'
 releases:
+  - version: v4.18.2-rc1
+    name: v4.18.2-rc1
+    datetime: '2026-12-01T21:25:28Z'
+    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.2-rc1
+    prerelease: true
+    notes: >-
+      # MeshMonitor v4.18.2-rc1
+
+
+      > ⚠️ **Pre-release.** This is a release candidate for testing. Please report any problems
+      before it is promoted to a full release.
+
+
+      ## Summary
+
+
+      This first candidate after v4.18.1 adds an optional, read-only MCP server, so AI agents such
+      as Claude Desktop, Claude Code, Cursor and VS Code can read a mesh as the API token's user. It
+      is off by default: set `ENABLE_MCP_SERVER=true` to mount `/mcp`. The settings, configuration
+      and automation pages get a grouped sidebar section list on wide screens, and below 900px the
+      section list is now one row that scrolls sideways instead of several lines. Favoriting a node
+      now sends its role to the radio, so routers keep zero-hop for favorites. On stable 2.7
+      firmware, favoriting a node with no known key no longer erases the key the radio holds for it.
+      iOS Safari stops treating the message box as a first-name field. The MeshCore map's Features
+      panel now scrolls. The automation gallery gains an AI Conversation Summary template, and the
+      user-script gallery gains two scripts and lets you browse by author.
+
+
+      ## Features
+
+      - feat(mcp): read-only MCP server at /mcp (phase 1 of MCP_SERVER_PLAN) #6620 (@rancur)
+
+      - feat(ui): grouped sidebar section nav on wide screens #6628
+
+      - feat(automation): AI Conversation Summary template in the gallery #6622
+
+
+      ## Bug Fixes
+
+      - fix(meshtastic): send role in add_contact so favorites keep zero-hop #6451 (@joroses)
+
+      - fix(messages): stop iOS Safari treating the composer as a name field #6630
+
+      - fix(meshcore): let the map Features panel scroll inside the sidebar #6626
+
+
+      ## Documentation
+
+      - docs(gallery): add IPAWS Emergency Alerts user script #6627 (@maxhayim)
+
+      - docs(gallery): add National Airspace System Status user script #6624 (@maxhayim)
+
+      - docs(user-scripts): browse by author, link authors to GitHub, improve SEO #6625 (@maxhayim)
+
+
+      ## Chores
+
+      - chore: bump version to 4.18.2-rc1 #6631
+
+
+      ## Issues Resolved
+
+      - #6629 Message entry box treated as a first name field on iOS, breaking autocorrect
+
+      - #6623 MeshCore Map: Map controls (Features) panel does not scroll on desktop — items clipped
+
+
+      ## Thanks
+
+      Thanks to @rancur, @joroses and @maxhayim for their contributions to this release.
+
+
+      ## Upgrade Notes
+
+      No breaking changes. The MCP server stays off unless you set `ENABLE_MCP_SERVER=true`. It uses
+      your existing `mm_v1_` API tokens, and `RATE_LIMIT_MCP` (default 120/min) sets its rate limit.
+
+
+      **Full Changelog**: https://github.com/Yeraze/meshmonitor/compare/v4.18.1...v4.18.2-rc1
+
+
+      ## 🚀 MeshMonitor v4.18.2-rc1
+
+
+      ### 📦 Installation
+
+
+      **Docker (recommended):**
+
+      ```bash
+
+      docker run -d \
+        --name meshmonitor \
+        -p 8080:3001 \
+        -v meshmonitor-data:/data \
+        ghcr.io/Yeraze/meshmonitor:4.18.2-rc1
+      ```
+
+
+      ### 🧪 Testing
+
+      ✅ All tests passed
+
+      ✅ TypeScript checks passed
+
+      ✅ Docker images built for linux/amd64, linux/arm64, linux/arm/v7
+
+
+      ### 📋 Changes
+
+      See commit history for detailed changes.
   - version: v4.18.1
     name: v4.18.1
     datetime: '2026-12-01T01:50:53Z'
@@ -2231,101 +2342,6 @@ releases:
         -p 8080:3001 \
         -v meshmonitor-data:/data \
         ghcr.io/Yeraze/meshmonitor:4.17.3-rc2
-      ```
-
-
-      ### 🧪 Testing
-
-      ✅ All tests passed
-
-      ✅ TypeScript checks passed
-
-      ✅ Docker images built for linux/amd64, linux/arm64, linux/arm/v7
-
-
-      ### 📋 Changes
-
-      See commit history for detailed changes.
-  - version: v4.17.3-rc1
-    name: v4.17.3-rc1
-    datetime: '2026-11-04T19:00:48Z'
-    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.17.3-rc1
-    prerelease: true
-    notes: >-
-      # MeshMonitor v4.17.3-rc1
-
-
-      > ⚠️ **Pre-release (Release Candidate 1).** For testing ahead of the 4.17.3 official release.
-      Docker images are tagged `4.17.3-rc1` only — `:latest` is unchanged.
-
-
-      First release candidate for 4.17.3. It is a MeshCore-heavy cycle: virtual channels now decrypt
-      on Companion sources and show on the Channels page, DM and Room history survives busy-channel
-      traffic, a per-source Required Repeater gate controls when the resend button clears, and a new
-      MeshWars forwarder reports heard-repeater results to the territory game. Meshtastic/config
-      picks up a drop-a-pin fixed-position picker, and a round of Virtual Node, MQTT-bridge and
-      config reliability fixes land on top. Ten PRs since v4.17.2.
-
-
-      ## Features
-
-      - **MeshCore:** decrypt Companion OTA `GRP_TXT` frames against virtual channel keys and show
-      those channels (receive-only, `(Virtual)` tag) on the Companion's Channels page (#6183)
-
-      - **MeshCore:** per-source **Required Repeater** gate — the resend button stays until *that*
-      repeater is heard relaying the message, not just any repeater (#6184)
-
-      - **MeshCore:** forward heard-repeater results to **MeshWars** — off by default, admin-only,
-      one capped HTTPS POST, nothing on the radio (#6005)
-
-      - **Config:** set a node's fixed position by **dropping a pin on a map** (Meshtastic +
-      MeshCore) (#6174)
-
-
-      ## Bug Fixes
-
-      - **MeshCore:** page DM **and** Room history per peer so it survives channel traffic — no more
-      "No messages yet" / collapsed room counts once 100 newer messages arrive (#6187)
-
-      - **MeshCore:** don't prefix non-hashtag channel names with a decorative `# ` (#6182)
-
-      - **Virtual Node:** don't relay our own `want_config_id` config burst to VN clients, so the
-      hourly node-DB refresh no longer makes the Android app lose its channel names (#6180)
-
-      - **Virtual Node:** ack-and-drop the blocked `add_contact` so app DMs no longer stall ~30 s
-      (#6179)
-
-      - **MQTT bridge:** uplink a node's own map report instead of dropping it on the `ok_to_mqtt`
-      gate — map reports carry no `ok_to_mqtt` bit, Map Reporting is their opt-in (#6176)
-
-      - **Config:** Reload Config re-reads MQTT Map Reporting and Report Location (proto3-elided
-      `false` handled) (#6177)
-
-
-      ## Contributors
-
-      Thanks to **@maxhayim** for the MeshWars forwarder, the fixed-position map pin, and the
-      MQTT-bridge / Reload-Config fixes this cycle.
-
-
-      **Full changelog:** https://github.com/Yeraze/meshmonitor/compare/v4.17.2...v4.17.3-rc1
-
-
-      ## 🚀 MeshMonitor v4.17.3-rc1
-
-
-      ### 📦 Installation
-
-
-      **Docker (recommended):**
-
-      ```bash
-
-      docker run -d \
-        --name meshmonitor \
-        -p 8080:3001 \
-        -v meshmonitor-data:/data \
-        ghcr.io/Yeraze/meshmonitor:4.17.3-rc1
       ```
 
 

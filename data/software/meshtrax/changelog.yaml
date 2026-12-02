@@ -1,7 +1,94 @@
 source: github
 repo: venamartin/meshtrax
-updatedAt: '2026-11-27T07:20:21.816Z'
+updatedAt: '2026-12-02T10:22:22.617Z'
 releases:
+  - version: v1.12.1
+    name: Release v1.12.1
+    datetime: '2026-12-01T22:27:19Z'
+    url: https://github.com/venamartin/meshtrax/releases/tag/v1.12.1
+    prerelease: false
+    notes: >-
+      ## What's Changed
+
+      * fix(dm): no route is sent to a contact after a flood, and a try that waits for quiet air is
+      not dropped by @venamartin in https://github.com/venamartin/meshtrax/pull/407
+
+      * fix(notify): a reply to a message of mine is a mention, whatever name it gives me by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/410
+
+      * fix(help): How TRAX works and What the icons mean as dialogs with an X, clear of the
+      navigation bar by @venamartin in https://github.com/venamartin/meshtrax/pull/408
+
+      * fix(trax): only the newest TRAX message asks; an older Switch too goes once the group leaves
+      by @venamartin in https://github.com/venamartin/meshtrax/pull/409
+
+      * fix(notify): a mention keeps its own notification, and a tapped notification never starts a
+      second copy by @venamartin in https://github.com/venamartin/meshtrax/pull/411
+
+      * fix(search): "park", "national park", "state park" and "wilderness" find protected areas by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/412
+
+      * feat(trax): a later TRAX version says whom it can't show: "Update MeshTrax to see" them by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/413
+
+      * fix(trax): your line on the map as recorded, on to your dot; tracks sent thinned to 10 m by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/414
+
+      * fix(dm): the quick resend, small DM faults, and the log for the weeks of measuring by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/415
+
+      * test(los): the closed-pack check sees the pack and never trips on a file closing by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/416
+
+      * feat(photos): packets under a text's send rules with a retry byte, Ask for the rest
+      (0x0173), no more 0x0170 by @venamartin in https://github.com/venamartin/meshtrax/pull/417
+
+      * feat(trax): TRAX mode in the Chats and Map menus too by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/418
+
+      * fix(release): release.sh --apk refuses to start without android/key.properties by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/419
+
+      * fix(water): the search counts the water a trip crosses; turns kept off the corners by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/421
+
+      * feat(linux): install.sh installs a release zip beside it, with no internet by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/422
+
+      * feat(photos): phones that lost the same packets put about one ask on the air by @venamartin
+      in https://github.com/venamartin/meshtrax/pull/420
+
+      * fix(pathfinder): a link is rated by how often it is heard, not one fixed 50% by @venamartin
+      in https://github.com/venamartin/meshtrax/pull/423
+
+      * feat(dm): the building blocks of MeshTrax's own DM: the packet, its protobuf messages, the
+      packed text by @venamartin in https://github.com/venamartin/meshtrax/pull/424
+
+      * feat(dm): MeshTrax's own DM, sent and received, its ACK, and a MeshTrax pill on contacts by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/425
+
+      * feat(pathfinder): Pathfinder learns from MeshTrax's DMs and ACKs; links presumed both ways;
+      the splice removed by @venamartin in https://github.com/venamartin/meshtrax/pull/427
+
+      * chore(pathfinder): each special rule tagged with what the replay found; the log says when a
+      rule decides a send by @venamartin in https://github.com/venamartin/meshtrax/pull/429
+
+      * feat(trax): TRAX version 2: fixed bytes, then protobuf fields by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/426
+
+      * fix(dm): the wait before a send follows a flood only, 5 s at most; the rule line in the log
+      is quiet by @venamartin in https://github.com/venamartin/meshtrax/pull/430
+
+      * feat(photos): a photo's extras are the protobuf message PhotoExtras of the shared package by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/431
+
+      * fix(pathfinder): a doorstep's level ages by the newest proof, a failure is shared, fewer
+      tries after one heard at their doorstep by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/432
+
+      * feat(dm): MeshTra
+
+      …
   - version: v1.12.0
     name: Release v1.12.0
     datetime: '2026-11-27T00:21:10Z'
@@ -655,9 +742,3 @@ releases:
     url: https://github.com/venamartin/meshtrax/releases/tag/v1.5.0
     prerelease: false
     notes: "## What's Changed\r\n\r\n# Update: Make the app feel more like a standard messaging app\r\n\r\n- Unified Chats Screen: Combined \"Contacts\" and \"Channels\" into a single Inbox so all your active conversations are in one place.\r\n- Better Address Book: Added a \"New Chat\" button that opens a clean list of your saved contacts and newly discovered devices.\r\n- Cleaner Inbox: Channels now show a preview of their most recent message instead of just saying \"Private/Unread\".\r\n- Dedicated Repeaters Screen: Moved repeaters to their own separate page so they no longer clutter up your main contact list.\r\n- General Cleanup: Fixed minor visual bugs, removed duplicate menus, and cleaned up the background code to make the app run smoother.\r\n - QR Code scanning and generation for channels and companion contact. by @venamartin in https://github.com/venamartin/meshtrax/pull/15\r\n\r\n**Full Changelog**: https://github.com/venamartin/meshtrax/compare/v1.4.4...v1.5.0"
-  - version: v1.4.4
-    name: Release v1.4.4
-    datetime: '2026-06-24T20:43:53Z'
-    url: https://github.com/venamartin/meshtrax/releases/tag/v1.4.4
-    prerelease: false
-    notes: "## What's Changed\r\n\r\n* Path Hash Size fixes and low level bug fixes by @venamartin in https://github.com/venamartin/meshtrax/pull/14\r\n\r\n**Full Changelog**: https://github.com/venamartin/meshtrax/compare/v1.4.1...v1.4.4"

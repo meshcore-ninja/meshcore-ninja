@@ -1,7 +1,46 @@
 source: github
 repo: meshcore-dev/meshcore-ha
-updatedAt: '2026-11-07T05:46:55.554Z'
+updatedAt: '2026-12-02T10:22:09.186Z'
 releases:
+  - version: v3.0.6
+    name: v3.0.6
+    datetime: '2026-12-01T21:59:32Z'
+    url: https://github.com/meshcore-dev/meshcore-ha/releases/tag/v3.0.6
+    prerelease: false
+    notes: >-
+      ## Features
+
+
+      - **Restored room message author resolution.** Room messages include the sender signature from
+      raw `RX_LOG` packets and resolve `pubkey_prefix` and `sender_name` when known, matching
+      regular message events. Thanks @Sodium-Hydrogen. (#428)
+
+
+      ## Fixes
+
+
+      - **Governed traffic policy rebalanced for interactive admin and large repeater lists.**
+        - `messages` increases from 10 burst / 60 per hour to 30 burst / 90 per hour, `direct` from 20 / 120 to 30 / 180, and `flood` from 5 / 20 to 10 / 30.
+        - Zero-hop direct neighbors (`out_path_len == 0`) cost `0.25` credits on `direct` and `messages` (up to 120 commands in a burst to a local repeater).
+        - `send_channel_message` and unrouted `send_message` / `trace` calls now spend from `flood`.
+        - Scheduled polling leaves a reserve untouched (5 in `direct`, 2 in `flood`) so manual logins and queries stay responsive, and scales the minimum poll interval with active tracked load (`max(300, poll_units * 30)` s).
+        - **Add Repeater Station** keeps the selected repeater when re-rendering after a failed login. (#433, #377)
+      - **Channel `RX_LOG` correlation verifies the packet MAC.** When two channels share the same
+      1-byte hash, `decrypt_channel_message` checks the MAC instead of matching the first channel
+      whose hash collides. Thanks @michalsiman. (#419)
+
+      - **Auto-removed stale neighbors stay removed across polls.** With **Auto-Remove Stale
+      Neighbors** enabled, neighbor polls skip entries already older than the threshold instead of
+      recreating them before the next daily cleanup. Thanks @mwolter805. (#427)
+
+      - **Mains-powered nodes reporting `0 mV` no longer show `0%` battery.** Battery sensors return
+      `unknown` for `0 mV` readings. Thanks @calin2k. (#417)
+
+      - **Docs:** Updated MeshCore website link from `.co.uk` to `.io`. Thanks @kohkohwastaken.
+      (#421)
+
+
+      **Full changelog:** https://github.com/meshcore-dev/meshcore-ha/compare/v3.0.5...v3.0.6
   - version: v3.0.5
     name: v3.0.5
     datetime: '2026-11-07T00:09:20Z'
@@ -768,9 +807,3 @@ releases:
     url: https://github.com/meshcore-dev/meshcore-ha/releases/tag/v2.2.2
     prerelease: false
     notes: "- Fixes some bugs preventing proper contact sensor synchronization when adding/removing contacts.\r\n- Changes RX and TX Airtime sensors to be TOTAL_INCREASING"
-  - version: v2.2.1
-    name: v2.2.1
-    datetime: '2025-11-23T17:58:52Z'
-    url: https://github.com/meshcore-dev/meshcore-ha/releases/tag/v2.2.1
-    prerelease: false
-    notes: "#### New Features\r\n\r\n  **RX_LOG Correlation**\r\n\r\n  - Automatic RX_LOG parsing and decryption - RX_LOG_DATA events are now automatically parsed and decrypted when\r\n  GroupText payloads are detected\r\n  - Multi-reception correlation - meshcore_message events now include rx_log_data with radio metrics (SNR, RSSI) and path\r\n   information from all mesh receptions\r\n  - Path visualization - See which routes your messages took through the mesh network\r\n\r\n  Example rx_log_data includes:\r\n  - Signal quality (SNR/RSSI)\r\n  - Mesh path (hop nodes)\r\n  - Channel hash\r\n  - Multiple receptions from different routes\r\n\r\n  **Contact Management**\r\n\r\n  - Remove discovered contact service - New service to clean up discovered contacts from Home Assistant without removing from \r\n  node\r\n  - Disable contact discovery toggle - New global setting to disable automatic contact sensor creation for large networks (500+ \r\n  contacts)\r\n\r\n  #### Improvements\r\n\r\n  **Performance & Reliability**\r\n\r\n  - Rate limiting - Token bucket refill rate reduced from 180s to 120s (2 minutes instead of 3)\r\n  - Auto-disable inactive devices - Tracked repeaters/clients automatically disable after 5 days without successful\r\n  requests (120 hours)\r\n  - Increased sensor timeout tolerance - Sensors now wait 3x the update interval before marking unavailable (previously\r\n  1.5x)\r\n  - Event-driven contact updates - Removed contact refresh interval setting in favor of real-time NEW_CONTACT event handling\r\n\r\n  **Bug Fixes**\r\n\r\n  - Fixed service parameter types for change_contact_path and change_contact_flags methods"
