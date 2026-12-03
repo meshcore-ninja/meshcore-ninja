@@ -1,7 +1,124 @@
 source: github
 repo: Yeraze/meshmonitor
-updatedAt: '2026-12-02T10:22:20.518Z'
+updatedAt: '2026-12-03T14:42:38.168Z'
 releases:
+  - version: v4.18.2-rc2
+    name: v4.18.2-rc2
+    datetime: '2026-12-03T01:04:59Z'
+    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.2-rc2
+    prerelease: true
+    notes: >-
+      # MeshMonitor v4.18.2-rc2
+
+
+      > ⚠️ **Pre-release.** This is a release candidate for testing. It is not tagged `latest`.
+
+
+      ## Summary
+
+
+      This release candidate is mostly a security hardening pass driven by an automated pentest
+      (Shannon). Outbound fetches now re-check every redirect and pin the resolved IP, and routes
+      that make the server reach the network (tile server test, link preview, script HTTP test, push
+      endpoints, map styles) now require proper permissions. Per-source permissions are tighter:
+      routes that treated a missing `sourceId` as "all sources" now limit to the sources you can
+      read, and automations can no longer send, reboot, trace, tapback or summarize on sources the
+      author holds no grant for. Settings that delete data on every source, CLI console danger
+      commands (local and remote), and the remote-CLI grant are now admin-only. OIDC now links
+      accounts only by verified email, `PROXY_AUTH_PROVIDER` pins the trusted proxy header, and
+      changing a password revokes other sessions and API tokens after a confirmation.
+      Mesh-controlled names are escaped in map marker HTML. Bug fixes cover split bridge messages
+      being relayed back, MeshCore room password autofill and Room Sync not re-enabling after a good
+      login, and Node Status uptime showing `-`.
+
+
+      ## Security
+
+      - Re-check redirects and pin DNS in safeFetch; lock down network-reach routes (#6645, #6646) —
+      #6659
+
+      - Close CLI console bypasses (#6649) — #6653
+
+      - Gate remote CLI admin-only verbs and the remote-CLI grant (#6649) — #6663
+
+      - Close non-admin settings gaps (#6647) — #6654
+
+      - Make the remaining global retention sweeps admin-only (#6647) — #6661
+
+      - Scope routes that read a missing sourceId as "all sources" (#6648) — #6655
+
+      - Scope packet `/stats` and `/stats/distribution` to permitted sources (#6648) — #6660
+
+      - Per-source gate for automation send/manage/reboot actions; tokenize script args first
+      (#6650) — #6657
+
+      - Gate tapback, requestData, trace and waypoint automation actions per source (#6650) — #6662
+
+      - Require channel read for AI summarize automation steps (#6650) — #6665
+
+      - Escape mesh-controlled names in Leaflet marker HTML (#6651) — #6656
+
+      - OIDC verified-email linking, `PROXY_AUTH_PROVIDER`, revoke sessions/tokens on password
+      change (#6652) — #6658
+
+
+      ## Features
+
+      - MeshCore: suggest DM paths from ambient path data (#6634) — #6635
+
+      - Banners: let users dismiss config-issue banners (#6642) — #6643
+
+
+      ## Bug Fixes
+
+      - Automations: repeat the bridge tag on every split part, so split relays are not bridged back
+      (#6666) — #6676
+
+      - MeshCore: stop browser autofill on room/repeater passwords; re-enable Room Sync after a good
+      login (#6673) — #6678
+
+      - Node Status widget shows uptime for MeshCore nodes and keeps Meshtastic uptime past the
+      telemetry purge (#6675) — #6677
+
+      - Automations: summarize MQTT sources under a Meshtastic channel selection — #6668
+
+      - Packet monitor hint says the limits are admin-only — #6672
+
+      - API: accept the tapback emoji flag on `POST /api/v1/messages` (#6636) — #6640
+
+      - Channels: classify the whole default-key PSK family as well-known (#6638) — #6639
+
+      - Protobuf: normalize proto import paths to forward slashes on Windows (#6637) — #6641
+
+
+      ## Tests
+
+      - Pin the MQTT client id in the credential-redaction tests — #6664
+
+
+      ## Chores
+
+      - Bump version to 4.18.2-rc2 — #6679
+
+
+      ## Issues Resolved
+
+      #6634, #6636, #6637, #6638, #6642, #6645, #6646, #6647, #6648, #6649, #6650, #6651, #6652,
+      #6666, #6673, #6675
+
+
+      ## Upgrade Notes
+
+      - **Admin-only now:** packet-log / MQTT / MeshCore packet-log / ok_to_mqtt / MeshCore trail
+      retention limits, maintenance settings, script update sources, settings reset of protected
+      keys, backup settings and manual maintenance runs, CLI danger commands (factory reset,
+      poweroff, erase, `get/set prv.key`, remote OTA), and turning on a contact's remote CLI. Users
+      with `settings:write` / `configuration:write` but no admin role can no longer change these.
+
+      - **Automations:** saving, enabling, importing or running an automation now checks the
+      author's per-source grants for each action (s
+
+      …
   - version: v4.18.2-rc1
     name: v4.18.2-rc1
     datetime: '2026-12-01T21:25:28Z'
@@ -2260,88 +2377,6 @@ releases:
         -p 8080:3001 \
         -v meshmonitor-data:/data \
         ghcr.io/Yeraze/meshmonitor:4.17.3-rc3
-      ```
-
-
-      ### 🧪 Testing
-
-      ✅ All tests passed
-
-      ✅ TypeScript checks passed
-
-      ✅ Docker images built for linux/amd64, linux/arm64, linux/arm/v7
-
-
-      ### 📋 Changes
-
-      See commit history for detailed changes.
-  - version: v4.17.3-rc2
-    name: v4.17.3-rc2
-    datetime: '2026-11-05T18:30:57Z'
-    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.17.3-rc2
-    prerelease: true
-    notes: >-
-      ## MeshMonitor v4.17.3-rc2
-
-
-      > ⚠️ **Pre-release (Release Candidate 2).** For testing ahead of the 4.17.3 release. Docker
-      images are tagged `4.17.3-rc2` only — `:latest` is unchanged.
-
-
-      Second release candidate for 4.17.3. Adds MeshCore Public Key sort on node and DM lists,
-      resolves the MeshCore Packet Decode relay chain per hop (shared with Message Route), fixes
-      Virtual Node hop reporting and Reticulum interface pruning, retires the reachable prod
-      high-severity dependency advisories, and refreshes translations and the user-script gallery.
-      Seven PRs since v4.17.3-rc1.
-
-
-      ## Features
-
-      - **MeshCore:** resolve the Packet Decode relay chain per hop, shared with Message Route
-      (#6190)
-
-      - **MeshCore:** add Public Key sort to the node and DM lists (#6185)
-
-
-      ## Bug Fixes
-
-      - **Virtual Node:** pass `hopStart` and `viaMqtt` through the message replay, so the app shows
-      the real hop count and MQTT origin (#6189)
-
-      - **Reticulum:** prune interfaces absent from the latest stats snapshot, so disabled
-      interfaces drop from the list and count (#6121)
-
-
-      ## Security / Dependencies
-
-      - **deps:** `npm audit fix` — retire the reachable prod high-severity advisories (ws,
-      body-parser, socket.io-parser, ip-address); lockfile-only, no major bumps (#6198)
-
-
-      ## Other
-
-      - Translations update from Hosted Weblate (#6173)
-
-      - **Gallery:** add the Orbit and Launch Alert user script (#6199)
-
-
-      **Full changelog:** https://github.com/Yeraze/meshmonitor/compare/v4.17.3-rc1...v4.17.3-rc2
-
-      ## 🚀 MeshMonitor v4.17.3-rc2
-
-
-      ### 📦 Installation
-
-
-      **Docker (recommended):**
-
-      ```bash
-
-      docker run -d \
-        --name meshmonitor \
-        -p 8080:3001 \
-        -v meshmonitor-data:/data \
-        ghcr.io/Yeraze/meshmonitor:4.17.3-rc2
       ```
 
 

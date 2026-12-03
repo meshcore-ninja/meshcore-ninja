@@ -1,7 +1,226 @@
 source: github
 repo: andymux/meshos-releases
-updatedAt: '2026-11-14T22:05:50.851Z'
+updatedAt: '2026-12-03T14:42:38.718Z'
 releases:
+  - version: fw-v2.0.3
+    name: MeshOS 2.0.3
+    datetime: '2026-12-03T11:34:33Z'
+    url: https://github.com/andymux/meshos-releases/releases/tag/fw-v2.0.3
+    prerelease: false
+    notes: >-
+      MeshOS 2.0.3 for the LilyGo T-Deck, T-Deck Plus and ThinkNode M9: fixes for pictures, the M9
+      keys and updates.
+
+
+      **Pictures**
+
+      - Save to SD card works first time. Before, larger pictures were cut short on the card, so
+      they would not open in the File Manager or show in the picture picker. Saving one again now
+      writes it in full.
+
+      - Opening a picture no longer restarts the radio after it has been on for a while
+
+      - Pictures you have opened are kept on the card, so they open again quickly and save without
+      downloading again
+
+      - The picture picker keeps its thumbnails on the card, so it opens much faster after the first
+      time
+
+
+      **ThinkNode M9**
+
+      - With some text typed, the centre key now adds the emoji (or presses the button) the joypad
+      is on, instead of sending the message
+
+
+      **Updates**
+
+      - A radio that has been on for a long time can now download an update without a restart first
+
+
+      **Files**
+
+      - MeshOS-LVGL-TDeck-v2.0.3.bin (T-Deck, T-Deck Plus), SHA-256
+      d098e66630c4d8cf54f6888b7f11485dfb6e834819969e02a3a9990a25cf9e30
+
+      - MeshOS-LVGL-M9-v2.0.3.bin (M9), SHA-256
+      a182cee717c60464e4452d465926d984345f109192825a7e4733d58c612f79fe
+
+
+      Radios on MeshOS 2.0 offer this update themselves (Settings > Software update). To install
+      from a computer, use the web configurator at meshcore.co.uk.
+  - version: v1.0.38
+    name: MeshOS v1.0.38
+    datetime: '2026-12-02T20:25:32Z'
+    url: https://github.com/andymux/meshos-releases/releases/tag/v1.0.38
+    prerelease: false
+    notes: >-
+      # MeshOS 1.0.38
+
+
+      ## One conversation with MeshOS 2.0 radios
+
+      - With a MeshOS 2.0 radio connected (T-Deck, M9), the radio's screen and the app now share one
+      conversation. Direct messages, channel posts and MeshOS Global messages sent on the radio show
+      in the app too, with their delivery ticks.
+
+      - Direct messages that reached the radio over the internet show in the app as well.
+
+      - Direct message chats with your radio's contacts stay in Chats while the radio is
+      disconnected, so you can still read them.
+
+      - Combined LoRa and AirLink rooms send on both sides while a radio is connected and AirLink is
+      on.
+
+
+      ## MeshOS Global
+
+      - MeshOS Global messages are now always signed, with the sender's full key, so anyone can
+      check who really sent them.
+
+      - Each signed message shows the sender's key fingerprint (such as 4CEF 823A) after their name,
+      and the name's colour comes from that key, so a copied name looks different from the original.
+
+      - A mark beside the time: a green badge for a contact or yourself, a plain tick for any other
+      valid key, a red warning when a signature does not match. Tap it for the full key, with Copy
+      and Add contact.
+
+
+      ## Direct messages
+
+      - Phones on AirLink only can now send and receive direct messages with LoRa radios through a
+      MeshOS repeater's AirLink bridge.
+
+      - Steadier delivery ticks on a busy mesh: a reply to any attempt now counts, flooded messages
+      wait longer for their tick, and a retried message is no longer shown twice.
+
+
+      ## Contacts
+
+      - Contact cards in the format other MeshCore apps and MeshOS 2.0 radios use are read anywhere
+      in a message, and Share my LoRa contact sends that format.
+
+      - A search box on the Contacts screen: any part of the name, or the start of the public key.
+
+
+      ## AirLink
+
+      - Every advert heard over AirLink is signature-checked before it is filed, so damaged adverts
+      no longer put odd names, paths or dates in the Heard list.
+
+
+      ## Downloads
+
+      - Android: MeshOS-v1.0.38.apk
+
+      - macOS: MeshOS-v1.0.38.dmg
+
+
+      SHA-256:
+
+      - MeshOS-v1.0.38.apk: 1ac9c406b90f0906dfc861d3261a44b45a75a035c5ada79a38691767dc4271ab
+
+      - MeshOS-v1.0.38.dmg: ff637b943d149e04327e879a23d9b18c396c74bfc3544dec11fe07536779d5c5
+  - version: fw-v2.0.2
+    name: 'MeshOS 2.0: this is the new standard'
+    datetime: '2026-12-02T19:12:21Z'
+    url: https://github.com/andymux/meshos-releases/releases/tag/fw-v2.0.2
+    prerelease: false
+    notes: >-
+      # MeshOS 2.0: this is the new standard
+
+
+      MeshOS 2.0.2 for the LilyGo T-Deck, T-Deck Plus and ThinkNode M9.
+
+
+      MeshOS 2.0 brings the MeshOS app itself to the radio's own screen: the same screens, layout,
+      icons and features, running on the ESP32 inside the T-Deck and the M9. Read the full story:
+      https://www.meshcore.co.uk/blog/meshos-2.html
+
+
+      **Chats, the way they should be**
+
+      - Channels and direct messages in one list, with bubbles, sender avatars, day markers,
+      delivery ticks and hop counts
+
+      - Replies, a long press on any bubble for Reply, Resend, Message info and Delete, colour
+      emoji, location and pictures, phone-style text editing, profile pictures and text size
+
+      - Public 2, the signed public channel
+
+      - Room servers: each post shows who wrote it, and Room info, Log in and Log out are in the
+      room's menu
+
+
+      **Know exactly where your message went**
+
+      - The repeaters that passed your message on, the MeshOS app users who received it (with their
+      route and signal), and the MeshOS repeaters that heard it far beyond your own radio
+
+      - Channel message retry when no repeater was heard passing it on
+
+
+      **Contacts, the Heard list and the map**
+
+      - Contacts by last heard or A to Z with a filter, QR codes, the Heard list, and an
+      OpenStreetMap map in dark or colour
+
+
+      **Tools**
+
+      - Signal Analyser, Noise Floor, Trace Path, GPS Status, CoreBrowser, a File Manager and an SD
+      card check
+
+      - Repeater management over LoRa, from a repeater's contact
+
+
+      **Look after your repeaters over Wi-Fi**
+
+      - Tools > Repeaters on WiFi finds the MeshOS repeaters on your network; enter the admin
+      password once and the repeater's own pages open on the radio
+
+      - No computer needed, and no slow management over LoRa
+
+      - Overview (uptime, Wi-Fi, signal, noise floor, airtime, packets, battery, observer), live
+      Packets, Console, Neighbours, Regions, Settings and Admin
+
+      - Nothing changes on the repeater unless you press it, and each repeater's password is
+      remembered
+
+
+      **Made for keys as well as fingers**
+
+      - Every screen works from the keyboard, trackball or joypad; a control centre; an always-on
+      clock screen with your new messages
+
+
+      **And more**
+
+      - Updates over the air from Settings, signed and checked before install, or from the SD card
+
+      - Eleven languages with their own keyboard layouts, dark and light mode, and a guided set-up
+
+      - Your phone still connects over Bluetooth while the radio's screen carries on working
+
+
+      **Coming from MeshOS 1.7**
+
+      On its first start MeshOS 2.0 brings across your identity, your contacts and your channels, so
+      your friends still know you and your channels are where you left them. Older messages are not
+      carried over, and the set-up runs once.
+
+
+      **Files**
+
+      - MeshOS-LVGL-TDeck-v2.0.2.bin (T-Deck, T-Deck Plus), SHA-256
+      fd389697ad7303d6757f072aa9989b0960915c71f8d582893f3126706a8cc170
+
+      - MeshOS-LVGL-M9-v2.0.2.bin (M9), SHA-256
+      69e7a733892e171d73005964f22f4da4d2c0797fc83619be886d95977e330950
+
+
+      Install from the web configurator at meshcore.co.uk; from then on your radio offers every new
+      release itself.
   - version: v1.0.37
     name: MeshOS v1.0.37
     datetime: '2026-11-14T17:23:34Z'
@@ -1013,105 +1232,3 @@ releases:
       - MeshOS-v1.0.25.apk: 4d8ab2b1d9da1157780e6112259a7c1cba57958d300781c03f0cb3a8ad2fd182
 
       - MeshOS-v1.0.25.dmg: c590bd202fc7f9879f38d6d383604f2816d1296f7eb6502b9f3889ba01af7d70
-  - version: v1.0.24
-    name: MeshOS v1.0.24
-    datetime: '2026-10-04T11:39:56Z'
-    url: https://github.com/andymux/meshos-releases/releases/tag/v1.0.24
-    prerelease: false
-    notes: >-
-      # MeshOS app 1.0.24
-
-
-      ## AirLink and MeshOS repeaters
-
-      - MeshOS repeaters (firmware 1.6) can bridge AirLink and LoRa: phones on AirLink reach the
-      LoRa mesh through the repeater, and LoRa messages reach them. The app shows which repeater put
-      a message on LoRa.
-
-      - Message paths name the LoRa repeaters a bridged message came through, the same way the map's
-      AirLink/LoRa switch shows them.
-
-      - Delivery reports come back from phones that received your message over AirLink as well.
-
-      - Your profile picture is sent to AirLink phones that have not had it yet, and the picture
-      menu has "Send my picture over AirLink".
-
-      - Android: steadier AirLink connections; a phone that failed to connect once is tried again.
-
-      - Mac and iPhone: AirLink comes back on after Bluetooth is switched off and on. The Mac app
-      connects to MeshOS repeaters over AirLink.
-
-
-      ## Repeaters
-
-      - Tools > Manage a repeater finds MeshOS repeaters on your network as well as over Bluetooth,
-      and opens their page in the app.
-
-
-      ## Channels and messages
-
-      - An AirLink channel can have its own Internet link.
-
-      - A message that arrives over LoRa after its internet copy is kept with it, so you can see it
-      came both ways.
-
-      - Your own LoRa message coming back over AirLink no longer shows as a new message.
-
-      - An internet room is no longer listed a second time beside the channel that already carries
-      its internet link.
-
-      - Blocked users: # in a pattern matches one digit, so ######## hides names made of eight
-      digits. The participants list offers "Block all names like this".
-
-
-      ## Downloads
-
-      - Android: MeshOS-v1.0.24.apk
-
-      - macOS: MeshOS-v1.0.24.dmg
-
-
-      SHA-256:
-
-      - MeshOS-v1.0.24.apk: e38731010513ec4617b656aeb3474bdae8b6b09daea9c836ebe9bc810b9f669e
-
-      - MeshOS-v1.0.24.dmg: 189e85fb75da5d92ee625e3c3c504c33aa15d99834602b2a5f88d147cb19726b
-  - version: v1.0.23
-    name: MeshOS v1.0.23
-    datetime: '2026-09-26T17:38:35Z'
-    url: https://github.com/andymux/meshos-releases/releases/tag/v1.0.23
-    prerelease: false
-    notes: >-
-      # MeshOS app 1.0.23
-
-
-      ## Repeaters over Bluetooth
-
-      - Fixes Manage a repeater showing only its tab bar, with no page underneath, on some phones
-      including Pixel phones on Android 17.
-
-      - If a repeater's page ever arrives damaged, the app now fetches it again by itself instead of
-      leaving a blank screen.
-  - version: fw-v1.7.7
-    name: MeshOS firmware v1.7.7
-    datetime: '2026-10-03T16:45:16Z'
-    url: https://github.com/andymux/meshos-releases/releases/tag/fw-v1.7.7
-    prerelease: false
-    notes: >-
-      MeshOS firmware v1.7.7
-
-
-      ThinkNode M9
-
-      - Supports the latest M9 hardware revision: the keyboard, joypad and buttons now work on new
-      units. Earlier M9s are unchanged.
-
-
-      This release is for the ThinkNode M9 only; the T-Deck stays on v1.7.6.
-
-      Install via SD card (firmware.bin) or the in-firmware updater.
-
-
-      SHA-256:
-
-      - M9: 0ccbf14c79bcaa2b9df456846a89e19904d1efd8036f0139c5b40467e0a382e1

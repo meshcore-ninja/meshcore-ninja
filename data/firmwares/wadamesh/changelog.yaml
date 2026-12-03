@@ -1,91 +1,87 @@
 source: github
 repo: ALLFATHER-BV/wadamesh
-updatedAt: '2026-11-28T01:14:12.501Z'
+updatedAt: '2026-12-03T14:42:12.969Z'
 releases:
   - version: beta_109
     name: wadamesh beta_109
     datetime: '2026-11-27T20:46:18Z'
     url: https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_109
-    prerelease: true
+    prerelease: false
     notes: >-
-      Test build, on top of beta_108. Stable stays **beta_101**.
+      **Stable.** This is the same build as the beta_109 test release, promoted unchanged, and it
+      replaces beta_101 as the recommended version.
 
 
-      Flash it at **[wadamesh.com](https://wadamesh.com/#install)** (switch the toggle to Beta), or
-      update on the device if you have "Get test builds (beta)" turned on.
+      Flash it at **[flasher.wadamesh.com](https://flasher.wadamesh.com)**, or update on the device.
 
 
-      This round fixes the clock that kept dating messages 11 December, sends device DMs direct, and
-      makes map traffic easier to follow. **@oumike** sent the chat-list fix, the web console theme
-      switch, telemetry requests from the Mesh page and remote access on the Tanmatsu standalone
-      image, **@guilhem** a Fixed navigation layout for the Heltec V4-R8, **@kkazakov** a
-      phone-style keyboard for the T-Display P4, and **@Ve2mrx** the Ontario city locator fix and
-      generic sensor values in telemetry.
+      Eight builds went into this one, beta_102 through beta_109, and everything below is in it: a
+      web console you approve on the device, map traffic you can watch, unread and unreplied chat
+      filters, spell suggestions and reply quotes, exFAT cards and the SD emoji pack, two new boards
+      (the LilyGo T-Watch S3 and the M5Stack Cardputer Zero), new Store apps and a long list of
+      fixes, most of them from the community.
 
 
-      ### Fixes
+      Much of it is community work: **@oumike** again sent the largest share by far,
+      **@CarpeNoctem** the Ebook app and a run of T-Deck Pro and Max work, **@kkazakov** the
+      keyboard layouts and the T-Display P4 keyboard, and **@TinkeringDao** the ThinkNode M9 power
+      and sensor work. The full thank-you is at the end.
 
 
-      - **Message dates after a clock fix.** A clock that had run ahead (seen as 11 December) came
-      back at every restart, and sent messages kept that date even after Wi-Fi, GPS or a manual set
-      had corrected the clock. A correction backwards now resets the send timestamps and the saved
-      clock floor. Reported by THE BUDDHA on Discord.
-
-      - **Direct messages from the device go direct** once the contact's path is known, like the
-      phone apps. Before, they always flooded. A resend still floods. Reported by la8wnatorarne on
-      Discord.
-
-      - **Trackball over the map.** With the trackball on scroll, Map options, the On map list and
-      the battery chart get the trackball when they are open over the map, instead of the hidden map
-      behind them. Reported by ge0rg on Discord.
-
-      - **Full chat list.** Opening a chat when the list is full takes over the DM chat idle longest
-      instead of doing nothing. By **@oumike** (#926), reported by **@zemj-czr** (#921).
-
-      - **CrowPanel Advance 5.0:** the panel runs at a 16 MHz pixel clock, which brings up the
-      panels that stayed white, and the "radio not found" message names the S1/S0 switch position.
-      Reported by David on Discord.
-
-      - **City locator** keeps same-named Ontario municipalities apart, such as the two Hamiltons.
-      By **@Ve2mrx** (#917).
+      ## Read this first if you are coming from beta_101
 
 
-      ### New
+      - The browser pages on the device's Wi-Fi address are one web console now. A new browser is
+      let in by tapping Allow on the device instead of typing a code, the card shows its IP address,
+      and sensitive actions from the browser ask on the device first. The VNC tile is gone, as
+      Remote covers it, and a Home widget saved as VNC opens Remote (#857 by @oumike; #910 by
+      @oumike, #908).
+
+      - Signal probe: a new Only when moving (GPS) switch, on by default. With a GPS fix the probe
+      asks again only after you move about 250 m, or once an hour, and it never probes when the
+      airtime budget is low. It also waits while the screen is off or locked and never wakes the
+      device to send, and after the screen comes on it waits a few seconds, so a glance at the clock
+      sends nothing. New installs default to every 15 minutes instead of 5 (reported by MC8 on
+      Discord).
+
+      - Direct messages sent from the device go direct once the contact's path is known, like the
+      phone apps. Before, they always flooded. A resend still floods (reported by la8wnatorarne).
+
+      - Clock: a device without a clock of its own now takes the time from the mesh only when two
+      different nodes agree within 15 minutes, and a restart no longer sets the clock back to when a
+      contact was last heard (#835 by @TinkeringDao, #840). When Wi-Fi, GPS or a manual set corrects
+      the clock backwards, the send timestamps and the saved clock floor follow, so sent messages
+      carry the right date (reported by THE BUDDHA).
+
+      - Battery calibration refuses to run while USB is plugged in: the charger's voltage was stored
+      as "full", so a full battery then read about 60%. A calibration taken that way is ignored and
+      the default curve returns (reported by sonicblue7 and rausimous on the T-Deck Pro).
+
+      - With a Bluetooth, CardKB or clip-on keyboard, tapping a field no longer brings up the
+      on-screen keys; long-press the field and pick the keyboard to bring them up (#716 by @oumike,
+      #715).
 
 
-      **Map traffic you can follow.** The line lights up behind a pulse as it runs, and traffic you
-      only hear shows too: a lilac pulse along the line to the repeater your radio heard it from, or
-      to a contact whose advert you heard directly. Asked for by THE BUDDHA on Discord.
+      ## Fixes
 
 
-      **Generic sensor values in telemetry**, such as a BME680's gas resistance. By **@Ve2mrx**
-      (#922).
+      - GPS that stayed silent on the T-Deck: since beta_100 the T-Deck tells its receiver to stop
+      and start, and at boot those commands go out close together, so a receiver could end up
+      stopped with nothing to wake it. The firmware now watches for as long as the GPS is on and
+      starts it again when sentences stop, and on the T-Deck Plus the GPS rests in standby with its
+      start confirmed on every wake, so a receiver that kept "talking at 38400" without a fix finds
+      one again. Under the GPS or battery saver the first search gets ten minutes instead of three,
+      and Settings > GPS says either "Receiver is talking at 38400" or "No data from the receiver"
+      (#778, reported by @johntofflemire-alt).
 
+      - Two crashes in the screen library are patched on every board: one after closing a sheet
+      while a list was still scrolling, and one where an object queued for deletion was deleted
+      twice (#850 by @kremers).
 
-      **Fixed navigation on the Heltec V4-R8.** A Fixed layout groups the launcher and settings into
-      tappable sections with short status summaries, easier to reach on the small screen. Pick it in
-      Settings > Theme > Navigation > Layout; Scrolling stays the default. By **@guilhem** (#924).
+      - Taps that stopped opening anything until a restart: after some scrolls the screen library
+      thought a scroll was still running, so rows lit up but nothing opened. This is 
 
-
-      **T-Display P4 keyboard.** A phone-style keyboard with OK, quick replies and emoji on the
-      keys, and a full-width text box. By **@kkazakov** (#916).
-
-
-      **Web console:** an Auto, Light and Dark theme switch, by **@oumike** (#918), asked for by
-      **@neilswann80** (#914); and a telemetry request in a contact's menu on the Mesh page, by
-      **@oumike** (#925, #923).
-
-
-      **Tanmatsu standalone image:** remote access. By **@oumike** (#920, #919).
-
-
-      ### Apps
-
-
-      - **Ebook 2.0.1:** a book too large for the app's memory says so instead of stopping with an
-      error. Reported by benanderson.
-
-      - **Language store v36:** this round's new strings are in every language.
+      …
   - version: beta_108
     name: wadamesh beta_108
     datetime: '2026-11-25T17:01:07Z'

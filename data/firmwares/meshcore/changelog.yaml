@@ -1,7 +1,241 @@
 source: script
 repo: meshcore-dev/MeshCore
-updatedAt: '2026-10-24T03:46:28.433Z'
+updatedAt: '2026-12-03T14:41:56.898Z'
 releases:
+  - version: room-server-v1.19.0
+    name: Room Server Firmware v1.19.0
+    datetime: '2026-12-03T10:15:47Z'
+    url: https://github.com/meshcore-dev/MeshCore/releases/tag/room-server-v1.19.0
+    prerelease: false
+    notes: >-
+      ## Download
+
+
+      Latest firmwares are in the [flasher.meshcore.io](https://flasher.meshcore.io/)
+
+
+      ## Change Log
+
+
+      ### New Features
+
+
+      -   [#3931](https://github.com/meshcore-dev/MeshCore/pull/3931) companion ui: lock joystick
+      with a menu double-click
+
+      -   [#3936](https://github.com/meshcore-dev/MeshCore/pull/3936) Telemetry subscribe can now
+      track GPS movement
+
+      -   [#4014](https://github.com/meshcore-dev/MeshCore/pull/4014) Add a ‘ro.password’ for
+      repeaters and sensors
+
+
+      ### Enhancements
+
+
+      -   [#3929](https://github.com/meshcore-dev/MeshCore/pull/3929) thinknode M1: Enable the GPS
+      on the USB companion
+
+      -   [#3966](https://github.com/meshcore-dev/MeshCore/pull/3966) Companion UI: add compact
+      128x64 clock/date layout, RTC guard, and e-ink minute refresh
+
+      -   [#3972](https://github.com/meshcore-dev/MeshCore/pull/3972) GpsGuard: range-check the GPS
+      date and time for both NMEA and RAK12500
+
+
+      ### New device support
+
+
+      -   [#3677](https://github.com/meshcore-dev/MeshCore/pull/3677) Waveshare ESP32-C3 Zero
+      support
+
+      -   [#3803](https://github.com/meshcore-dev/MeshCore/pull/3803) Heltec MeshPocket V2
+
+
+      ### Bug fixes and Other
+
+
+      -   [#3726](https://github.com/meshcore-dev/MeshCore/pull/3726) Fix USB serial issue on Xiao
+      ESP32-S3 Wio
+
+      -   [#3903](https://github.com/meshcore-dev/MeshCore/pull/3903) ACK flood path re-try fix
+
+      -   [#3835](https://github.com/meshcore-dev/MeshCore/pull/3835) heltec T096: enable the 0x8B5
+      register patch
+
+      -   [#3926](https://github.com/meshcore-dev/MeshCore/pull/3926) thinknode M6: Free the I2C bus
+      before probing the RTC
+
+      -   [#3912](https://github.com/meshcore-dev/MeshCore/pull/3912) Hide coordinates until GPS has
+      a fix
+
+      -   [#3950](https://github.com/meshcore-dev/MeshCore/pull/3950) Fix admin being overwritten
+      when the client ACL is full of admins
+
+      -   [#3945](https://github.com/meshcore-dev/MeshCore/pull/3945) Terminate contact names
+
+      -   [#3914](https://github.com/meshcore-dev/MeshCore/pull/3914) UI fix when no adverts or
+      sensor readings
+
+      -   [#3974](https://github.com/meshcore-dev/MeshCore/pull/3974) Sensor CLI: extra ‘io’ command
+      checks
+    notesUrl: https://blog.meshcore.io/2026/12/03/release-1-19-0
+  - version: repeater-v1.19.0
+    name: Repeater Firmware v1.19.0
+    datetime: '2026-12-03T10:15:04Z'
+    url: https://github.com/meshcore-dev/MeshCore/releases/tag/repeater-v1.19.0
+    prerelease: false
+    notes: >-
+      ## Download
+
+
+      Latest firmwares are in the [flasher.meshcore.io](https://flasher.meshcore.io/)
+
+
+      ## Change Log
+
+
+      ### New Features
+
+
+      -   [#3931](https://github.com/meshcore-dev/MeshCore/pull/3931) companion ui: lock joystick
+      with a menu double-click
+
+      -   [#3936](https://github.com/meshcore-dev/MeshCore/pull/3936) Telemetry subscribe can now
+      track GPS movement
+
+      -   [#4014](https://github.com/meshcore-dev/MeshCore/pull/4014) Add a ‘ro.password’ for
+      repeaters and sensors
+
+
+      ### Enhancements
+
+
+      -   [#3929](https://github.com/meshcore-dev/MeshCore/pull/3929) thinknode M1: Enable the GPS
+      on the USB companion
+
+      -   [#3966](https://github.com/meshcore-dev/MeshCore/pull/3966) Companion UI: add compact
+      128x64 clock/date layout, RTC guard, and e-ink minute refresh
+
+      -   [#3972](https://github.com/meshcore-dev/MeshCore/pull/3972) GpsGuard: range-check the GPS
+      date and time for both NMEA and RAK12500
+
+
+      ### New device support
+
+
+      -   [#3677](https://github.com/meshcore-dev/MeshCore/pull/3677) Waveshare ESP32-C3 Zero
+      support
+
+      -   [#3803](https://github.com/meshcore-dev/MeshCore/pull/3803) Heltec MeshPocket V2
+
+
+      ### Bug fixes and Other
+
+
+      -   [#3726](https://github.com/meshcore-dev/MeshCore/pull/3726) Fix USB serial issue on Xiao
+      ESP32-S3 Wio
+
+      -   [#3903](https://github.com/meshcore-dev/MeshCore/pull/3903) ACK flood path re-try fix
+
+      -   [#3835](https://github.com/meshcore-dev/MeshCore/pull/3835) heltec T096: enable the 0x8B5
+      register patch
+
+      -   [#3926](https://github.com/meshcore-dev/MeshCore/pull/3926) thinknode M6: Free the I2C bus
+      before probing the RTC
+
+      -   [#3912](https://github.com/meshcore-dev/MeshCore/pull/3912) Hide coordinates until GPS has
+      a fix
+
+      -   [#3950](https://github.com/meshcore-dev/MeshCore/pull/3950) Fix admin being overwritten
+      when the client ACL is full of admins
+
+      -   [#3945](https://github.com/meshcore-dev/MeshCore/pull/3945) Terminate contact names
+
+      -   [#3914](https://github.com/meshcore-dev/MeshCore/pull/3914) UI fix when no adverts or
+      sensor readings
+
+      -   [#3974](https://github.com/meshcore-dev/MeshCore/pull/3974) Sensor CLI: extra ‘io’ command
+      checks
+    notesUrl: https://blog.meshcore.io/2026/12/03/release-1-19-0
+  - version: companion-v1.19.0
+    name: Companion Firmware v1.19.0
+    datetime: '2026-12-03T10:31:50Z'
+    url: https://github.com/meshcore-dev/MeshCore/releases/tag/companion-v1.19.0
+    prerelease: false
+    notes: >-
+      ## Download
+
+
+      Latest firmwares are in the [flasher.meshcore.io](https://flasher.meshcore.io/)
+
+
+      ## Change Log
+
+
+      ### New Features
+
+
+      -   [#3931](https://github.com/meshcore-dev/MeshCore/pull/3931) companion ui: lock joystick
+      with a menu double-click
+
+      -   [#3936](https://github.com/meshcore-dev/MeshCore/pull/3936) Telemetry subscribe can now
+      track GPS movement
+
+      -   [#4014](https://github.com/meshcore-dev/MeshCore/pull/4014) Add a ‘ro.password’ for
+      repeaters and sensors
+
+
+      ### Enhancements
+
+
+      -   [#3929](https://github.com/meshcore-dev/MeshCore/pull/3929) thinknode M1: Enable the GPS
+      on the USB companion
+
+      -   [#3966](https://github.com/meshcore-dev/MeshCore/pull/3966) Companion UI: add compact
+      128x64 clock/date layout, RTC guard, and e-ink minute refresh
+
+      -   [#3972](https://github.com/meshcore-dev/MeshCore/pull/3972) GpsGuard: range-check the GPS
+      date and time for both NMEA and RAK12500
+
+
+      ### New device support
+
+
+      -   [#3677](https://github.com/meshcore-dev/MeshCore/pull/3677) Waveshare ESP32-C3 Zero
+      support
+
+      -   [#3803](https://github.com/meshcore-dev/MeshCore/pull/3803) Heltec MeshPocket V2
+
+
+      ### Bug fixes and Other
+
+
+      -   [#3726](https://github.com/meshcore-dev/MeshCore/pull/3726) Fix USB serial issue on Xiao
+      ESP32-S3 Wio
+
+      -   [#3903](https://github.com/meshcore-dev/MeshCore/pull/3903) ACK flood path re-try fix
+
+      -   [#3835](https://github.com/meshcore-dev/MeshCore/pull/3835) heltec T096: enable the 0x8B5
+      register patch
+
+      -   [#3926](https://github.com/meshcore-dev/MeshCore/pull/3926) thinknode M6: Free the I2C bus
+      before probing the RTC
+
+      -   [#3912](https://github.com/meshcore-dev/MeshCore/pull/3912) Hide coordinates until GPS has
+      a fix
+
+      -   [#3950](https://github.com/meshcore-dev/MeshCore/pull/3950) Fix admin being overwritten
+      when the client ACL is full of admins
+
+      -   [#3945](https://github.com/meshcore-dev/MeshCore/pull/3945) Terminate contact names
+
+      -   [#3914](https://github.com/meshcore-dev/MeshCore/pull/3914) UI fix when no adverts or
+      sensor readings
+
+      -   [#3974](https://github.com/meshcore-dev/MeshCore/pull/3974) Sensor CLI: extra ‘io’ command
+      checks
+    notesUrl: https://blog.meshcore.io/2026/12/03/release-1-19-0
   - version: room-server-v1.18.0
     name: Room Server Firmware v1.18.0
     datetime: '2026-10-15T10:01:34Z'
@@ -1955,21 +2189,3 @@ releases:
     url: https://github.com/meshcore-dev/MeshCore/releases/tag/repeater-v1.14.1
     prerelease: false
     notes: "change log:\r\nAdded GPS support for SenseCAP Solar P1 in #1589\r\nPower off switch long press support for SenseCAP Solar P1 #1871\r\nAdded nRF52 power management for RAK3401 in #1984\r\nAdded token bucket based duty cycle enforcement in #1297\r\nAdded support for new GAT562 30S Mesh Kit device in #2009\r\nAdded support for new GAT562 Mesh Tracker Pro device in #1980\r\nAdded LNA toggle CLI commands radio.rxgain on and radio.rxgain off in #1653\r\nAdded MCU temperature to telemetry responses from room servers in #2052\r\nMigrated Heltec Tracker v2 to KCT8103L in #1936\r\nNodes with GPS enabled will now auto sync time every 30 minutes in #1350\r\nFixed bug where some queued packets would not get transmit in #1877\r\nFixed bug where automatic adverts were not using the configured multibyte path setting in https://github.com/meshcore-dev/MeshCore/commit/fcfdc5fc5b1e0cf81b4ca2dfbc51d714f3eb1ead"
-  - version: companion-v1.14.1
-    name: Companion Firmware v1.14.1
-    datetime: '2026-03-20T03:53:00Z'
-    url: https://github.com/meshcore-dev/MeshCore/releases/tag/companion-v1.14.1
-    prerelease: false
-    notes: "change log:\r\nAdded GPS support for SenseCAP Solar P1 in #1589\r\nAdded nRF52 power management for RAK3401 in #1984\r\nAdded token bucket based duty cycle enforcement in #1297\r\nAdded support for new GAT562 30S Mesh Kit device in #2009\r\nAdded support for new GAT562 Mesh Tracker Pro device in #1980\r\nAdded LNA toggle CLI commands radio.rxgain on and radio.rxgain off in #1653\r\nAdded MCU temperature to telemetry responses from room servers in #2052\r\nMigrated Heltec Tracker v2 to KCT8103L in #1936\r\nFixed bug where some queued packets would not get transmit in #1877\r\nFixed bug where BLE would stay on if turned off from companion screen when already connected in #1991"
-  - version: room-server-v1.14.0
-    name: Room Server Firmware v1.14.0
-    datetime: '2026-03-06T02:37:59Z'
-    url: https://github.com/meshcore-dev/MeshCore/releases/tag/room-server-v1.14.0
-    prerelease: false
-    notes: "Change log:\r\n* multibyte path hash support\r\n* new radio AGC reset implementation\r\n* HeltecV4 power fixes\r\n* RAK3401 power optimisations\r\n* Heltec Tracker V2 power fixes"
-  - version: repeater-v1.14.0
-    name: Repeater Firmware v1.14.0
-    datetime: '2026-03-06T02:37:28Z'
-    url: https://github.com/meshcore-dev/MeshCore/releases/tag/repeater-v1.14.0
-    prerelease: false
-    notes: "Change log:\r\n* multibyte path hash support\r\n* new CLI command: “get/set loop.detect …”\r\n* new CLI command: “get/set path.hash.mode …”\r\n* new CLI command: “get bootloader.ver”\r\n* new CLI command: “discover.neighbors”\r\n* new radio AGC reset implementation\r\n* HeltecV4 power fixes\r\n* RAK3401 power optimisations\r\n* Heltec Tracker V2 power fixes"

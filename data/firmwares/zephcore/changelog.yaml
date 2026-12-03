@@ -1,7 +1,130 @@
 source: github
 repo: liquidraver/ZephCore
-updatedAt: '2026-11-01T16:37:59.244Z'
+updatedAt: '2026-12-03T14:42:15.035Z'
 releases:
+  - version: 1.18.3-zephcore
+    name: Firmware 1.18.3-zephcore
+    datetime: '2026-12-03T08:54:59Z'
+    url: https://github.com/liquidraver/ZephCore/releases/tag/1.18.3-zephcore
+    prerelease: false
+    notes: >-
+      # ZephCore 1.18.3-zephcore
+
+
+      A failed-login limit that really limits, faster and less colliding transmits on a busy
+      channel, repeaters that
+
+      stop re-flooding damaged packets, a fix for nodes
+
+      that fell silent after 25 days, clocks that can be set back when they run fast, and a working
+      charger on the
+
+      LilyGo T-Impulse Plus.
+
+
+      > [!NOTE]
+
+      > A normal upgrade keeps your identity, settings, contacts and phone pairing.
+
+
+      > [!IMPORTANT]
+
+      > Scripts that read `gps` output, or set `backoff.multiplier`, need updating. See [Command
+      changes](#command-changes).
+
+
+      ---
+
+
+      ## Password guessing is stopped
+
+
+      Repeaters and room servers counted wrong passwords but still accepted the right one at any
+      rate. Now, **after
+
+      four wrong passwords in three minutes, no password is checked** (admin or guest, right or
+      wrong) until the three
+
+      minutes are over. Clients already on the access list still log in, as does the USB console;
+      use either if
+
+      someone in range keeps password logins closed this way.
+
+
+      Guessing a message's check code is limited the same way, on every node: **after four packets
+      that claim to come
+
+      from one of your contacts or clients but fail their check within five minutes**, packets from
+      contacts or clients
+
+      whose ID starts with the same byte are not read until the five minutes are over.
+
+
+      ## Busy channels: fewer collisions, shorter waits
+
+
+      - **Retries spread wider.** A node that finds the channel busy now waits one of 10 short steps
+      (about 12 ms each
+        on default settings) instead of one of three long ones, counted from the end of the packet it heard. Neighbours
+        that waited out the same packet no longer transmit on top of each other.
+      - **Repeaters forward sooner.** The random hold of up to 2 s before a forward is replaced by
+      the same short step;
+        repeaters with many neighbours use up to 64 steps. On a busy roof repeater the delay per hop fell from 2.6 to
+        2.1 s with no more collisions.
+      - **SX1262 boards check the channel for the right length.** Since 1.16.5 they listened 16
+      symbols instead of 4
+        before transmitting, which was slow and could miss a packet at SF9 and above.
+      - **Adaptive CAD and the noise floor are steadier.** Packets the node hears but cannot decode
+      no longer count as
+        false alarms, and brief false dips no longer pull the noise floor down by 3 dB.
+      - **SX126x nodes with `rxduty` on receive and forward more on a busy channel.** A transmit no
+      longer waits for the
+        radio to wake from its listening sleep, which made it start just as the radio began catching the next packet.
+      - **A long burst of traffic no longer restarts the radio.** The stuck-radio restart now waits
+      for 10 s without
+        a completed packet.
+      - **A packet held back by a busy channel keeps its place in line.** It used to go behind
+      packets queued after it,
+        so the one that had waited longest went out last.
+      - **No more endless waits on a busy channel.** A packet that listen-before-talk has held back
+      for 15 s is sent
+        anyway, while the app on the other end still waits for it (`set cad.ceiling`, 5-59 s). A packet the node is
+        receiving at that moment still goes first.
+
+      New `get lbt.stats` shows how listen-before-talk is doing;
+
+      the `lbt_logging.conf` build option logs every transmit attempt, with how full the send queue
+      is.
+
+
+      ## Repeaters stop re-flooding damaged copies
+
+
+      LoRa's checksum lets some errors in the last two bytes of a packet through. A repeater cannot
+      tell such a copy is
+
+      damaged, and because its bytes changed it looks like a new packet, so the whole mesh used to
+      flood it again: on a
+
+      busy repeater about one forward in ten was a copy nobody could read. Now **a repeater does not
+      forward a copy that
+
+      is a few bits off a packet it has just forwarded** and has heard at least twice. Every packet
+      is still forwarded
+
+      once. `get twin.guard` shows how many copies were held back; `set twin.guard off` turns it
+      off.
+
+
+      ## LilyGo T-Impulse Plus
+
+
+      The battery now charges on USB without LilyGo's firmware first, the wristband no longer
+      restarts every few
+
+      minutes on USB (which dropped Bluetooth),
+
+      …
   - version: 1.18.2-zephcore
     name: Firmware 1.18.2-zephcore
     datetime: '2026-11-01T12:42:46Z'
@@ -1297,9 +1420,3 @@ releases:
     url: https://github.com/liquidraver/ZephCore/releases/tag/v20260619.094253
     prerelease: false
     notes: "# ZephCore v1.16.3-zephyr\r\n\r\n> (re-re-re-release(last time I swear) with the \"smearing fix on eink after the full update\" and \"automount error on a freshly formatted node\")\r\n\r\n> [!IMPORTANT]\r\n> ## Before you upgrade\r\n>\r\n> **Updating from v1.16.2** — clean flash, no re-bond required, bonds survive.\r\n>\r\n> **Updating from v1.16.1 or older** — flash the firmware; the firmware detects the old installation on first boot and clears the BLE bond storage automatically. Your identity, contacts, channels, and prefs are preserved. You will need to **re-bond** your phone/desktop once (old pairings were stored in a different location that v1.16.2 moved away from). No formatter tool required.\r\n>\r\n> **Coming from Arduino MeshCore** — flash the firmware; it detects the incompatible filesystem on first boot and formats automatically. Everything starts fresh (new identity, clean storage). No formatter tool required.\r\n>\r\n> Take this with a grain of salt tho… try the formatters if anything anomalous happens with your node.\r\n\r\n---\r\n\r\nThis is a GPS-focused release: it stops a battery-killing bug on GPS trackers, puts the GPS duty cycle under your control, and follows up the v1.16.2 ESP32 pairing work with a fix for recent Android phones.\r\n\r\n## Highlights\r\n\r\n### Fixed: ThinkNode M1 draining its battery in a day\r\nOn the ThinkNode M1, the GPS module was never actually powered down between fixes — the reset line was mislabeled in the board definition and held permanently released, so the receiver kept drawing current even when the firmware thought it was asleep. A full battery could disappear in roughly a day with GPS enabled.\r\n\r\nThe M1 now asserts the GPS hardware reset on standby, so the GPS genuinely stops between fixes. If you run an M1 with GPS on, this is the fix you want.\r\n\r\n### New: configurable GPS duty cycle — `set gps duty <seconds>`\r\nYou can now decide how your node handles GPS, instead of it being baked in:\r\n\r\n- **`set gps duty <seconds>`** — how long the GPS sleeps between fixes. Persists to flash and applies immediately.\r\n- **`set gps duty 0`** — **always-on**: the GPS never sleeps. It streams fresh fixes (so telemetry is always current) and stays on long enough to download a full almanac.\r\n- **`set gps duty default`** — reset to the role default.\r\n- **`get gps duty`** — show the now-effective interval.\r\n\r\nThis unifies repeaters and companions behind one knob. **Repeaters default to 48 h** (GPS wakes only for periodic time-sync) and **companions to 5 minutes** — both now adjustable. Existing repeaters are migrated automatically; nothing to do.\r\n\r\n> Bad input is rejected with a usage hint, and the value is clamped to a sane range (10 s … 1 week, or 0 for always-on).\r\n\r\n### Fixed: GPS no longer pins itself on waiting for a first fix\r\nPreviously, after enabling GPS a companion would keep the receiver powered **indefinitely** until it got its first fix — so a node left somewhere without sky view (indoors, in a bag) could quietly drain its battery forever. The first cold-start acquisition is now bounded (5 minutes by default, enough for a genuine cold start), after which the node drops into its normal duty cycle whether or not it got a fix.\r\n\r\n### Fixed: ESP32 Secure Connections pairing (Pixel 7 / recent Android)\r\nFollowing the v1.16.2 ESP32 pairing fix, SC-capable centrals — notably recent Android phones like the Pixel 7 — still failed to bond: the controller's encryption table was left uninitialized because the relevant code was guarded on an ESP-IDF symbol that never exists in a Zephyr build, so the link dropped with a MIC failure at encryption start. The guard is corrected (carried as a managed `hal_espressif` patch), and SC pairing now completes. Legacy-pairing devices were unaffected and continue to work. Thanks @seagull9000.\r\n\r\n## Other fixes and improvements\r\n\r\n- **Fixed: GPS always-on on a freshly flashed companion** — a new install would default `gps_interval` to 0 (always-on) instead of the intended 5-minute duty cycle, causing the \n…"
-  - version: v20260616.202853
-    name: Firmware v20260616.202853
-    datetime: '2026-06-16T20:29:09Z'
-    url: https://github.com/liquidraver/ZephCore/releases/tag/v20260616.202853
-    prerelease: false
-    notes: "# ZephCore v1.16.2-zephyr\r\n\r\n> [!IMPORTANT]\r\n> ## Before you upgrade — please read\r\n>\r\n> This release changes where devices store their BLE pairing data. The change affects **all platforms**, but the upgrade steps differ:\r\n>\r\n> **All boards (nRF52 *and* ESP32): you must re-bond.** Existing phone/desktop pairings will not carry over. After flashing, remove the old pairing from your device's Bluetooth settings (and from the ZephCore app), then pair again from scratch.\r\n>\r\n> nRF **should** update cleanly, but I recommend doing a flash erase + flash fw + import backup to be absolutely sure. Formatters can be found in the repo's [formatter folder](https://github.com/liquidraver/ZephCore/tree/master/formatter). Check your softdevice version before using one.\r\n\r\n---\r\n\r\n## Highlights\r\n\r\n### Critical fix: ESP32 Bluetooth pairing restored\r\nOn the updated Zephyr 4.4.1 base, ESP32 boards could advertise but **never completed pairing** — the Espressif Bluetooth controller would assert the moment a phone began to pair. This release restores the controller's link-layer encryption so pairing works again. If you have an ESP32-based node (Heltec, XIAO, Station G2, T-Beam, etc.), this is the fix you've been waiting for.\r\n\r\nAdditionally, **Android \"connect from app\" now works on ESP32.** Advertising now always exposes the stable identity address, so the Android companion app's in-app connect flow succeeds while iOS pairing continues to work.\r\n\r\n### BLE pairing data moved to its own storage area\r\nBluetooth bonds previously shared the same filesystem as your identity, preferences, and contacts. They now live in a dedicated, isolated storage partition (NVS) on **both nRF52 and ESP32**. This means a busy pairing store can no longer corrupt your contacts or settings, and pairing writes never touch your user data.\r\n\r\nA factory reset (`erase`) now also clears stored BLE bonds, then reboots automatically so everything comes back up clean — previously bonds could survive an erase.\r\n\r\n### New board: Heltec Wireless Tracker V1.1 (ESP32-S3 + SX1262), thanks to @seagull9000\r\nFull support for the Heltec Wireless Tracker V1.1 companion (ESP32-S3 + SX1262 radio + ST7735R TFT + UC6580 GPS), including:\r\n- Correct battery ADC routing (avoids a wiring conflict in the upstream board definition that otherwise broke all LoRa SPI reads)\r\n- Battery voltage/percentage readings\r\n- Onboard GNSS\r\n- Status-LED heartbeat\r\n- OLED/TFT display and BLE companion transport\r\n\r\n\r\n### New board: LilyGo T-Beam v1.2 (SX1262)\r\nFull support for the classic-ESP32 LilyGo T-Beam v1.2 with the SX1262 radio, including:\r\n- AXP2101 power management (LoRa + GPS rails brought up automatically at boot)\r\n- **Battery fuel-gauge readings** over I2C — accurate battery voltage and percentage, even though this board has no battery ADC\r\n- Onboard GNSS (NEO-6M / NEO-M8N)\r\n- The user button wired up (short press = page/select, long press = action)\r\n- OLED display, BLE companion transport, and CLI-based repeater mode\r\n\r\n> Note: classic-ESP32 repeaters (e.g. T-Beam) run CLI-only and do not include WiFi-AP OTA — the WiFi driver buffers plus OTA heap don't fit the classic ESP32's RAM. ESP32-S3 / C-series repeaters keep WiFi OTA.\r\n\r\n### E-paper anti-ghosting\r\nE-paper displays now perform a periodic full refresh (every 8 partial updates by default) to clear the faint \"ghost\" images that build up where text changes most often, like the status bar. The interval is configurable build-time, and the feature is automatically ignored on OLED/TFT screens that don't ghost.\r\n\r\n### More reliable companion connection (Linux / native transport)\r\nThe native TCP transport now applies the same congestion control already used over Bluetooth. Instead of silently dropping data when the connection is briefly saturated (for example, an incoming message arriving during a large contact/channel import), it now back-pressures and retries, and important protocol responses are never dropped. A stalled peer that stops reading is cleanly dis\n…"
