@@ -4,16 +4,16 @@
     "githubStars": 52,
     "githubForks": 7,
     "githubWatchers": 2,
-    "githubOpenIssues": 4,
+    "githubOpenIssues": 6,
     "githubContributors": 3,
     "releaseDownloads": 1391,
     "latestReleaseDownloads": 325,
-    "lastChecked": "2026-12-03"
+    "lastChecked": "2026-12-04"
   },
   "verification": {
     "sourceAvailable": true,
     "releasesAvailable": true,
     "ciBuilds": true,
-    "lastChecked": "2026-12-03"
+    "lastChecked": "2026-12-04"
   }
 }
