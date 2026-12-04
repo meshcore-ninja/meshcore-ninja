@@ -1,7 +1,98 @@
 source: github
 repo: ALLFATHER-BV/wadamesh
-updatedAt: '2026-12-03T14:42:12.969Z'
+updatedAt: '2026-12-04T08:54:13.508Z'
 releases:
+  - version: beta_110
+    name: wadamesh beta_110
+    datetime: '2026-12-03T16:44:21Z'
+    url: https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_110
+    prerelease: true
+    notes: >-
+      Test build, on top of beta_109. Stable stays **beta_109**.
+
+
+      Flash it at **[wadamesh.com](https://wadamesh.com/#install)** (switch the toggle to Beta), or
+      update on the device if you have "Get test builds (beta)" turned on.
+
+
+      **@jcyrio** made the T-Deck Pro and Max e-paper faster and kept the clock across a restart,
+      **@oumike** made short messages count their repeaters and sent the Display brightness slider,
+      map names and a round of ThinkNode M9 fixes, **@thepacket** brought 25 radio diagnostic apps
+      to the Store, **@Momo8289** a SMAZ Compress app and **@FinestDice17** HomeBase.
+
+
+      ### Fixes
+
+
+      - **Do Not Disturb means now.** The DND tile in the control panel and the Home widget switch
+      on **Quiet now**, on until you switch it off, on every board. Before, they only armed the
+      daily window (22:00 to 06:00 by default), so in the daytime the tile lit up and nothing went
+      quiet. While DND is on, "Flash on new message" no longer wakes the screen or lights the keys
+      either. The daily window stays in **Settings > Sound**, next to a Quiet now switch. Reported
+      by ge0rg.
+
+      - **Wi-Fi scan away from home** no longer sits on "Scanning...": the radio kept retrying a
+      saved network that was not around, which blocked the scan. The scan now stops that attempt
+      first and joins again afterwards. Reported by ge0rg.
+
+      - **Settings > App permissions** lists every installed app. It stopped at 12, so the 13th app
+      had no switches. Each app now shows how many permissions it has, and a tap opens its switches.
+      Reported by ge0rg and randomdive.
+
+      - **"Heard by N repeaters"** counts the repeats of short messages: the radio listens again the
+      moment a send ends, instead of after the screen has redrawn, by which time a nearby repeater's
+      echo was already gone. By **@oumike** (#933), reported by **@DomM1955** (#927).
+
+      - **"Clock not set" after a restart** is gone on boards without a clock chip: a software
+      restart keeps a current time that lost under a minute. A power cut, a crash or a watchdog
+      reset still starts from the saved floor. By **@jcyrio** (#931).
+
+      - **A message of only spaces** is not sent; it showed as a blank bubble on every radio on the
+      channel. By **@jcyrio** (#930).
+
+      - **ThinkNode M9:** paste works in Add contact and in Create or Join private channel, Back
+      closes only the Cut, Copy and Paste menu, the lock screen says to press OK twice to unlock,
+      and option sheets open on the current choice instead of the close button. By **@oumike**
+      (#943), reported by **@jcyrio** (#940) and in #944.
+
+
+      ### New
+
+
+      - **Brightness in Settings > Display > Screen**, the same level as the control panel's slider.
+      By **@oumike** (#942), asked for by **@SuspectTheGoose** (#941). On the T-LoRa Pager, Shift +
+      turn still sets it from anywhere, and the docs now say so.
+
+      - **Names on the map** beside contact markers from zoom 15, so a dot can be told apart without
+      tapping it; **Map options > Names at zoom 15+** turns it off. By **@oumike** (#947), asked for
+      by **@caffeine-1** (#934).
+
+      - **Heard traffic** on the map also runs to a Discovered repeater with a position, not only to
+      repeaters saved as contacts. Asked for by gubbinsgalore.
+
+      - **Scroll bars** on sheets and lists that hold more than they show, such as a contact's
+      actions. Asked for by ge0rg and gm1dsv3990.
+
+      - **GPS for apps:** a Lua app that reads the GPS keeps the GPS saver from resting the receiver
+      while it is open, so a GPS status app sees live satellites with the battery saver on.
+
+      - **T-Deck Pro and T-Deck Max:** faster e-paper updates, sending the frame straight to the
+      panel and only the rows that changed, and one panel update per tap instead of two or three
+      (#928, #929). "Flash on new message" lights the keyboard (#935), and the Pro names the top
+      button as BOOT (#932). All by **@jcyrio**.
+
+      - **Store room:** 96 apps in the catalog, up to 64 installed.
+
+      - **M5Stack Cardputer Zero:** a `.deb` package for apt and the CardputerZero app store, next
+      to the archive. By **@oumike** (#949).
+
+
+      ### Apps
+
+
+      - **25 radio diagnostic apps:** Reps Heard, Link M
+
+      …
   - version: beta_109
     name: wadamesh beta_109
     datetime: '2026-11-27T20:46:18Z'
@@ -1594,120 +1685,5 @@ releases:
 
       - Text wraps only at spaces now, so a wrapped line no longer starts with a stray space after a
       comm
-
-      …
-  - version: beta_90
-    name: wadamesh beta_90
-    datetime: '2026-10-07T10:00:07Z'
-    url: https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_90
-    prerelease: true
-    notes: >-
-      Test build, on top of the beta_89 redesign. Stable stays **beta_85**.
-
-
-      Flash it at **[flasher.wadamesh.com](https://flasher.wadamesh.com)** (switch the toggle to
-      Beta), or update on the device if you have "Get test builds (beta)" turned on.
-
-
-      ## Colour is back
-
-
-      Several of you said the colour was what set wadamesh apart, and the beta_89 redesign took most
-      of it out. This build puts it back as choices on a new **Theme** page, and turns **MORE
-      COLORS!** on for everyone in its Regular style. If you liked the calm look of beta_89, turn
-      MORE COLORS! off on the Theme page.
-
-
-      ## The Theme page
-
-
-      Settings > Theme, under Device. It opens on a **preview** of the launcher, a chat and the send
-      button in whatever you pick, so you see the result before anything restarts. Under it:
-
-
-      - **Mode:** Night and Day as two small screens, with High contrast under them.
-
-      - **Accent colour:** the swatches on the page, and Custom for any other colour.
-
-      - **Colour:** MORE COLORS! with its style right under it (Regular, Neon, Pastel), and Taste
-      the rainbow.
-
-      - **Chats:** chat icons (Glyphs or Initials), Colourful bubbles, and Compact messages.
-
-
-      The mode, the accent and the colours wait for one **Apply and restart** button on the preview.
-      Scroll past the preview and the button stays in reach in a slim bar under the title, beside
-      six dots in the colours you picked; tap the dots to go back up to the preview. The chat looks
-      apply at once. Holding the theme chip in the control panel opens the page. Appearance, High
-      contrast, the accent colour, Colourful chat bubbles and Compact messages moved here from
-      Display.
-
-
-      ## MORE COLORS!, three ways
-
-
-      One switch that turns the calm redesign up. The layout stays the same in all three styles;
-      what changes is how colour is used.
-
-
-      - **Regular** gives every section its own colour (the launcher, the Settings list, the tab
-      bar), shows the status icons in colour (signal by strength, battery by level, Wi-Fi and
-      Bluetooth tinted) and draws every name and glyph in its own hue.
-
-      - **Neon** is full cyberpunk: a near-black violet ground, electric cyan, hot magenta, laser
-      yellow and acid lime, with lit edges on tiles, buttons and bubbles. Your accent stays yours,
-      pushed to full brightness.
-
-      - **Pastel** is soft: mint, baby blue, lavender, peach and rose on a warm dark ground.
-
-
-      ## Taste the rainbow
-
-
-      Every app, Settings page and tab gets its own place on the colour wheel, in the style you
-      picked, and a few things move:
-
-
-      - the tab marker, the chats count and the keyboard focus ring slowly travel round the colour
-      wheel,
-
-      - buttons dip when you press them,
-
-      - a new message lands with a flash of its sender's colour,
-
-      - the lock screen mark, the boot mark and the screensaver's nodes light up in colour.
-
-
-      The motion only touches small things, and it rests while the screen is off, locked or showing
-      the screensaver. Turning it on still says "Taste the rainbow!", now with a burst of coloured
-      dots.
-
-
-      ## Chats
-
-
-      - **Chat icons:** Glyphs (the dot marks) or **Initials**, the old look of the first two
-      letters of the name in a coloured ball. It applies at once and reaches every icon: the chat
-      list, contacts, the conversation header, the lock screen cards and the new-message card. A
-      chat icon you picked yourself still wins.
-
-      - **Names are always in colour now.** The Colourful bubbles switch colours the bubbles too,
-      your own included, as it did before the redesign. Mentions of you keep their blue bubble.
-
-      - **Day mode** draws names and glyphs on its light lists in a deeper shade of their colour, so
-      they read on white, and keeps the bright one inside the dark bubbles.
-
-
-      High contrast keeps its own fixed colours, so the colour switches are greyed out while it is
-      on. The e-paper T-Deck Pro and Max show only the chat looks.
-
-
-      ## Smaller changes
-
-
-      - Every image is 30 KB smaller: the boot logo was stored in it twice. That also leaves the
-      Heltec V4 room for everything in this build, the motion included.
-
-      - Text that is new in this build shows in English for now. The translations fo
 
       …

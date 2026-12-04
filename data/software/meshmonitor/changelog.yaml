@@ -1,7 +1,136 @@
 source: github
 repo: Yeraze/meshmonitor
-updatedAt: '2026-12-03T14:42:38.168Z'
+updatedAt: '2026-12-04T08:54:34.751Z'
 releases:
+  - version: v4.18.2-rc3
+    name: v4.18.2-rc3
+    datetime: '2026-12-03T19:33:19Z'
+    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.2-rc3
+    prerelease: true
+    notes: >-
+      # MeshMonitor v4.18.2-rc3
+
+
+      > ⚠️ **Pre-release.** This is a release candidate for testing. Docker images are not tagged
+      `latest`.
+
+
+      ## Summary
+
+
+      This release candidate adds Pixel Paint: draw a small 16×16 picture in the image dialog and
+      send it as an MCOimg, matching MeshCore One. On MeshCore companions running firmware 1.15 or
+      newer, channel pictures now go out as group data, with MeshCore One's 165-byte budget, and
+      pictures that MeshCore One sends that way now show up in chat instead of being dropped.
+      MeshCore remote admin supports the firmware 1.19 read-only password: MeshMonitor detects the
+      role a login was granted, blocks write actions for read-only and guest sessions, and lets you
+      set or clear `ro.password` on 1.19+ repeaters. The MT↔MC Bridge now threads replies across
+      protocols: a MeshCore `@[name]` or `@[MT@name]` mention becomes a threaded Meshtastic reply,
+      and a Meshtastic reply to a relayed MeshCore message comes out as an `@[name]` mention. The
+      Battery (estimated) graph can now be favorited, and Mark all as read scrolls the open chat to
+      the newest message. Fixes cover the delete-message permission check for channel 0 and DMs,
+      mark-read on non-primary sources, DM search results opening the wrong conversation, and the
+      remote settings "guest password is set" note resetting after a save. `mysql2` moves to 3.26.1
+      for an SQL injection fix, and MySQL connections can now use TLS.
+
+
+      ## Features
+
+      - feat(mcoimg): Pixel Paint and MeshCore channel pictures as group data (#6680) #6691
+
+      - feat(meshcore): show MCOimg pictures sent as channel datagrams (#6680) #6686
+
+      - feat(meshcore): read-only password and granted login role (#6682) #6688
+
+      - feat(automations): thread MT↔MC Bridge replies across protocols (#6667) #6687
+
+      - feat(automations): let the MT↔MC Bridge pass @[MT@name] mentions (#6667) #6690
+
+      - feat(telemetry): allow favoriting the Battery (estimated) graph (#6674) #6685
+
+      - feat(messages): scroll the open chat to newest on Mark all as read (#6644) #6684
+
+
+      ## Bug Fixes
+
+      - fix(messages): classify DMs by channel -1 in DELETE /api/messages/:id #6669
+
+      - fix(messages): send sourceId when marking messages read #6670
+
+      - fix(search): open and label DM results by their peer, not the sender #6671
+
+      - fix(meshcore): keep the guest password note after a remote settings save #6689
+
+      - fix(mysql): keep MySQL 8 connecting after the mysql2 3.25 upgrade #6694
+
+
+      ## Tests / CI
+
+      - test(mco-image): raise high-level encoder fixture timeout to 300s #6681
+
+      - chore(release): v4.18.2-rc3 #6693
+
+
+      ## Security / Dependencies
+
+      - [Snyk] Security upgrade mysql2 from 3.24.6 to 3.25.0 (lockfile resolves 3.26.1) #6633
+
+
+      ## Translations
+
+      - Translations update from Hosted Weblate #6594
+
+
+      ## Issues Resolved
+
+      - #6644 Mark all as read scrolls open chat to newest message
+
+      - #6667 MT↔MC Bridge: map replies to the original sender across protocols
+
+      - #6674 Allow favoriting the Battery (estimated) telemetry graph
+
+      - #6680 MeshCore: display im4: channel-data datagrams (Pixel Paint from MeshCore One)
+
+      - #6682 MeshCore 1.19.0: support repeater/sensor read-only password
+
+
+      ## New Contributors
+
+      Thank you @giannoug for your first contributions (#6669, #6670, #6671)!
+
+
+      ## Upgrade Notes
+
+      - **MySQL:** `DATABASE_URL` now accepts `?ssl=true` (or `ssl=skip-verify` for self-signed
+      certificates) and `?allowPublicKeyRetrieval=false`. Existing installs need no change. If your
+      MySQL URL already has either setting, it now takes effect.
+
+      - Migration 256 upgrades the loop guards of saved MT↔MC Bridge automations that still match
+      the stock template, so `@[MT@name]` mentions pass. Rules you edited keep their old guards.
+
+      - Hardware validation of channel-data pictures (MeshCore 1.15+) and the 1.19 read-only login
+      is still pending; please report any problems.
+
+
+      **Full Changelog**: https://github.com/Yeraze/meshmonitor/compare/v4.18.2-rc2...v4.18.2-rc3
+
+
+      ## 🚀 MeshMonitor v4.18.2-rc3
+
+
+      ### 📦 Installation
+
+
+      **Docker (recommended):**
+
+      ```bash
+
+      docker run -d \
+        --name meshmonitor \
+        -p 8080:3001 \
+        -v meshmonitor-data:/data \
+        ghcr.io
+      …
   - version: v4.18.2-rc2
     name: v4.18.2-rc2
     datetime: '2026-12-03T01:04:59Z'
@@ -2301,94 +2430,3 @@ releases:
       - MeshCore traces in the Traceroute Exp
 
       …
-  - version: v4.17.3-rc3
-    name: v4.17.3-rc3
-    datetime: '2026-11-06T20:51:56Z'
-    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.17.3-rc3
-    prerelease: true
-    notes: >-
-      # MeshMonitor v4.17.3-rc3
-
-
-      > ⚠️ **Pre-release (release candidate).** For testing; not tagged `latest`.
-
-
-      Third release candidate for 4.17.3. Builds on rc2 with MeshCore heard-by/relay-confirmation
-      work, a new encrypted device-key store, several UI parity fixes, and an automation safety fix.
-
-
-      ## Features
-
-      - **MeshCore: colour map nodes by gateway** for MQTT sources (#6205, #6175)
-
-      - **MeshCore: Required Repeaters list** with ANY/ALL mode + shared heard-by bubble (#6206,
-      #6193)
-
-      - **MeshCore: heard repeaters for sent DMs** (#6209, #6194)
-
-      - **MeshCore: store device private key encrypted** + server-side DM decrypt, Phase 1 (#6218,
-      #6195)
-
-      - **MeshCore: inline Script Management panel** in the Auto Responder (#6227, #6223)
-
-      - **UI: relative-time tooltip** on message timestamp hover (#6215, #6214)
-
-
-      ## Bug Fixes
-
-      - **Automation: cut Meshtastic sends to 200 bytes** so long relayed/script bodies actually
-      deliver (#6203, #6202)
-
-      - **MeshCore: preserve channel relay confirmations** across stale updates, incl. the DM-view
-      follow-up (#6212, #6225)
-
-      - **MeshCore: record heard hop count** for repeater-ingested adverts; stop drawing far
-      repeaters as direct (#6221, #6220)
-
-      - **UI: landscape section-nav rail** for every SectionNav page, not just Device Config (#6216,
-      #6211)
-
-      - **UI: sentence auto-capitalization** in chat inputs (#6217)
-
-      - **Apprise:** allow up to 30 s for a notification to send (#6207)
-
-
-      ## Docs
-
-      - README & website screenshots refreshed from the live demo (#6208)
-
-      - Automation: Meshtastic ↔ Reticulum DM relay recipe (#6204)
-
-
-      **Full changelog:** https://github.com/Yeraze/meshmonitor/compare/v4.17.3-rc2...v4.17.3-rc3
-
-      ## 🚀 MeshMonitor v4.17.3-rc3
-
-
-      ### 📦 Installation
-
-
-      **Docker (recommended):**
-
-      ```bash
-
-      docker run -d \
-        --name meshmonitor \
-        -p 8080:3001 \
-        -v meshmonitor-data:/data \
-        ghcr.io/Yeraze/meshmonitor:4.17.3-rc3
-      ```
-
-
-      ### 🧪 Testing
-
-      ✅ All tests passed
-
-      ✅ TypeScript checks passed
-
-      ✅ Docker images built for linux/amd64, linux/arm64, linux/arm/v7
-
-
-      ### 📋 Changes
-
-      See commit history for detailed changes.

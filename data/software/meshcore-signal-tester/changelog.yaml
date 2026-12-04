@@ -1,7 +1,13 @@
 source: github
 repo: kybl/meshcore-signal-tester
-updatedAt: '2026-11-10T16:13:43.150Z'
+updatedAt: '2026-12-04T08:54:30.806Z'
 releases:
+  - version: v1.3.4
+    name: v1.3.4
+    datetime: '2026-12-03T16:59:04Z'
+    url: https://github.com/kybl/meshcore-signal-tester/releases/tag/v1.3.4
+    prerelease: false
+    notes: "### Added\r\n\r\n- **The 3D map can be zoomed out to see the surroundings**: zooming out past\r\n  the map now grows it to cover the visible area (up to ~30 km around), so a\r\n  repeater several kilometres away can be brought into view. Before, the map\r\n  covered only the measured spot.\r\n\r\n### Fixed\r\n\r\n- **Android: CSV import did nothing on some phones (Xiaomi)** where the system\r\n  file picker reports an exported file as 0 bytes. The app now reads the\r\n  selected file itself, whatever size is reported.\r\n- An empty CSV file is now reported instead of being silently ignored.\r\n\r\n### Changed\r\n\r\n- Development (test) builds show their version as an amber `-dev` badge in the\r\n  header, so they can't be mistaken for a release."
   - version: v1.3.3
     name: v1.3.3
     datetime: '2026-11-10T08:38:13Z'
