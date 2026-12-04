@@ -1,7 +1,55 @@
 source: github
 repo: ALLFATHER-BV/wadamesh
-updatedAt: '2026-12-04T08:54:13.508Z'
+updatedAt: '2026-12-04T18:48:34.904Z'
 releases:
+  - version: beta_111
+    name: wadamesh beta_111
+    datetime: '2026-12-04T13:53:03Z'
+    url: https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_111
+    prerelease: true
+    notes: >-
+      Test build, on top of beta_110. Stable stays **beta_109**.
+
+
+      Flash it at **[wadamesh.com](https://wadamesh.com/#install)** (switch the toggle to Beta), or
+      update on the device if you have "Get test builds (beta)" turned on.
+
+
+      wadamesh now runs on **MeshCore 1.19**. **@oumike** merged 1.19 into meshcomod
+      (ALLFATHER-BV/meshcomod#69), which is where wadamesh takes its core from, and catparty asked
+      for it.
+
+
+      ### New
+
+
+      - **MeshCore 1.19** (meshcomod v1.19.0), shown in About.
+
+
+      ### Fixes from MeshCore 1.19
+
+
+      - A packet that arrives **without a CRC** is dropped by the radio layer instead of being
+      handed to the mesh, and the radio library moves to **RadioLib 7.8.1**.
+
+      - A text message from another node must be **valid UTF-8**; one that is not is ignored instead
+      of shown as garbage.
+
+      - **Empty contact slots** are skipped when adverts are matched, contacts are searched and a
+      contact is removed.
+
+      - A flood sent with **region scope 0** counts as unscoped, so it is passed on like any other
+      flood.
+
+      - **Companion app:** a contact name sent by the app always ends inside its field, and a
+      channel message frame that is too short to hold a message is refused instead of read past its
+      end.
+
+
+      All P4 variants are freshly built for this release.
+
+
+      Full notes: `release-notes/beta_111.txt`.
   - version: beta_110
     name: wadamesh beta_110
     datetime: '2026-12-03T16:44:21Z'
@@ -1575,115 +1623,3 @@ releases:
 
       Built and checked on a LilyGo T-Deck. Every other board builds. Please report what you find
       with "Send a test report" in Settings > About, or an issue here.
-  - version: beta_91
-    name: wadamesh beta_91
-    datetime: '2026-10-08T22:53:48Z'
-    url: https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_91
-    prerelease: true
-    notes: >-
-      Test build, on top of beta_90. Stable stays **beta_85**.
-
-
-      Flash it at **[flasher.wadamesh.com](https://flasher.wadamesh.com)** (switch the toggle to
-      Beta), or update on the device if you have "Get test builds (beta)" turned on.
-
-
-      **Home looks different in this build: it is made of widgets now.** Your old Home is still
-      there as the **Commander** preset, in Settings > Display > Home.
-
-
-      ## Home is widgets
-
-
-      Home is now a grid of widgets you arrange yourself. **Hold any widget** to arrange Home:
-
-
-      - drag a widget to move it, and pick its size: small, wide or large,
-
-      - add widgets from the catalog, or take them away,
-
-      - set each widget's own options (which chat, which node, which app, which switches).
-
-
-      Each orientation keeps its own layout. Start from a preset: **Glance** (the new default),
-      **Commander** (the old Home, rebuilt from widgets), **Radio**, **Minimal** or **Sensors**.
-
-
-      Twenty-four widgets: clock, sun and moon, system, note, unread, chat, mentions, heard,
-      nearest, remote sensor, radio, signal, airtime, GPS, position, battery, sensors (Expansion
-      Kit), links, advert, app, switches and app widgets, plus a **mesh radar** on the 8 MB boards
-      and a **compass** on the ThinkNode M9. Tapping a widget opens what it shows.
-
-
-      - **Unread, Chat and Mentions** have a large size that lists the messages themselves. Mentions
-      now shows the message that names you, not the chat's latest line, and counts messages instead
-      of chats.
-
-      - **Lua apps can put a widget on Home** with `wada.widget.set` (boards with the extended SDK).
-      Airtime 1.5 does.
-
-      - Keypad boards arrange Home from **Settings > Display > Home**; the M9 can also hold Enter.
-
-
-      ## A background behind every screen
-
-
-      **Settings > Theme > Background** has five choices:
-
-
-      - **Still aurora** (the default): soft light behind every screen in your accent colour, every
-      colour with Taste the rainbow.
-
-      - **Moving aurora**: the same, drifting in a slow loop. It only moves while you are not
-      touching anything, and stays still with the battery saver on.
-
-      - **Colour**: any colour from the picker.
-
-      - **Image**: open a JPEG in Files and tap **Set as background**.
-
-      - **None**: the plain black page (the light page by day).
-
-
-      A colour or a picture is darkened, or lightened by day, just enough for all text to stay
-      readable. Like the other colour settings it waits for Apply and restart. The Heltec V4 has no
-      picture option: a full-screen picture takes too much of its memory.
-
-
-      Over a background, **cards and Home widgets are glass**: the background shows through them.
-      The **top bar is smoked glass**, dark at night and light by day, and the dark band under the
-      tall bar on settings pages is gone.
-
-
-      ## GPS and battery
-
-
-      - **A GPS icon in the top bar:** a grey crosshair while it searches, a lit pin once it has a
-      position. It hides while GPS is off.
-
-      - **GPS battery saver**, in Settings > GPS > Battery: the GPS rests between position checks
-      (every 2, 5, 15 or 30 minutes) and stays awake while the map, the GPS page or Discover is
-      open. Boards with a GPS power switch turn it off; a u-blox receiver like the T-Deck Plus's is
-      told to stop instead, so switching GPS off on the T-Deck now saves power too.
-
-      - **The battery saver works with Bluetooth or Wi-Fi on.** It used to wait until both were off,
-      which was almost never; now only a connected phone app or someone watching the web view holds
-      it off. It also rests the GPS and keeps a moving background still.
-
-
-      ## Smaller changes
-
-
-      - **Navigation bar position:** bottom, top, left or right (Settings > Display > Navigation
-      bar). On the left or right it becomes a rail.
-
-      - Every settings page now uses the same cards and rows as the rest of the redesign.
-
-      - The app drawer scrolls more smoothly: Home was redrawn underneath it on every frame.
-
-      - The screensaver guards better against burn-in: the picture turns slowly (once an hour),
-      drifts a few pixels, and the status moves to another corner every two minutes.
-
-      - Text wraps only at spaces now, so a wrapped line no longer starts with a stray space after a
-      comm
-
-      …

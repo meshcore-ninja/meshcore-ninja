@@ -1,7 +1,76 @@
 source: github
 repo: venamartin/meshtrax
-updatedAt: '2026-12-02T10:22:22.617Z'
+updatedAt: '2026-12-04T18:48:59.944Z'
 releases:
+  - version: v1.13.0
+    name: Release v1.13.0
+    datetime: '2026-12-04T18:05:55Z'
+    url: https://github.com/venamartin/meshtrax/releases/tag/v1.13.0
+    prerelease: false
+    notes: >-
+      ## What's Changed
+
+      * feat(settings): Bluetooth PIN row: see and set the radio's PIN by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/482
+
+      * fix(photos): reactions to a photo attach; a heard node names its sender by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/483
+
+      * feat(trace): retry waits from real data, learned on each phone by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/485
+
+      * feat(chats): pin up to 3 chats to the top; chat and contact menus in the app's look by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/486
+
+      * feat(photos): stop a photo while it sends; an hour's emergency lift on photo waits; answers
+      resend like the photo's packets by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/490
+
+      * feat(chats): chat icons: an emoji, an icon or a photo, kept on this phone by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/487
+
+      * fix(desktop): a click on a message opens its path; a right-click, Control-click or long
+      press opens the menu by @venamartin in https://github.com/venamartin/meshtrax/pull/489
+
+      * fix(photos): a photo waits while no repeater hears the radio; 16 s between flooded packets
+      by @venamartin in https://github.com/venamartin/meshtrax/pull/491
+
+      * fix(dm): MeshTrax ACK both ways, version 1 packets that say where the sender hears, counter
+      in characters by @venamartin in https://github.com/venamartin/meshtrax/pull/484
+
+      * docs(photos): a photo next to a text on the air; send times and the emergency switch brought
+      up to date by @venamartin in https://github.com/venamartin/meshtrax/pull/493
+
+      * feat(photos): the photo coming in, as a card: a ring of its packets, the sender, one line of
+      facts by @venamartin in https://github.com/venamartin/meshtrax/pull/494
+
+      * feat(chats): filters All | Unread and Channels, People, Rooms by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/492
+
+      * feat(photos): the repair packet is on by default by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/495
+
+      * fix: what the 1.13.0 review found in DMs, photos, chats and desktop clicks by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/496
+
+      * fix(chats): a pull for the filters never marks read; the next pull does by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/497
+
+      * fix(photos): a photo's status row follows the packet going by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/498
+
+      * chore(l10n): the 100 texts added since 1.12.1, in the 17 other languages by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/499
+
+      * fix(map): Show on map finds the repeater with its layer off, above its sheet by @venamartin
+      in https://github.com/venamartin/meshtrax/pull/500
+
+      * chore(release): 1.13.0+289 and its section in docs/whatsnew.md by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/501
+
+
+
+      **Full Changelog**: https://github.com/venamartin/meshtrax/compare/v1.12.1...v1.13.0
   - version: v1.12.1
     name: Release v1.12.1
     datetime: '2026-12-01T22:27:19Z'
@@ -736,9 +805,3 @@ releases:
     url: https://github.com/venamartin/meshtrax/releases/tag/v1.5.2
     prerelease: false
     notes: "## What's Changed\r\n* Enhancement/bluetooth UI and sync by @venamartin in https://github.com/venamartin/meshtrax/pull/17\r\n\r\n# Bluetooth & Connection Reliability\r\n* **Improved Android Connections**: Fix random connection failures (specifically the \"133\" error on Android).\r\n* **Detailed Sync Progress**: Added better tracking for when the app is downloading your contacts, channels, and queued messages from the hardware. \r\n* **Firmware Version Tracking**: The app now reads and remembers the exact firmware version string of your connected hardware.\r\n\r\n# Messaging Enhancements\r\n* **New Message Status Icons**: Upgraded the small icons next to your sent messages. Successfully delivered messages now show a green double-checkmark. Additionally, failed channel messages will now show a amber checkmark.\r\n* **Channel Message Retries**: Added behind-the-scenes support to track how many times a channel message has attempted to retry sending. We also added new translation keys to support a setting for \"Max Channel Message Retries\" in the UI.\r\n\r\n# Design & Layout\r\n* **Polished Connection Screens**: The buttons on the Scanner, USB, and TCP connection screens have been centered and raised slightly off the bottom edge for a cleaner, more balanced look.\r\n\r\n# Bug Fixes\r\n* **Fixed \"Phantom\" Favorites**: Resolved an issue where newly discovered contacts on the mesh would sometimes incorrectly show up with a \"Favorite\" star. Now, a contact will only be marked as a favorite if you explicitly save and favorite it on your companion device.\r\n\r\n\r\n**Full Changelog**: https://github.com/venamartin/meshtrax/compare/v1.5.0...v1.5.2"
-  - version: v1.5.0
-    name: Release v1.5.0
-    datetime: '2026-07-01T19:59:09Z'
-    url: https://github.com/venamartin/meshtrax/releases/tag/v1.5.0
-    prerelease: false
-    notes: "## What's Changed\r\n\r\n# Update: Make the app feel more like a standard messaging app\r\n\r\n- Unified Chats Screen: Combined \"Contacts\" and \"Channels\" into a single Inbox so all your active conversations are in one place.\r\n- Better Address Book: Added a \"New Chat\" button that opens a clean list of your saved contacts and newly discovered devices.\r\n- Cleaner Inbox: Channels now show a preview of their most recent message instead of just saying \"Private/Unread\".\r\n- Dedicated Repeaters Screen: Moved repeaters to their own separate page so they no longer clutter up your main contact list.\r\n- General Cleanup: Fixed minor visual bugs, removed duplicate menus, and cleaned up the background code to make the app run smoother.\r\n - QR Code scanning and generation for channels and companion contact. by @venamartin in https://github.com/venamartin/meshtrax/pull/15\r\n\r\n**Full Changelog**: https://github.com/venamartin/meshtrax/compare/v1.4.4...v1.5.0"

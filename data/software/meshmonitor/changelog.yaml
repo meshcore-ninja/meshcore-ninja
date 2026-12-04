@@ -1,7 +1,112 @@
 source: github
 repo: Yeraze/meshmonitor
-updatedAt: '2026-12-04T08:54:34.751Z'
+updatedAt: '2026-12-04T18:48:58.169Z'
 releases:
+  - version: v4.18.2
+    name: v4.18.2
+    datetime: '2026-12-04T16:20:55Z'
+    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.2
+    prerelease: false
+    notes: >-
+      # MeshMonitor v4.18.2
+
+
+      4.18.2 closes a second round of findings from a Shannon (Keygraph) AI pentest, checked by hand
+      against the code. Most of them let a user with rights on one source reach further than they
+      should: routes that read a missing `sourceId` as "all sources", automation actions, CLI
+      consoles, settings, and map labels. Sign-in is tighter too: OIDC links accounts only by a
+      verified email, a new `PROXY_AUTH_PROVIDER` picks which proxy headers to trust, and a password
+      change revokes the user's other sessions and API tokens. New features include a read-only MCP
+      server at `/mcp` (off unless `ENABLE_MCP_SERVER=true`) and MeshCore **Suggest Path**, which
+      proposes a DM route from path data MeshMonitor already has. For MeshCore 1.19 it adds
+      telemetry subscriptions and read-only password logins. The Meshtastic ↔ MeshCore Bridge now
+      threads replies and passes mentions across protocols. MCOimg gains Pixel Paint and MeshCore
+      channel pictures. 4.18.2 also fixes MySQL 8 connections after the `mysql2` upgrade and adds
+      TLS to MySQL. Read the upgrade notes below before you update.
+
+
+      Blog post: https://meshmonitor.org/blog/2026-12-04-v4.18.2-release.html
+
+
+      ## ⚠️ Upgrade notes
+
+
+      - **A password change signs out the user's other sessions and revokes their API tokens.**
+      Issue new tokens for scripts and integrations afterwards.
+
+      - **OIDC no longer links by username.** A first-time OIDC login joins an existing local
+      account only when the provider sends a verified, matching email. Otherwise it creates a new
+      account.
+
+      - **Pin `PROXY_AUTH_PROVIDER`** (`oauth2-proxy`, `cloudflare` or `generic`) if you sign in
+      through a proxy. The default, `auto`, keeps today's behavior and logs a startup warning.
+
+      - **`runScript` arguments:** an unquoted `{{ trigger.text }}` now passes the whole message as
+      one argument, and an empty value passes an empty argument instead of none.
+
+      - **Now admin-only:** global retention and maintenance settings, script update sources,
+      MeshCore private-key export, and dangerous CLI verbs. Saving an automation that sends, manages
+      nodes or reboots needs that right on each target source.
+
+      - **MySQL:** `allowPublicKeyRetrieval` defaults to `true` as before; add `?ssl=true` (or
+      `ssl=skip-verify`) to use TLS.
+
+
+      ## Features
+
+      - feat(mcp): read-only MCP server at /mcp (phase 1 of MCP_SERVER_PLAN) #6620
+
+      - feat(meshcore): suggest DM paths from ambient path data #6635
+
+      - feat(meshcore): telemetry subscriptions for v1.19 repeaters and sensors #6696
+
+      - feat(meshcore): read-only password and granted login role #6688
+
+      - feat(meshcore): show MCOimg pictures sent as channel datagrams #6686
+
+      - feat(mcoimg): Pixel Paint and MeshCore channel pictures as group data #6691
+
+      - feat(automations): thread MT↔MC Bridge replies across protocols #6687
+
+      - feat(automations): let the MT↔MC Bridge pass @[MT@name] mentions #6690
+
+      - feat(ui): grouped sidebar section nav on wide screens #6628
+
+      - feat(banners): let users dismiss config-issue banners #6643
+
+      - feat(telemetry): allow favoriting the Battery (estimated) graph #6685
+
+      - feat(messages): scroll the open chat to newest on Mark all as read #6684
+
+
+      ## Security
+
+      - fix(security): close CLI console bypasses #6653
+
+      - fix(security): scope routes that read a missing sourceId as "all sources" #6655
+
+      - fix(map): escape mesh-controlled names in Leaflet marker HTML #6656
+
+      - fix(security): close non-admin settings gaps #6654
+
+      - fix(automations): per-source gate for send/manage/reboot actions; tokenize script args #6657
+
+      - fix(settings): make the remaining global retention sweeps admin-only #6661
+
+      - fix(automations): gate tapback, requestData, trace and waypoint actions per source #6662
+
+      - fix(packets): scope /stats and /stats/distribution to permitted sources #6660
+
+      - fix(meshcore): gate remote CLI admin-only verbs and the remote-CLI grant #6663
+
+      - fix(automations): require channel read for AI summarize steps #6665
+
+      - fix(auth): OIDC verified-email linking, PROXY_AUTH_PROVIDER, revoke sessions/tokens on
+      password change #6658
+
+      - fix(security): re-check re
+
+      …
   - version: v4.18.2-rc3
     name: v4.18.2-rc3
     datetime: '2026-12-03T19:33:19Z'
@@ -2346,87 +2451,3 @@ releases:
       ### 📋 Changes
 
       See commit history for detailed changes.
-  - version: v4.17.3-rc4
-    name: v4.17.3-rc4
-    datetime: '2026-11-10T00:48:41Z'
-    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.17.3-rc4
-    prerelease: true
-    notes: >-
-      # MeshMonitor v4.17.3-rc4
-
-
-      > [!WARNING]
-
-      > This is a **pre-release** for testing. It adds three database migrations (225–227) and
-      several permission and notification changes, listed under **Upgrade notes**. Back up your
-      database before upgrading.
-
-
-      This release brings MeshCore up to parity with Meshtastic across most of the app, using one
-      shared implementation for both protocols wherever they overlap. MeshCore gains Repeater and
-      Room Server settings forms (local and remote), message, server-event and trace notifications,
-      a Security view with packet-rate and clock-offset checks, per-source device-config backups,
-      and MeshCore traces in the Traceroute Explorer. Mesh Issues gains node-health rules (stale, no
-      position, low battery, bad position) for both protocols, and MeshCore MQTT region feeds get
-      their own Notifications tab with broker-link alerts. Settings, messaging, node and DM lists,
-      the Packet Monitor, maps, dashboard widgets, the v1 API and Prometheus now cover MeshCore too.
-      It also closes a security hole where a user with configuration read access on one source could
-      download another source's device backup (including channel keys), and writes backup files
-      readable only by the server. Notifications now honour per-DM mutes for push and Apprise on
-      Meshtastic as well, and desktop-only installs receive message alerts.
-
-
-      ## Upgrade notes
-
-      - **Migrations 225–227** run on start (MeshCore trace attempt log, per-source backup history,
-      MeshCore security flags) on SQLite, PostgreSQL and MySQL.
-
-      - **Device backups:** downloading or creating a backup now needs `configuration:write` on the
-      source (was read). Backups and their schedule are per source; the old global schedule moves to
-      the primary Meshtastic source and other sources start with backups off. Pre-upgrade files go
-      to the only Meshtastic source if there is exactly one, otherwise they are admin-only. Files
-      are now saved with mode 0600 (existing files are tightened on first start) and named `mt-…` /
-      `mc-…` in UTC.
-
-      - **Meshtastic backups no longer include the node's private key.** Older backup files are
-      unchanged; delete them if that matters to you.
-
-      - **Security digests:** the digest settings saved in the Security tab were never read before,
-      so the digest reported "No Apprise URL configured". They are now saved per source with a
-      fallback to the global value, so **installs with a global Apprise URL start receiving MeshCore
-      security digests** (one per MeshCore source per day, only when there are issues).
-
-      - **Security permissions:** the Security issues, export and key-mismatch reads now need
-      `nodes:read` on the source, for Meshtastic too.
-
-      - **v1 API:** for MeshCore Companion sources, `/api/v1/traceroutes` (and `/network`,
-      `/network/topology`) reported `toNodeId` equal to `fromNodeId`. Traces are now a round trip:
-      `fromNode*` is your radio, `toNode*` is the target or turnaround hop, and
-      `routeBack`/`snrBack` hold the return leg.
-
-      - **MeshCore DM alerts:** saved MeshCore notification settings already had "Direct messages"
-      on (the control was hidden), so existing MeshCore push subscribers start receiving DM and
-      room-post alerts. Turn **Direct messages and room posts** off on that source's Notifications
-      tab if you don't want them.
-
-      - **Repeater new-node alerts:** Repeater sources whose "Newly Found Nodes" toggle was saved as
-      on start alerting after a 48 h learning period (an existing Repeater that has logged longer
-      alerts from the first new node), capped at 10 per hour per source.
-
-      - **Meshtastic DM mute:** muting a DM now also silences its push and Apprise alerts (it
-      previously only affected the unread badge).
-
-
-      ## Features
-
-      - MeshCore Security P7b: packet rates, clock offset, scanner, digest, export, draft
-      notification DM (#6281) #6314
-
-      - Per-source, protocol-aware device backups (Meshtastic and MeshCore Companion) (#6285) #6313
-
-      - Notifications tab for MeshCore MQTT region feeds, broker-link alerts for MeshCore MQTT and
-      Meshtastic MQTT bridges (#6307) #6312
-
-      - MeshCore traces in the Traceroute Exp
-
-      …

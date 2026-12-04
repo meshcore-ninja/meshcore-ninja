@@ -1,7 +1,13 @@
 source: github
 repo: meshcore-dev/meshcore-cli
-updatedAt: '2026-12-02T10:22:05.710Z'
+updatedAt: '2026-12-04T18:48:44.537Z'
 releases:
+  - version: v1.6.14
+    name: v1.6.14
+    datetime: '2026-12-04T17:38:19Z'
+    url: https://github.com/meshcore-dev/meshcore-cli/releases/tag/v1.6.14
+    prerelease: false
+    notes: "Adds `-n` and `-x` options to the timer commands.\r\n* `-n` specifies how many time the command should be executed\r\n* `-x` forces direct execution of the command (else the timer has to elapse once)\r\n\r\n**Full Changelog**: https://github.com/meshcore-dev/meshcore-cli/compare/v1.6.13...v1.6.14"
   - version: v1.6.13
     name: v1.6.13
     datetime: '2026-12-01T18:38:12Z'
@@ -116,9 +122,3 @@ releases:
     url: https://github.com/meshcore-dev/meshcore-cli/releases/tag/v1.3.2
     prerelease: false
     notes: "Another bugfix release:\r\n\r\n* set commands on contacts were shadowed by abbreviated sleep command \"s\"\r\n* handling multiline messages in channel_echoes (still issues with emojis that take more than 1 char)\r\n* improve doc on manual_add_contact and auto_update_contacts"
-  - version: v1.3.1
-    name: v1.3.1
-    datetime: '2025-11-13T12:18:55Z'
-    url: https://github.com/meshcore-dev/meshcore-cli/releases/tag/v1.3.1
-    prerelease: false
-    notes: "Bugfix release after v1.3.0\r\n\r\n* node_discover would fail if contact was not in device\r\n* added more verbosity in lc\r\n* added contact_key and contact_type commands (for apply_to)\r\n* path command can now be chained (for apply_to)"

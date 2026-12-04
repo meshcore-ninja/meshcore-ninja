@@ -1,7 +1,53 @@
 source: github
 repo: laserir/MCLite
-updatedAt: '2026-10-22T19:49:00.464Z'
+updatedAt: '2026-12-04T18:48:15.270Z'
 releases:
+  - version: v0.4.6
+    name: v0.4.6 — Cyrillic text, more SD cards, companion fixes
+    datetime: '2026-12-04T17:14:53Z'
+    url: https://github.com/laserir/MCLite/releases/tag/v0.4.6
+    prerelease: false
+    notes: >-
+      ## Added
+
+      - **Cyrillic and accented letters now display.** Messages, contact names and channel names in
+      Russian,
+        Ukrainian, Bulgarian, Serbian and other Cyrillic-script languages used to show up as blanks, and so did
+        accented Latin letters such as ä, ö, ü, ß, é, ñ or ł. They now render everywhere on both the T-Deck and the
+        T-Watch, in the same Montserrat typeface as the rest of the screen (Latin-1, Latin Extended-A and Cyrillic).
+        This is display only: the T-Deck keyboard still types ASCII, so you can read these letters but not type them
+        on the device (#53, reported by @jwcatGIT, who also sent the first working patch).
+
+      ## Fixed
+
+      - **Saving Settings from the companion app works again.** The MeshCore app's Settings save
+      sends every
+        field, including the advert location, even when you only changed the name or radio settings. MCLite takes
+        its location from GPS and refused that field, and the app then stopped with "Latitude/Longitude:
+        Unsupported Command", so nothing else was saved either. MCLite now accepts the location and the other
+        device-managed options when they are unchanged, so the rest of the save goes through. Actually changing
+        them from the app is still refused, as before (#55, reported by @GregIthaca).
+      - **More SD cards work.** Some SDHC cards mounted, but MCLite then couldn't read text files
+      from them, so a
+        freshly written config.json was reported as corrupt. The SD library mishandles the end of a multi-sector
+        read on those cards; MCLite now reads the card one sector at a time. One Lexar 32 GB card still isn't
+        recognised at all and is listed as unsupported in the README (#54, reported by @GregIthaca).
+      - **Companion mode stays on after the app reboots the device.** Changing radio settings, TX
+      power, the BLE
+        PIN, path-hash mode or region from the app restarts the device, and it used to come back with companion
+        mode off, so you had to switch Bluetooth companion on again before the app could reconnect. It now resumes
+        the same companion connection (Bluetooth, WiFi or USB). A normal power-on still starts with companion mode
+        off (#63, reported by @GregIthaca).
+
+      ## Changed
+
+      - **New advice in the README on getting map tiles.** The README used to recommend a tile
+      downloader that
+        bulk-downloads from OpenStreetMap's public tile servers. That breaks OSM's tile usage policy, and OSM now
+        blocks it. The Map tiles section now just lists where to get tiles instead (#56, reported by @uabdad).
+
+
+      **Full Changelog**: https://github.com/laserir/MCLite/compare/v0.4.5...v0.4.6
   - version: v0.4.5
     name: v0.4.5 — clock sync without GPS, Discover Repeaters
     datetime: '2026-10-05T06:24:03Z'
@@ -713,77 +759,6 @@ releases:
       — pick v0.1.8
 
       - **Manual:** \`esptool.py write_flash 0x0 mclite-v0.1.8.bin\`
-
-
-      🤖 Generated with [Claude Code](https://claude.com/claude-code)
-  - version: v0.1.7
-    name: v0.1.7 — Room Server Client
-    datetime: '2026-04-29T10:39:57Z'
-    url: https://github.com/laserir/MCLite/releases/tag/v0.1.7
-    prerelease: false
-    notes: >-
-      ## Highlights
-
-
-      **Room server client** — join community message boards run by MeshCore room servers. Posts
-      appear in the conversation list with an `R` icon (purple), ordered alongside DMs and channels
-      by last activity. Up to 8 rooms.
-
-
-      - **Auto-login on boot** with exponential backoff (1 → 2 → 4 → cap 30 min).
-
-      - **Disconnect recovery** — re-login on chat-open (rate-limited 30s) and after 10 minutes of
-      silence while a room chat is foreground. Both wake the server's 3-strike push-freeze that
-      trips after ~36s of radio dropout, so passive readers don't miss posts after brief
-      out-of-range moments.
-
-      - **Per-room flags** mirroring channels: `read_only`, `allow_sos` (default true), `send_sos`
-      (default false), `scope` override.
-
-      - **Sender resolution** — 4-byte `sender_prefix` looked up against ContactStore: alias if
-      known, else 8-hex-char fallback.
-
-      - **`sync_since` persisted** per-room across reboots; only newer posts replay on next login.
-
-      - **AdminScreen Rooms section** under Channels: name, online/offline indicator, last-sync
-      timestamp.
-
-      - **Config tool** Rooms card with all four toggles and the new `info-icon` collapsible-hint
-      pattern.
-
-
-      ## Other changes
-
-
-      - `MAX_CONTACTS=32 → 40` (32 chat + 8 room) with cap warnings on overflow.
-
-      - `MAX_CONVERSATIONS=48 → 56`.
-
-      - Translations: `sec_rooms` added in de/fr/it.
-
-      - `data[5]` keep-alive byte runtime watch — warns if a future MeshCore server re-enables the
-      legacy interval.
-
-
-      ## Compatibility
-
-
-      - Backward-compatible config: missing `room_servers` block parses as empty list. Old firmware
-      ignores the field.
-
-      - DM and channel history files stay byte-identical (no `syncSince` written when zero).
-
-      - Telemetry, SOS, key/PIN lock, offgrid mode all unaffected.
-
-
-      ## Install
-
-
-      - **Web flasher:**
-      [laserir.github.io/MCLite/tools/web-flasher](https://laserir.github.io/MCLite/tools/web-flasher/)
-      — pick v0.1.7
-
-      - **Manual:** `esptool.py write_flash 0x0 mclite-v0.1.7.bin`
 
 
       🤖 Generated with [Claude Code](https://claude.com/claude-code)
