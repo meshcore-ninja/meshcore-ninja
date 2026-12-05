@@ -1,7 +1,13 @@
 source: github
 repo: meshcore-dev/meshcore-cli
-updatedAt: '2026-12-04T18:48:44.537Z'
+updatedAt: '2026-12-05T21:46:46.147Z'
 releases:
+  - version: v1.6.15
+    name: v1.6.15
+    datetime: '2026-12-05T17:15:42Z'
+    url: https://github.com/meshcore-dev/meshcore-cli/releases/tag/v1.6.15
+    prerelease: false
+    notes: "* force starting aliases with alphanumeric characters to be able to use @[contact] in messages\r\n* new `--pin` option to pass ble pin\r\n* `-f` lets timer inform job is finished\r\n* timer buffers output stream unless `-u` is passed\r\n\r\n**Full Changelog**: https://github.com/meshcore-dev/meshcore-cli/compare/v1.6.14...v1.6.15"
   - version: v1.6.14
     name: v1.6.14
     datetime: '2026-12-04T17:38:19Z'
@@ -116,9 +122,3 @@ releases:
     url: https://github.com/meshcore-dev/meshcore-cli/releases/tag/v1.3.19
     prerelease: false
     notes: "There has been lots of new features since 1.3.2 (there will probably be a 1.4 soon)\r\n\r\n* get status command\r\n* autoadd config\r\n* anon requests (repeaters/owner/clock)\r\n* repeater mode\r\n* timestamps\r\n* advert echoes"
-  - version: v1.3.2
-    name: v1.3.2
-    datetime: '2025-11-14T16:53:20Z'
-    url: https://github.com/meshcore-dev/meshcore-cli/releases/tag/v1.3.2
-    prerelease: false
-    notes: "Another bugfix release:\r\n\r\n* set commands on contacts were shadowed by abbreviated sleep command \"s\"\r\n* handling multiline messages in channel_echoes (still issues with emojis that take more than 1 char)\r\n* improve doc on manual_add_contact and auto_update_contacts"
