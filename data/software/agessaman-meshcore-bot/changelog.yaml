@@ -1,7 +1,105 @@
 source: github
 repo: agessaman/meshcore-bot
-updatedAt: '2026-11-14T22:05:35.064Z'
+updatedAt: '2026-12-06T21:39:28.370Z'
 releases:
+  - version: v1.3.0
+    name: v1.3.0
+    datetime: '2026-12-06T17:21:54Z'
+    url: https://github.com/agessaman/meshcore-bot/releases/tag/v1.3.0
+    prerelease: false
+    notes: >-
+      v1.3.0 builds on v1.2.0. Nothing was removed or renamed, so your existing `config.ini` keeps
+      working.
+
+
+      ## Before you upgrade
+
+
+      **`gwx` is a normal command now.** It honors `[Gwx_Command] enabled`, `channels`, `aliases`
+      and cooldown like every other command. If you switched it off and it kept answering anyway, it
+      now stays off. `wx` on Open-Meteo gets its own cooldown and channel list instead of sharing
+      `gwx`'s.
+
+
+      **Weather units follow one rule:** the command's own section (`[Wx_Command]`, `[Gwx_Command]`)
+      when it sets a unit, then `[Weather]`. A `gwx` that read its units from `[Wx_Command]` now
+      reads `[Gwx_Command]`, then `[Weather]`. Temperatures, wind and visibility round to the
+      nearest whole number instead of being cut off, so 36.9°F reads 37°F.
+
+
+      **The bot repairs a corrupted database on its own.** At startup a corrupt file is moved aside
+      and the newest valid backup restored; nothing is deleted. Corruption found while running exits
+      with status 75 so the service restarts into that check. The shipped systemd unit, launchd
+      plist and compose file all handle it; a custom supervisor needs to restart on 75. `[Bot]
+      db_auto_recover = false` turns it off.
+
+
+      **Fewer SD-card writes.** WAL databases use `synchronous = NORMAL`, so a power cut can lose
+      the last few seconds of writes but can't corrupt the database. `sqlite_synchronous = FULL`
+      restores the old behavior.
+
+
+      **`pytz` 2026.2 or newer is required,** and migration 25 adds inbound SNR columns for neighbor
+      links. `[Plugin_Overrides] wx = wx_international` still works but is deprecated in favor of
+      `[Weather] weather_provider = openmeteo`.
+
+
+      `docs/upgrade.md` has the full list.
+
+
+      ## What's new
+
+
+      **Weather from more places.** `[Weather] weather_provider` now takes MET Norway (`metno`) and
+      Environment Canada (`eccc`) alongside NOAA and Open-Meteo, and the new `alerts_provider` picks
+      alerts separately: NWS, Environment Canada, Germany's DWD, or Meteoalarm for Europe.
+      `failover_provider` names a second forecast source that answers when the first one times out
+      or errors, keeping your units and location label. `wx` and `gwx` can each use their own
+      provider. The new [Weather
+      Providers](https://github.com/agessaman/meshcore-bot/blob/main/docs/weather-providers.md)
+      guide has example setups for the US, Canada, Europe and elsewhere.
+
+
+      **A Matrix bridge.** `[MatrixBridge]` relays mapped channels into Matrix rooms, by room ID or
+      `#alias:server`, with the same DM exclusion and profanity filter as the Discord and Telegram
+      bridges. Thanks to **@n7ekb** for asking for it (#376).
+
+
+      **Database recovery.** Startup checks, automatic restore from the newest good backup, and a
+      clean restart when corruption shows up at runtime. Thanks to **@ajquick** (#368), whose
+      detailed report traced it to SQLite on Unraid's FUSE share; `config.ini.example` now says how
+      to keep a database safe on network and FUSE mounts.
+
+
+      **Neighbors in both directions.** Neighbor discovery keeps how well each repeater heard the
+      bot, not just how well the bot heard it, and the Neighbors Only mesh graph draws its links
+      again. Thanks to **@fire41fighter** for #385 and #386.
+
+
+      **Smaller fixes.** NOAA alert pushes carry the alert's own text instead of a link to a raw
+      `.cap` file. Multi-part channel replies no longer lose their later parts under a per-channel
+      rate limit. The settings page keeps `[DEFAULT]` secrets out of the browser and masks every
+      token and password field. A `path` reply that needed two messages no longer goes out as three.
+      The Nix flake builds and runs again on current nixpkgs, web viewer included.
+
+
+      Thanks to **@caffeine-1** for the alert fix (#409, #410), **@starflowerH** for the rate-limit
+      fix (#412), and **@thebitstick** for testing dev on NixOS through three rounds of fixes until
+      it built and ran (#352).
+
+
+      ---
+
+
+
+      ### Added
+
+
+      - Automatic SQLite corruption recovery
+      ([#368](https://github.com/agessaman/meshcore-bot/issues/368)): at startup, before migrations
+      run, each configured database is checked with `PRAGMA quick_check(1)`. A corr
+
+      …
   - version: v1.2.0
     name: v1.2.0
     datetime: '2026-11-14T18:07:12Z'
@@ -279,9 +377,3 @@ releases:
     url: https://github.com/agessaman/meshcore-bot/releases/tag/v0.2
     prerelease: false
     notes: "#### **Enhanced DM Reliability with meshcore-2.1.6**\r\n- **NEW**: Implemented `send_msg_with_retry` for Direct Messages using meshcore-2.1.6\r\n- **NEW**: Automatic ACK confirmation for all DM sends\r\n- **NEW**: Configurable retry parameters with intelligent fallback\r\n- **NEW**: Path optimization and flood mode fallback for failed deliveries\r\n- **NEW**: Enhanced DM logging with success/failure indicators\r\n\r\n#### **Advanced Prefix Command System**\r\n- **NEW**: `prefix <XX>` command to query repeater prefixes via API\r\n- **NEW**: `prefix refresh` subcommand to manually refresh API cache\r\n- **NEW**: `prefix free` command to list available (unused) prefixes\r\n- **NEW**: SQLite database fallback when API is unavailable\r\n- **NEW**: 1-hour in-memory caching for API responses\r\n- **NEW**: Dynamic API source detection in responses\r\n- **NEW**: Random selection of free prefixes for better distribution\r\n\r\n#### **Command Matching Precision**\r\n- **FIXED**: `prefix` command now only matches at the beginning of messages\r\n- **FIXED**: `t_phrase` command restricted to beginning of message (`t ` or `T `)\r\n- **FIXED**: `@` command no longer triggers on \"at\" in middle of messages\r\n- **FIXED**: `repeater` command restricted to DM-only and beginning of message\r\n- **IMPROVED**: All commands now use precise keyword matching"
-  - version: v0.1.1
-    name: v0.1.1
-    datetime: '2025-09-06T19:14:04Z'
-    url: https://github.com/agessaman/meshcore-bot/releases/tag/v0.1.1
-    prerelease: false
-    notes: Some additional cleanup to remove test files, etc.
