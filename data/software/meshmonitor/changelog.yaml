@@ -1,7 +1,145 @@
 source: github
 repo: Yeraze/meshmonitor
-updatedAt: '2026-12-04T18:48:58.169Z'
+updatedAt: '2026-12-06T12:58:54.745Z'
 releases:
+  - version: v4.18.3-rc1
+    name: v4.18.3-rc1
+    datetime: '2026-12-06T03:42:05Z'
+    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.3-rc1
+    prerelease: true
+    notes: >-
+      # MeshMonitor v4.18.3-rc1
+
+
+      > [!WARNING]
+
+      > **Pre-release.** This is a release candidate for testing. Don't use it in production unless
+      you want to help test.
+
+
+      ## Summary
+
+
+      This RC brings Reticulum bridge work: you can now filter Destinations by app type and start
+      LXMF conversations straight from MeshMonitor. The bridge now ships RNS 1.6.1 and LXMF 1.3.1,
+      and keeps its LXMF identity when the container is recreated in `tcp_peer` mode. Announces with
+      binary app data no longer show as garbled destination names. MQTT sources and bridges now warn
+      when they overlap or could form a loop (#5794 Phase 3). The composer previews im3/im4/SPIP
+      pictures instead of raw text, with an Edit text option, and copying a picture on iPadOS no
+      longer pastes as percent-encoded text. MeshCore channel pictures sent as GRP_DATA now get
+      heard-by and Resend. Auto Welcome gains a byte counter and a wider message field, and the
+      MeshCore Automations section order now matches Meshtastic. The rest is dependency bumps.
+
+
+      ## Features
+
+      - feat(reticulum): filter destinations by type and start LXMF conversations (#6709, #6710) —
+      #6712
+
+      - feat(mqtt): overlap and loop warnings for MQTT sources and bridges (#5794 Phase 3) — #6708
+
+      - feat(composer): preview im3/im4/SPIP pictures in the composer with Edit text (#6700) — #6706
+
+      - feat(automation): Auto Welcome byte counter and wider message field (#6702) — #6704
+
+      - feat(meshcore): match Automations section order to Meshtastic (#6701) — #6703
+
+
+      ## Bug Fixes
+
+      - fix(reticulum): stop showing binary announce data as destination names (#6732) — #6733
+
+      - fix(reticulum): persist the bridge's LXMF identity across container recreation (#6730) —
+      #6731
+
+      - fix(meshcore): heard-by and Resend for channel pictures sent as GRP_DATA (#6698) — #6707
+
+      - fix(clipboard): copy as plain-text item so iPadOS doesn't turn im4: into a URL (#6699) —
+      #6705
+
+
+      ## Bridge / Tests
+
+      - chore(bridge): upgrade rns to 1.6.1 and lxmf to 1.3.1 (#6711) — #6713
+
+      - test(bridge): give the LXMF delivery-proof wait room for retries; note tcp_peer identity
+      path — #6734
+
+
+      ## Dependencies
+
+      - #6729 @rollup/rollup-linux-arm64-musl 4.68.8 → 4.69.3
+
+      - #6728 react-i18next 17.1.9 → 18.0.3
+
+      - #6726 concurrently 10.0.7 → 10.1.0
+
+      - #6725 mqtt 5.16.1 → 5.17.0
+
+      - #6724 globals 17.14.0 → 17.15.0
+
+      - #6723 puppeteer 25.17.0 → 26.0.0
+
+      - #6722 maplibre-gl 6.18.0 → 6.20.0
+
+      - #6721 production-dependencies group (3 updates)
+
+      - #6720 development-dependencies group (2 updates)
+
+      - #6719 actions/setup-node 7.1.0 → 7.2.0
+
+      - #6718 softprops/action-gh-release 3.0.4 → 3.0.5
+
+      - #6717 msgpack 1.2.3 → 1.2.4 (bridge)
+
+      - #6716 pytest-timeout >=2.4.0 (bridge)
+
+      - #6715 websockets >=17.4 (bridge)
+
+      - #6714 pytest >=9.2.0 (bridge)
+
+
+      ## Issues Resolved
+
+      - #6732 Destinations: some announce names shown as raw binary data
+
+      - #6730 tcp_peer mode: LXMF identity and RNS state lost when the container is recreated
+
+      - #6711 Bridge ships RNS 1.4.2; update to 1.6.1
+
+      - #6710 Start an LXMF conversation from MeshMonitor
+
+      - #6709 Filter Destinations by application type
+
+      - #6702 Auto Welcome: byte counter and wider message field
+
+      - #6701 Match MeshCore Automations section order to Meshtastic
+
+      - #6700 Composer: im3/im4 picture preview with Edit text
+
+      - #6699 iPad: pasting a copied MCOimg picture inserts percent-encoded text
+
+      - #6698 MeshCore: GRP_DATA channel pictures get no heard-by or Resend
+
+      - #6632 React nested updates loop when clicking a message sender's name
+
+      - #5794 MQTT broker presets, reusable configs, and bridge safety warnings
+
+
+      ## Upgrade Notes
+
+      - **Reticulum bridge, attach mode:** the LXMF identity moves from `/home/bridge/lxmf-storage`
+      to `~/.reticulum/meshmonitor-lxmf`. You get one new LXMF address on the next recreate; after
+      that it stays the same.
+
+      - **Reticulum bridge, tcp_peer mode:** replace the config-dir mount with the
+      `rns-bridge-home:/home/bridge` named volume (see "Persisting the bridge identity" in
+      `RETICULUM_BRIDGE_GUIDE.md`) so the identity and RNS state survive recreation.
+
+
+      **Full Changelog**: https://github.com/Yeraze/meshmonitor/compare/v4.18
+
+      …
   - version: v4.18.2
     name: v4.18.2
     datetime: '2026-12-04T16:20:55Z'
@@ -2298,156 +2436,3 @@ releases:
       - **Automations:** existing 
 
       …
-  - version: v4.17.3-rc5
-    name: v4.17.3-rc5
-    datetime: '2026-11-11T01:35:25Z'
-    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.17.3-rc5
-    prerelease: true
-    notes: >-
-      # MeshMonitor v4.17.3-rc5
-
-
-      > [!WARNING]
-
-      > This is a pre-release for testing. Do not use it in production.
-
-
-      ## Summary
-
-
-      This RC finishes the Meshtastic ↔ MeshCore parity audit (#6226). Auto Responder, Timer
-      Triggers, Auto Announce and automations now split long MeshCore messages, and Meshtastic uses
-      the same splitter. MeshCore message length caps now match firmware. A new MQTT root topic
-      finder samples a broker (subscribe-only) and suggests roots near you. It names your state and
-      city offline, can find MeshCore IATA regions, and admins can opt in to a daily refresh of the
-      community topic list. The server now rejects an invalid MQTT root topic when you change it.
-      New MeshCore alerts cover a repeater clock out of sync and a confirmed new neighbour. API
-      callers can send MeshCore channel messages under an allowed sender name. Rooms show stored
-      posts read-only without a live login, and you can change a room's Auto-sync without logging
-      in. Notification services get a configurable message text length.
-
-
-      ## Features
-
-      - MeshCore: split long messages in Auto Responder, Timer Triggers, Auto Announce and
-      automations (#6316) #6329
-
-      - Automation: Meshtastic long-message split through the shared splitter (#6330) #6339
-
-      - MQTT: root topic finder, a subscribe-only broker sample (#6287) #6328
-
-      - MeshCore: IATA region finder for MeshCore MQTT ingest (#6335) #6343
-
-      - MQTT: offline geocoder for root finder state and city rows (#6336) #6345
-
-      - MQTT: opt-in live refresh of the root finder's community directory (#6337) #6346
-
-      - MeshCore: clock-out-of-sync alert from passive advert sampling (#6273) #6327
-
-      - Automation: MeshCore confirmed new-neighbour alert (#6274) #6334
-
-      - MeshCore: optional senderName for API channel sends, per-source allowlist (#6282) #6331
-
-      - MeshCore: show stored room posts read-only without a live login (#6332) #6333
-
-      - Notifications: configurable message text length per service (#6278) #6326
-
-      - MeshCore: Packet Monitor origin column never guesses, gates names on nodes:read, adds a
-      TX/RX marker (#6265) #6324
-
-
-      ## Bug Fixes
-
-      - MQTT: reject invalid MQTT root topics server-side on save (#6338) #6344
-
-      - MeshCore: message length caps match firmware (#6303, #6304) #6323
-
-      - MeshCore: change room Auto-sync from the login card without logging in (#6267) #6320
-
-      - Automations: Template Gallery node picker and multi-automation naming (#6271, #6272) #6322
-
-      - MeshCore: key-gate MQTT feed channel messages by filing them under their key (#6308) #6318
-
-
-      ## CI/DevOps
-
-      - Desktop: macOS x64 release build on macos-latest #6317
-
-
-      ## Translations
-
-      - Translations update from Hosted Weblate #6222
-
-
-      ## Dependencies
-
-      - i18next 26.5.11 → 27.0.0 #6298
-
-      - @noble/curves 1.9.7 → 2.4.0 #6300
-
-      - leaflet.heat 0.2.0 → 1.0.0 #6296
-
-      - vitest group #6291
-
-      - otplib 13.5.0 → 13.6.0 #6295
-
-      - node-notifier 11.0.0 → 12.1.0 #6297
-
-      - production-dependencies group (8 updates) #6325
-
-      - jsdom 30.1.3 → 31.0.0 #6294
-
-      - i18next-browser-languagedetector 8.2.3 → 8.3.0 #6299
-
-      - @tanstack/react-query 5.105.0 → 5.107.1 #6301
-
-      - docker/login-action 4.7.0 → 4.8.0 #6290
-
-
-      ## Issues Resolved
-
-      #6226, #6265, #6267, #6271, #6272, #6273, #6274, #6278, #6282, #6287, #6303, #6304, #6308,
-      #6316, #6319, #6330, #6332, #6335, #6336, #6337, #6338
-
-
-      ## Upgrade Notes
-
-      - Migrations 230 and 231 run on first start.
-
-      - Saving a changed MQTT root topic that fails validation now returns HTTP 400
-      (`INVALID_MQTT_ROOT`). Unchanged roots and restores still save.
-
-
-      **Full Changelog**: https://github.com/Yeraze/meshmonitor/compare/v4.17.3-rc4...v4.17.3-rc5
-
-
-      ## 🚀 MeshMonitor v4.17.3-rc5
-
-
-      ### 📦 Installation
-
-
-      **Docker (recommended):**
-
-      ```bash
-
-      docker run -d \
-        --name meshmonitor \
-        -p 8080:3001 \
-        -v meshmonitor-data:/data \
-        ghcr.io/Yeraze/meshmonitor:4.17.3-rc5
-      ```
-
-
-      ### 🧪 Testing
-
-      ✅ All tests passed
-
-      ✅ TypeScript checks passed
-
-      ✅ Docker images built for linux/amd64, linux/arm64, linux/arm/v7
-
-
-      ### 📋 Changes
-
-      See commit history for detailed changes.
