@@ -1,7 +1,98 @@
 source: github
 repo: ALLFATHER-BV/wadamesh
-updatedAt: '2026-12-04T18:48:34.904Z'
+updatedAt: '2026-12-07T14:50:18.047Z'
 releases:
+  - version: beta_112
+    name: wadamesh beta_112
+    datetime: '2026-12-07T13:52:45Z'
+    url: https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_112
+    prerelease: true
+    notes: >-
+      Test build, on top of beta_111. Stable stays **beta_109**.
+
+
+      Flash it at **[wadamesh.com](https://wadamesh.com/#install)** (switch the toggle to Beta), or
+      update on the device if you have "Get test builds (beta)" turned on.
+
+
+      **@oumike** sent the T-Display P4 auto-rotate, the LR2021 radio fixes, the P4 keyboard symbols
+      and the High Contrast pass, **@feraudet** found and fixed the channel crash,
+      **@marcelverdult** traced the double messages in companion apps, and **@thepacket**,
+      **@maughanorama**, **@JackCortines** and **@hamm-spec** brought 8 new apps and 21 updates to
+      the Store.
+
+
+      ### Fixes
+
+
+      - **Companion apps get each message once.** Every received message, channel post and channel
+      datagram went to the app as it arrived and then again when the app synced, so stock-style apps
+      synced on every message and saw it twice. Now only apps that ask for live delivery get it
+      live; every other app gets the usual "message waiting" signal and takes the message once, as
+      on stock MeshCore. Reported by **@marcelverdult** (#975), confirmed by **@ge0rg**.
+
+      - **Opening a channel after another one** no longer crashes the T-Deck: three chat scroll
+      corrections answered each other until the stack ran out. By **@feraudet** (#966), reported by
+      **@J14111** (#958).
+
+      - **Removing a channel, or deleting a chat, from inside that chat** closes it and goes back to
+      the list, instead of leaving an emptied chat on screen. Reported by ge0rg.
+
+      - **"Install update" no longer crashes at 0%** on a board installed through the Launcher with
+      a single update slot: the update would have written over the firmware that was running. Those
+      boards now update through the Launcher or the SD card. Reported by syadasti.
+
+      - **Launcher installs of the T-Deck and Heltec V4 work at the first try again.** A leftover
+      build job replaced those two downloads on this page minutes after each release, so their size
+      no longer matched what the Launcher expected ("Download incomplete"). The job is gone.
+      Reported by syadasti.
+
+      - **T-Deck DS3231 clock module:** it is looked for again once the I2C bus is up, so a module
+      the first check missed is found, and About > Clock says what it found. Sunday is now written
+      to the module as the module expects. Traced by **@robots**, reported by **@jrote1** and
+      **@zomgugoff** (#378).
+
+      - **Control panel:** on screens where the tiles did not fit, such as the T-Display P4 in
+      landscape, the tiles wrap onto more rows, get a little smaller, or the panel scrolls, so every
+      tile can be reached. Reported by **@caffeine-1** (#964).
+
+      - **T-Display P4 keyboard:** the symbols page has - _ : ~ | ^ and the backtick, so a Wi-Fi
+      password with a hyphen can be typed. By **@oumike** (#972), also fixed by **@feraudet** in
+      #967, reported by **@wb6zsu** (#961).
+
+      - **T-Display P4 with the LR2021 radio:** a radio that holds its BUSY line no longer trips the
+      watchdog, Spectrum works with it, and a radio stuck for 3 seconds is reset. By **@oumike**
+      (#969), reported by **@Banan353** (#965).
+
+      - **High Contrast:** the route list in a message's Info is plain text instead of each
+      repeater's colour, and the accent surfaces, borders and glow are grey, black and white. By
+      **@oumike** (#963), reported by **@wb6zsu** (#962).
+
+
+      ### New
+
+
+      - **T-Display P4 auto-rotate:** Settings > Layout > Auto-rotate turns the screen to how the
+      board is held, from its accelerometer: Off, Flip only or Full. Off by default. By **@oumike**
+      (#970, #968).
+
+
+      ### Apps
+
+
+      - **Weather:** hourly, tomorrow and 7-day forecast for your position from Open-Meteo, with a
+      Home widget. By **@JackCortines** (#974).
+
+      - **Calc+:** a scientific calculator. By **@hamm-spec** (#976).
+
+      - **Link Calc, Mesh Chess, Battleship and Mesh Cache:** repeater siting and link budgets,
+      chess and battleship over DMs, and offline geocaching. By **@maughanorama** (#973).
+
+      - **Interfere and Flooders** are new, **GPS Status 1.1** has a view per screen, vertical
+      signal bars and a sky plot, and **20 of the radio diagnostic apps** reach 1.1 for large
+      meshes: search, paging and do
+
+      …
   - version: beta_111
     name: wadamesh beta_111
     datetime: '2026-12-04T13:53:03Z'
@@ -1541,85 +1632,3 @@ releases:
       are no longer built in (they stay in the Store on every 
 
       …
-  - version: beta_92
-    name: wadamesh beta_92
-    datetime: '2026-10-09T10:21:53Z'
-    url: https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_92
-    prerelease: true
-    notes: >-
-      Test build, on top of beta_91. Stable stays **beta_85**.
-
-
-      Flash it at **[flasher.wadamesh.com](https://flasher.wadamesh.com)** (switch the toggle to
-      Beta), or update on the device if you have "Get test builds (beta)" turned on.
-
-
-      ## Faster screens
-
-
-      The screens draw faster. Measured on a T-Deck with the still aurora, in milliseconds per
-      frame:
-
-
-      | | beta_91 | beta_92 |
-
-      |---|---|---|
-
-      | Home redraw | 126 | 85 |
-
-      | App drawer scroll | 102 | 69 |
-
-      | Chat list scroll | 70 | 49 |
-
-      | Settings scroll | 88 | 62 |
-
-      | Conversation scroll | 84 | 64 |
-
-
-      That is a third to a half more frames a second, with the same pixels. The T-Deck drew every
-      frame in 14 slices, each a walk through the whole screen, and now draws it in 6; the still
-      aurora is drawn once and copied instead of worked out again every frame; and the drawing code
-      is compiled for speed, with its busiest loops in the chip's fast memory.
-
-
-      The same treatment reaches the **ThinkNode M9, Attaky, RAK WisMesh Tap V2, Wio Tracker L2,
-      CrowPanel 3.5 and Heltec V4-R8**, and the **T-LoRa Pager** draws in fewer slices. Those were
-      not tested on their own hardware yet, so please report how scrolling feels there, and anything
-      that looks off. The **Heltec V4** gets the smaller part (rounded corners and gradients are
-      cached now); it has no flash left for the rest.
-
-
-      ## Fixes
-
-
-      - **Hop counts above 64** (#621, reported by @jesshampshire): with 2- and 3-byte path hashes
-      the hop count shares its byte with the hash size, and the Discovered list, the "auto-delete
-      above N hops" setting and the direct-neighbour checks read the whole byte. The auto-delete
-      setting could throw away nodes one hop away.
-
-      - **Arabic** (#582, thanks @jcyrio and a native-speaking tester): letters join properly (آ, ئ,
-      ة and the Persian digits were wrong in the graphics library), Shift gives the Arabic 101 shift
-      layer (أ إ آ, لأ لإ لآ, ، ؛ and the tashkeel), ك is on 8, ! $ @ type themselves again and ?
-      types ؟. Text leaves the device as standard Arabic letters, so a #channel name gives the same
-      channel as on a phone.
-
-      - **Info popup colours** (#602): a long repeater name that wraps no longer scrambles the
-      colours and lines after it. @NewtsLament found the cause.
-
-      - **Chat settings on keypad boards** (#623, reported by @bobbythefett): on the ThinkNode M9,
-      Tanmatsu and T-LoRa Pager, move up to the conversation header and press Enter for a chat's
-      settings, Region & scope included.
-
-      - **Browser start page** (#622, an idea from @jesshampshire): with no home page on the SD card
-      and Wi-Fi up, the browser opens the [changelog](https://wadamesh.com/changelog.html).
-
-      - **Theme > Background > Colour** changed the accent colour instead; it sets the background
-      now.
-
-      - **T-Display P4 with Wi-Fi that never connects** (#612): the flasher now offers "factory
-      Wi-Fi chip" images (the `-at` files below), for units whose Wi-Fi chip still runs LilyGo's
-      original firmware. Thanks @jalevdev for spotting the missing choice (#619).
-
-
-      Built and checked on a LilyGo T-Deck. Every other board builds. Please report what you find
-      with "Send a test report" in Settings > About, or an issue here.

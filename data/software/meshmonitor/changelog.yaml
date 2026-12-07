@@ -1,7 +1,127 @@
 source: github
 repo: Yeraze/meshmonitor
-updatedAt: '2026-12-06T12:58:54.745Z'
+updatedAt: '2026-12-07T14:50:41.488Z'
 releases:
+  - version: v4.18.3-rc2
+    name: v4.18.3-rc2
+    datetime: '2026-12-07T03:40:59Z'
+    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.3-rc2
+    prerelease: true
+    notes: >-
+      # MeshMonitor v4.18.3-rc2
+
+
+      > [!WARNING]
+
+      > This is a **pre-release** for testing. Don't use it in production unless you're comfortable
+      with possible bugs.
+
+
+      ## Summary
+
+
+      This release candidate makes MeshCore automation much lighter on shared mesh infrastructure.
+      Auto-Pathfinding no longer floods contacts that already have a route. It stops after one
+      unanswered try until the contact is heard again, and all automatic MeshCore floods now share a
+      per-source daily budget (default 12, set in the UI). A guard also stops a long sweep from
+      overlapping the next one. MeshCore Auto Welcome now sends a flood advert before each welcome
+      so the new node can read it, and channels are picked by name with tick boxes. Meshtastic Auto
+      Traceroute gains an optional event-driven mode that traces nodes whose route is unknown or
+      whose hop count changed, still at one traceroute per interval. Reticulum Messages can now hide
+      or delete conversations and block a destination, and deleting a source now removes its
+      Reticulum data. Meshtastic Virtual Nodes can announce themselves over mDNS for app discovery.
+
+
+      ## Features
+
+      - feat(meshcore): restrict Auto-Pathfinding flood traffic (#6750)
+
+      - feat(meshcore): Auto Welcome flood advert + channel tick boxes by name (#6742)
+
+      - feat(traceroute): event-driven Auto Traceroute (#6745)
+
+      - feat(reticulum): remove or delete conversations in Messages (#6744)
+
+      - feat(reticulum): block a destination (#6751)
+
+      - feat(virtual-node): announce Meshtastic Virtual Nodes over mDNS (#6737)
+
+
+      ## Bug Fixes
+
+      - fix(meshcore): single-flight Auto-Pathfinding sweeps (#6749)
+
+      - fix(reticulum): purge a deleted source's Reticulum rows (#6746)
+
+
+      ## Issues Resolved
+
+      - #6738 MeshCore Auto Welcome: flood advert before the welcome
+
+      - #6739 MeshCore Auto Welcome: pick channels by name with tick boxes
+
+      - #6740 Auto Traceroute: trace nodes when their route is unknown or their hop count changes
+
+      - #6741 Delete / remove conversations in Reticulum Messages
+
+      - #6743 Reticulum: block / ignore a destination
+
+      - #6747 MeshCore Auto-Pathfinding permits concurrent sweeps
+
+      - #6748 MeshCore Auto-Pathfinding generates unnecessary flood traffic
+
+
+      ## Upgrade Notes
+
+      - **MeshCore Auto-Pathfinding behaves differently on existing installs.** If you enabled it,
+      it now skips contacts with a known route, stops after one unanswered discovery per contact,
+      and stays within the new daily automatic-flood budget (default 12 per source, range 0–48).
+      Automatic neighbour and telemetry requests that must flood count against the same budget.
+
+      - **MeshCore Auto Welcome** now sends one flood advert per welcome (capped by "Max welcomes
+      per hour"), and the default pre-send delay drops from 30 s to 10 s for sources that never
+      saved it. Old channel-index settings still work and switch to names on the next save.
+
+      - Database migrations 258–261 run on startup.
+
+
+      Thanks to @agessaman, @jrddunbr, @giannoug and @oroble-cloud for the detailed reports and
+      feedback behind this release.
+
+
+      **Full Changelog**: https://github.com/Yeraze/meshmonitor/compare/v4.18.3-rc1...v4.18.3-rc2
+
+
+      ## 🚀 MeshMonitor v4.18.3-rc2
+
+
+      ### 📦 Installation
+
+
+      **Docker (recommended):**
+
+      ```bash
+
+      docker run -d \
+        --name meshmonitor \
+        -p 8080:3001 \
+        -v meshmonitor-data:/data \
+        ghcr.io/Yeraze/meshmonitor:4.18.3-rc2
+      ```
+
+
+      ### 🧪 Testing
+
+      ✅ All tests passed
+
+      ✅ TypeScript checks passed
+
+      ✅ Docker images built for linux/amd64, linux/arm64, linux/arm/v7
+
+
+      ### 📋 Changes
+
+      See commit history for detailed changes.
   - version: v4.18.3-rc1
     name: v4.18.3-rc1
     datetime: '2026-12-06T03:42:05Z'
@@ -2322,117 +2442,5 @@ releases:
       grouping, export, DM filters #6270
 
       - feat(messages): MeshCore messaging parity — room unread, DM/room 
-
-      …
-  - version: v4.17.3-rc6
-    name: v4.17.3-rc6
-    datetime: '2026-11-12T19:08:36Z'
-    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.17.3-rc6
-    prerelease: true
-    notes: >-
-      # MeshMonitor v4.17.3-rc6
-
-
-      > ⚠️ **Pre-release.** This is a release candidate for testing. Do not run it on a production
-      install you can't roll back.
-
-
-      ## Summary
-
-
-      This RC is the result of a full pre-release review of the 4.17.3 work: code review across the
-      backend and frontend, plus live UI passes on desktop, phone portrait and phone landscape. The
-      most important fix is security: the v1 API no longer returns MeshCore channel secrets to
-      callers without write access to that channel, and deleting a source now removes its channel
-      secrets. The poll endpoint no longer blanks the node and channel lists when one section fails.
-      MeshCore automated senders got tighter limits: the Auto Welcome hourly cap is now enforced
-      under concurrent arrivals, multi-channel timers wait 10 s between channels and send to at most
-      4, and duplicate split sequences are dropped. Opening a MeshCore Room Server no longer logs in
-      automatically; use the new Login button. MeshCore pages now work in phone landscape, and many
-      dialogs, rails, headers and tables were fixed for small screens. Unconnected MeshCore sources
-      show a clear "not connected" notice instead of raw errors. Dashboard telemetry charts gain a
-      fixed Y-axis min/max per widget. System restore no longer fails on legacy backup columns, the
-      MySQL backup list loads again, and no longer purges an old backup's telemetry on the first
-      boot.
-
-
-      ## Features
-
-      - Dashboard: per-widget fixed Y-axis min/max on telemetry charts #6349
-
-
-      ## Security
-
-      - Channel PSKs in the v1 API, source-delete secrets, gateway membership (review P1) #6359
-
-      - Bridge: bump msgpack to 1.2.3 (CVE-2026-114613) #6355
-
-
-      ## Bug Fixes
-
-      - Poll: one failing section no longer blanks nodes and channels; slow retry while down; error
-      notice (review P2) #6358
-
-      - MeshCore senders: Auto Welcome cap race, MeshWars hop count, split-timer floor (review P3)
-      #6360
-
-      - MeshCore policies: automatic-trace alerts toggle, split queue, timer channels, explicit room
-      login, gate retry pause, NeighborInfo age, combined digest (review P6) #6363
-
-      - Layout: MeshCore in phone landscape, dialogs, section rails, themes (review P4) #6361
-
-      - Copy and polish: i18n keys, icons, tooltips, danger buttons (review P5) #6362
-
-      - MeshCore not-connected state, danger button, header status, icons (review P7b) #6366
-
-      - Layout: source page titles, landscape channel menu, Reticulum tables, modal overlay,
-      sidebar, connection banner (review P7a) #6367
-
-      - Restore: skip startup retention purges on the boot that restores a backup #6357
-
-      - Dashboard: connection banner names the viewed source's host:port #6356
-
-      - Backup: skip backup columns the target table lacks on restore #6351
-
-      - Backup: MySQL backup list no longer fails with a collation error #6372
-
-
-      ## CI/DevOps
-
-      - Fix the MeshCore timer multi-channel test hang on slow CI #6364
-
-      - Bump version to 4.17.3-rc6 #6371
-
-
-      ## Issues Resolved
-
-      - #6348 Dashboard chart widget: user-set Y-axis min/max
-
-      - #6350 System restore fails on backup columns the target table lacks
-
-      - #6352 Bump msgpack to 1.2.3 in bridge (CVE-2026-114613)
-
-      - #6353 Connection Error banner shows the env placeholder IP, not the source's host
-
-      - #6354 Restoring an old backup purges all its telemetry on first boot
-
-
-      ## Upgrade notes
-
-      - **MeshCore Room Servers:** selecting a room no longer logs in. Saved posts show read-only;
-      press **Login** to log in. Scheduled room auto-sync is unchanged.
-
-      - **Automatic-trace notifications:** a new "notify on automatic traces" toggle defaults to
-      **off**. Traces you start yourself still notify under the existing traceroute setting.
-
-      - **MeshCore multi-channel timers:** at most 4 channels per timer, 10 s apart. Extra channels
-      are skipped with a log warning.
-
-      - **Security digest:** `POST /api/security/digest/send` now needs a `sourceId` and
-      `nodes:read` on that source. The UI "Send Now" button and the daily scheduled digest are
-      unchanged. When per-source digest URLs fall back to the global URL, you now get one combined
-      daily digest instead of one per source.
-
-      - **Automations:** existing 
 
       …
