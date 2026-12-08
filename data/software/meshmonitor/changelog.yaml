@@ -1,7 +1,128 @@
 source: github
 repo: Yeraze/meshmonitor
-updatedAt: '2026-12-07T14:50:41.488Z'
+updatedAt: '2026-12-08T04:52:19.538Z'
 releases:
+  - version: v4.18.3-rc3
+    name: v4.18.3-rc3
+    datetime: '2026-12-07T20:23:21Z'
+    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.3-rc3
+    prerelease: true
+    notes: >-
+      # MeshMonitor v4.18.3-rc3
+
+
+      > [!WARNING]
+
+      > This is a **pre-release** for testing. It may contain bugs. Use it on a test install before
+      production.
+
+
+      ## Summary
+
+
+      This release candidate focuses on mesh health. **MeshCore Auto-Pathfinding is removed**: its
+      timed path-discovery and neighbor floods were abused to flood the network in some areas, and
+      MeshMonitor already learns the same paths and neighbor data passively from normal traffic,
+      adverts and MQTT observers. The daily automatic-flood budget it shared with Autopoll
+      Neighbours and Remote Telemetry stays, in its own **Automatic Flood Budget** section.
+      **Meshtastic Auto Traceroute is switched off on every source on upgrade** (migration 262), and
+      turning it back on now asks you to confirm its flood traffic. Both Automation pages open with
+      a warning to use their features responsibly. MQTT overlap warnings can now be dismissed for
+      everyone (and restored), and the "several downlink paths" warning no longer claims duplicates
+      double LoRa airtime. A news post explains the changes.
+
+
+      ## Upgrade notes
+
+
+      - **Auto Traceroute is turned off** on every source the first time this version starts. Turn
+      it back on in Automation if you need it; its interval returns to the default (15 min).
+
+      - **Auto-Pathfinding is gone.** Its settings and tables stay in the database untouched but
+      unused, so rolling back is safe.
+
+
+      ## Features
+
+      - feat(meshcore): remove Auto-Pathfinding #6766
+
+      - feat(automation): force Auto-Pathfinding and Auto Traceroute off; confirm mesh impact on
+      enable #6765
+
+      - feat(ui): mesh-etiquette warning on the source Automation pages #6764
+
+      - feat(mqtt): dismissable overlap warnings + clearer multiple_downlinks text #6763
+
+      - feat(meshcore): Auto-Pathfinding mesh-impact warning and live per-hour flood estimate #6762
+      (superseded by #6766; the flood-budget panel remains)
+
+
+      ## Dependencies
+
+      - bump @tanstack/react-query 5.107.1 → 5.108.4 #6760
+
+      - bump better-sqlite3 13.0.3 → 13.2.0 #6759
+
+      - bump lucide-react 1.81.0 → 1.87.0 #6758
+
+      - bump @rollup/rollup-linux-arm-gnueabihf 4.68.8 → 4.69.3 #6757
+
+      - bump @tanstack/react-query-devtools 5.105.0 → 5.108.4 #6755
+
+      - bump the production-dependencies group (incl. @tanstack/react-virtual 3.14.32) #6767
+
+      - bump the reticulum group in /bridge #6761
+
+      - bump vite 8.3.8 → 8.4.1 #6756
+
+
+      ## Release
+
+      - chore(release): bump version to 4.18.3-rc3 #6768
+
+
+      ## Issues Resolved
+
+      - #6753 Dismissable MQTT overlap warnings + clarify multiple_downlinks wording
+
+      - #6748 MeshCore Auto-Pathfinding generates unnecessary flood traffic (resolved by removing
+      the feature)
+
+
+      **Full Changelog**: https://github.com/Yeraze/meshmonitor/compare/v4.18.3-rc2...v4.18.3-rc3
+
+
+
+      ## 🚀 MeshMonitor v4.18.3-rc3
+
+
+      ### 📦 Installation
+
+
+      **Docker (recommended):**
+
+      ```bash
+
+      docker run -d \
+        --name meshmonitor \
+        -p 8080:3001 \
+        -v meshmonitor-data:/data \
+        ghcr.io/Yeraze/meshmonitor:4.18.3-rc3
+      ```
+
+
+      ### 🧪 Testing
+
+      ✅ All tests passed
+
+      ✅ TypeScript checks passed
+
+      ✅ Docker images built for linux/amd64, linux/arm64, linux/arm/v7
+
+
+      ### 📋 Changes
+
+      See commit history for detailed changes.
   - version: v4.18.3-rc2
     name: v4.18.3-rc2
     datetime: '2026-12-07T03:40:59Z'
@@ -2343,104 +2464,3 @@ releases:
       ### 📋 Changes
 
       See commit history for detailed changes.
-  - version: v4.17.3
-    name: v4.17.3
-    datetime: '2026-11-13T20:15:40Z'
-    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.17.3
-    prerelease: false
-    notes: >-
-      # MeshMonitor v4.17.3
-
-
-      ## Summary
-
-
-      MeshMonitor 4.17.3 brings MeshCore close to Meshtastic across most of the app, built on one
-      shared implementation where the two protocols overlap: maps, Packet Monitor, node and DM
-      lists, messaging, settings, notifications, automations, Mesh Issues, dashboard widgets, the v1
-      API and Prometheus. MeshCore also gains a Security tab, Repeater and Room Server settings
-      forms, per-source device backups, traces in the Traceroute Explorer and MeshCore One contact
-      tokens. New for both protocols: multi-channel timer triggers, long-message splitting, an MQTT
-      root topic finder, a fixed Y-axis range on dashboard charts, and an opt-in node-name anti-spam
-      filter that strips invite links from node names on every source, MQTT included. The security
-      fixes close a MeshCore channel-secret leak in the v1 API, a cross-source device backup read,
-      and a Repeater secret in the debug log, and deleting a source now removes its channel secrets.
-      Selecting a MeshCore Room Server no longer logs in; press Login instead. Queued channel sends
-      no longer report a false ACK timeout, and one failing poll section no longer blanks the node
-      and channel lists. Restore is more robust, and the MySQL backup list loads again. Upgrading
-      runs migrations 223 to 232 automatically; read the upgrade notes below first.
-
-
-      ## Features
-
-      - feat(meshcore): import/export MeshCore One contact-share tokens #6375
-
-      - feat(dashboard): per-widget fixed Y-axis min/max on telemetry charts #6349
-
-      - feat(mqtt): opt-in live refresh of the root finder's community directory #6346
-
-      - feat(mqtt): offline geocoder for root finder subdivision and city rows #6345
-
-      - feat(meshcore): IATA region finder for MeshCore MQTT ingest #6343
-
-      - feat(automation): Meshtastic long-message split through the shared splitter #6339
-
-      - feat(meshcore): optional senderName for API channel sends, per-source allowlist #6331
-
-      - feat(automation): MeshCore confirmed new-neighbour alert #6334
-
-      - feat(meshcore): show stored room posts read-only without a live login #6333
-
-      - feat(meshcore): clock-out-of-sync alert from passive advert sampling #6327
-
-      - feat(mqtt): root topic finder — subscribe-only broker sample #6328
-
-      - feat(meshcore): split long messages in Auto Responder, Timer Triggers, Auto Announce and
-      automations #6329
-
-      - feat(notifications): configurable message text length per service #6326
-
-      - feat(meshcore): Packet Monitor origin column never guesses, gates names on nodes:read, adds
-      TX/RX marker #6324
-
-      - feat(meshcore): Security rates, clock offset, scanner, digest, export, draft notification DM
-      #6314
-
-      - feat(backup): per-source, protocol-aware device backups; fix cross-source backup access
-      #6313
-
-      - feat(meshcore): Notifications tab for MQTT region feeds, broker-link alerts #6312
-
-      - feat(meshcore): MeshCore traces in the Traceroute Explorer, trace attempt log #6311
-
-      - feat(meshcore): Mesh Issues node-health rules A6-A9 for both protocols #6310
-
-      - feat(meshcore): Repeater new-node alerts behind a learning window and hourly cap #6309
-
-      - feat(meshcore): message, server-event and trace notifications #6305
-
-      - feat(meshcore): remote structured settings for Repeaters and Room Servers #6302
-
-      - feat(meshcore): Repeater structured settings, power-off and key restore; fix secret log leak
-      and prv.key guard #6288
-
-      - feat(meshcore): Companion BLE PIN, multi-ACKs, factory reset and channel share/import #6286
-
-      - feat(meshcore): Security tab on MeshCore — dead contacts, path-hash collisions, advert
-      signatures, own-key change #6283
-
-      - feat(meshcore): MeshCore in v1 API, Prometheus, Dashboard widgets, Mesh Issues and embed
-      maps #6280
-
-      - feat(meshcore): map parity — shared map layers, trace on map, Map Analysis, estimated
-      positions #6277
-
-      - feat(meshcore): Packet Monitor + contact graph parity — paging, search, filters,
-      distribution, link history #6275
-
-      - feat(nodes): shared node/DM list tools for Meshtastic and MeshCore — sort, filters,
-      grouping, export, DM filters #6270
-
-      - feat(messages): MeshCore messaging parity — room unread, DM/room 
-
-      …

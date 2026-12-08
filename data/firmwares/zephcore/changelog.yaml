@@ -1,7 +1,115 @@
 source: github
 repo: liquidraver/ZephCore
-updatedAt: '2026-12-03T14:42:15.035Z'
+updatedAt: '2026-12-08T04:51:59.375Z'
 releases:
+  - version: 1.19.0-zephcore
+    name: Firmware 1.19.0-zephcore
+    datetime: '2026-12-07T16:26:05Z'
+    url: https://github.com/liquidraver/ZephCore/releases/tag/1.19.0-zephcore
+    prerelease: false
+    notes: >-
+      # ZephCore 1.19.0-zephcore
+
+
+      Companions keep routes that work and get acknowledgements through more often, two apps can be
+      connected at once
+
+      without holding each other up, and nRF52 nodes can be updated over the air with the GDFU
+      bootloader.
+
+
+      > [!NOTE]
+
+      > A normal upgrade keeps your identity, settings, contacts and phone pairing.
+
+
+      ---
+
+
+      ## Direct messages: steadier routes, fewer lost acknowledgements
+
+
+      A companion learns its route to a contact from the first flood copy that reached it, and until
+      now every new
+
+      route replaced the last one, even a route that was working. On a busy mesh the first copy
+      often took weak hops
+
+      that a flood survives and a direct message does not, so a contact's route could change several
+      times an hour, and
+
+      messages that had been getting through started to fail.
+
+
+      - **A route that delivered is kept.** Once a direct message to a contact is acknowledged, the
+      companion keeps that
+        route when a later reply brings a different one. It lets the route go after two direct messages in a row get no
+        acknowledgement, when the app resets the path, or when the contact shows it missed our acknowledgement. This
+        covers the eight contacts most recently messaged this way, and starts over after a restart.
+      - **A lost acknowledgement is sent again by flood.** When the app on the other side sends the
+      same message again
+        because it never saw our acknowledgement, the companion now floods the acknowledgement for that repeat instead
+        of sending it back over the route that lost it, once per message. A MeshCore node that receives it answers with
+        its route, so the companion learns a fresh route back at the same time.
+      - **Repeaters send acknowledgements and route replies first.** After the channel has been busy
+      for a while, a
+        repeater has a queue of packets to send; a flooded acknowledgement or route reply now goes before channel
+        messages and adverts waiting with it, so it is less likely to arrive after the sender has given up.
+      - **The app waits a little longer for the answer to a flooded message** (24 instead of 16
+      times the message's
+        airtime, about 8 instead of 5 seconds on SF7 / 62.5 kHz), so fewer floods go out before the first can be
+        answered, and fewer messages show as failed when their acknowledgement was still on its way.
+
+      All of this works with any MeshCore node on the other side; nothing changes on the air or in
+      the app.
+
+
+      ## Two apps at once
+
+
+      BLE, USB and Wi-Fi apps can be connected to a companion together. A program that kept the USB
+      port open without
+
+      reading it (a terminal, a script) could make the phone app on Bluetooth receive the same
+      message over and over,
+
+      or stall. Now **a reply goes to the app that asked for it**; any other connected app gets a
+      copy if it has room.
+
+      Messages and other notices still go to every app.
+
+
+      ## Fixes
+
+
+      - **Room server:** a request that arrives twice is answered once, as on a repeater.
+
+      - **Repeater and room server:** when every slot of the access list holds an admin, a login
+      from a new key is
+        refused; before, it silently replaced the last admin.
+      - **Repeater:** `setperm` with an empty or one-character key removed the first entry of the
+      access list. It now
+        changes nothing.
+      - **Repeater:** a login with the guest password no longer lowers a client that `setperm` gave
+      a higher role.
+
+      - **SX1262 boards:** the receiver fix for strong signals on nearby frequencies (register
+      0x8B5), which only some
+        Heltec and RAK 1 W boards had, is now on for every SX1262 board, as in MeshCore 1.19.
+      - **GPS guard:** a position off the globe (latitude beyond 90 degrees, longitude beyond 180),
+      which a garbled
+        sentence can carry, is rejected.
+      - **Messages and commands that are not valid UTF-8 text are dropped**, as MeshCore 1.19 does.
+      A repeater or room
+        server shows them as error flag 0x100 in its stats.
+
+      ## New
+
+
+      - **nRF52 over-the-air update with the [GDFU
+      bootloader](https://github.com/jbrazio/gdfu-bootloader):** on a node
+        running it, `start ota` reboots into its radio update mode and replies with t
+      …
   - version: 1.18.3-zephcore
     name: Firmware 1.18.3-zephcore
     datetime: '2026-12-03T08:54:59Z'
@@ -1414,9 +1522,3 @@ releases:
     url: https://github.com/liquidraver/ZephCore/releases/tag/v20260704.220543
     prerelease: false
     notes: "# ZephCore v1.16.4-zephyr\r\n\r\n> [!IMPORTANT]\r\n> ## Before you upgrade\r\n>\r\n> **Updating from v1.16.2 or v1.16.3** — clean flash, no re-bond required, bonds and data survive.\r\n>\r\n> **Updating from v1.16.1 or older** — flash the firmware; on first boot it detects the old installation and clears the BLE bond storage automatically. Your identity, contacts, channels, and prefs are preserved. You will need to **re-bond** your phone/desktop once.\r\n>\r\n> **Coming from Arduino MeshCore** — flash the firmware; it detects the incompatible filesystem on first boot and formats automatically (new identity, clean storage). No formatter tool required.\r\n>\r\n> Take this with a grain of salt though — try the formatters if anything anomalous happens with your node.\r\n\r\n---\r\n\r\n(re-release because meshtimesync command's reply needed a facelift, UI lost uptime and had some offset quirk, nothing more)\r\n\r\nThe headline of this release is **Mesh Time Sync**: an optional, off-by-default feature that lets a node fix its own clock from the mesh — no GPS, no phone. Alongside it: two new board ports, a color-TFT UI pass, a flash-wear fix on GPS nodes, and a batch of multi-byte-path-hash bug fixes.\r\n\r\n## Highlights\r\n\r\n### New: Mesh Time Sync — self-correcting clocks from the mesh (simulated from EmpireMesh live data)\r\nYour node can now listen to the timestamps inside other nodes' signed adverts and, if its own clock is clearly wrong, gently correct itself. No GPS and no phone required. It works on every role (repeater, room server, observer, companion).\r\n\r\nWhy it matters: a node with a wrong clock shows garbage \"last heard\" times, and after a reboot without a time sync its own adverts can be silently ignored by every node that already knows it. On the live mesh today, almost half of all repeaters are more than an hour off — this fixes that whole class of problem automatically.\r\n\r\n**It is OFF by default. Nothing changes unless you enable it.**\r\n\r\n- `set meshtimesync on` — enable (USB serial CLI or remote admin on repeaters/room servers/observers; on companions toggle the `meshtimesync` custom variable from the app, or use the same command over the USB text CLI).\r\n- `get meshtimesync` — live view, even while the feature is off: how many trustworthy senders it sees, how many agree, and what correction it *would* make. Worth watching this dry-run for a day before (and after) you enable.\r\n\r\nGuardrails, in short: any clock set protects the node for 7 days — a GPS fix and a manual `time`/`clock sync` use the exact same 7-day suppression window, so a GPS-synced node is left alone just like a manually-set one (a live GPS re-arms it on every fix); it steps at most ±1 h at a time and at most once per 6 h; it does nothing without a quorum (default 6) of tenured, agreeing senders; and room servers/companions never step backward.\r\n\r\nFull documentation — how to switch it on, the honest limitations, and the recovery recipe — is in **[MESHTIMESYNC.md](https://github.com/liquidraver/ZephCore/blob/master/MESHTIMESYNC.md)**. Design details (consensus algorithm, security model, why the limits are what they are) are in ARCHITECTURE.md §4.9.\r\n\r\n### New boards\r\n- **Heltec Mesh Node T096** (nRF52840) — SX1262 + KCT8103L PA/FEM, UC6580 GNSS, ST7735S 160×80 color TFT, button, LED, battery ADC.\r\n- **Seeed LoRa-E5 mini** (STM32WLE5JC) — integrated sub-GHz radio (SX1262-class). No BLE/USB: runs as a companion + CLI over USART1 (serial companion transport).\r\n- **TTGO LoRa32** (ESP32 PICO-D4, **SX1276**) — added as the SX127x reference board (loramac-node backend), USB-UART CLI.\r\n- **LilyGo T-Impulse Plus** (nRF52840) — LoRa wristband: SX1262 (S62F module, embedded 32 MHz TCXO, GPIO antenna switch), u-blox MIA-M10Q GNSS, SSD1315 128×64 OLED, TTP223 touch button, haptic vibration motor, ZD25WQ32C 4 MB QSPI flash, battery ADC. Companion + repeater. Ported from LilyGo's official sources and builds clean; on-device bring-up pending (see the board README for the hardware-verify checklist).\r\n- **Helte\n…"
-  - version: v20260619.094253
-    name: Firmware v20260619.094253
-    datetime: '2026-06-19T09:43:10Z'
-    url: https://github.com/liquidraver/ZephCore/releases/tag/v20260619.094253
-    prerelease: false
-    notes: "# ZephCore v1.16.3-zephyr\r\n\r\n> (re-re-re-release(last time I swear) with the \"smearing fix on eink after the full update\" and \"automount error on a freshly formatted node\")\r\n\r\n> [!IMPORTANT]\r\n> ## Before you upgrade\r\n>\r\n> **Updating from v1.16.2** — clean flash, no re-bond required, bonds survive.\r\n>\r\n> **Updating from v1.16.1 or older** — flash the firmware; the firmware detects the old installation on first boot and clears the BLE bond storage automatically. Your identity, contacts, channels, and prefs are preserved. You will need to **re-bond** your phone/desktop once (old pairings were stored in a different location that v1.16.2 moved away from). No formatter tool required.\r\n>\r\n> **Coming from Arduino MeshCore** — flash the firmware; it detects the incompatible filesystem on first boot and formats automatically. Everything starts fresh (new identity, clean storage). No formatter tool required.\r\n>\r\n> Take this with a grain of salt tho… try the formatters if anything anomalous happens with your node.\r\n\r\n---\r\n\r\nThis is a GPS-focused release: it stops a battery-killing bug on GPS trackers, puts the GPS duty cycle under your control, and follows up the v1.16.2 ESP32 pairing work with a fix for recent Android phones.\r\n\r\n## Highlights\r\n\r\n### Fixed: ThinkNode M1 draining its battery in a day\r\nOn the ThinkNode M1, the GPS module was never actually powered down between fixes — the reset line was mislabeled in the board definition and held permanently released, so the receiver kept drawing current even when the firmware thought it was asleep. A full battery could disappear in roughly a day with GPS enabled.\r\n\r\nThe M1 now asserts the GPS hardware reset on standby, so the GPS genuinely stops between fixes. If you run an M1 with GPS on, this is the fix you want.\r\n\r\n### New: configurable GPS duty cycle — `set gps duty <seconds>`\r\nYou can now decide how your node handles GPS, instead of it being baked in:\r\n\r\n- **`set gps duty <seconds>`** — how long the GPS sleeps between fixes. Persists to flash and applies immediately.\r\n- **`set gps duty 0`** — **always-on**: the GPS never sleeps. It streams fresh fixes (so telemetry is always current) and stays on long enough to download a full almanac.\r\n- **`set gps duty default`** — reset to the role default.\r\n- **`get gps duty`** — show the now-effective interval.\r\n\r\nThis unifies repeaters and companions behind one knob. **Repeaters default to 48 h** (GPS wakes only for periodic time-sync) and **companions to 5 minutes** — both now adjustable. Existing repeaters are migrated automatically; nothing to do.\r\n\r\n> Bad input is rejected with a usage hint, and the value is clamped to a sane range (10 s … 1 week, or 0 for always-on).\r\n\r\n### Fixed: GPS no longer pins itself on waiting for a first fix\r\nPreviously, after enabling GPS a companion would keep the receiver powered **indefinitely** until it got its first fix — so a node left somewhere without sky view (indoors, in a bag) could quietly drain its battery forever. The first cold-start acquisition is now bounded (5 minutes by default, enough for a genuine cold start), after which the node drops into its normal duty cycle whether or not it got a fix.\r\n\r\n### Fixed: ESP32 Secure Connections pairing (Pixel 7 / recent Android)\r\nFollowing the v1.16.2 ESP32 pairing fix, SC-capable centrals — notably recent Android phones like the Pixel 7 — still failed to bond: the controller's encryption table was left uninitialized because the relevant code was guarded on an ESP-IDF symbol that never exists in a Zephyr build, so the link dropped with a MIC failure at encryption start. The guard is corrected (carried as a managed `hal_espressif` patch), and SC pairing now completes. Legacy-pairing devices were unaffected and continue to work. Thanks @seagull9000.\r\n\r\n## Other fixes and improvements\r\n\r\n- **Fixed: GPS always-on on a freshly flashed companion** — a new install would default `gps_interval` to 0 (always-on) instead of the intended 5-minute duty cycle, causing the \n…"
