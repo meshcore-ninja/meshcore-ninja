@@ -1,7 +1,141 @@
 source: github
 repo: Yeraze/meshmonitor
-updatedAt: '2026-12-08T04:52:19.538Z'
+updatedAt: '2026-12-08T17:51:45.256Z'
 releases:
+  - version: v4.18.3-rc4
+    name: v4.18.3-rc4
+    datetime: '2026-12-08T17:24:57Z'
+    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.3-rc4
+    prerelease: true
+    notes: >-
+      # MeshMonitor v4.18.3-rc4
+
+
+      > [!WARNING]
+
+      > This is a **pre-release** for testing. Back up your data before upgrading.
+
+
+      ## Workspace: a new, opt-in layout
+
+
+      This RC introduces **Workspace**, a second layout for MeshMonitor, contributed by @giannoug
+      (#6683). It was designed to make working with several devices less cramped than one source at
+      a time behind a row of tabs. **Classic stays the default and is unchanged**, so nothing
+      changes for anyone who doesn't opt in. Please try it and report what you find.
+
+
+      ### How to try it
+
+      1. Sign in, open the user menu and choose **Try the Workspace layout** (or **You › Layout**).
+
+      2. To go back, open **You › Layout** and pick **Classic**. Switching is per user and instant.
+
+      3. Admins: **Server › General** has **Default layout for new users** and **Offer Workspace to
+      Classic users** (shows a banner in Classic).
+
+
+      ### What's in it
+
+      - **Device rail:** Overview at the top, then one square per device (Meshtastic, MeshCore,
+      Reticulum, MQTT), with unread badges.
+
+      - **One sidebar per device:** its map, nodes, dashboard, automation and settings, plus
+      channels and DMs in the same place.
+
+      - **Chat:** channels and DMs, message actions, search (Ctrl+K), a DM inbox with "Message a
+      node".
+
+      - **Maps and node pages:** a node peek on the map with **Ask the node / Organise / Data**
+      actions. Every action that transmits shows a "Sends …" line saying what it will put on the
+      air.
+
+      - **Overview:** everything that spans devices: map and analysis, messages, telemetry, packets,
+      reports, dashboard, automations, users and the audit log.
+
+      - **Device settings** rebuilt on a shared settings kit, with a radio save bar and a review
+      step before anything is written to the node.
+
+      - **You** (per-user) and **Server** (install-wide) settings pages, plus **Add device**.
+
+      - **MeshCore:** channels, rooms, contacts, repeater and room admin, region feed. **Reticulum**
+      support too.
+
+      - **Phone layout:** a Home · DMs · Activity · You tab bar with sheets and push navigation,
+      rather than the desktop squeezed down.
+
+      - **Activity feed:** a read-only per-device feed of recent events.
+
+
+      ### Mesh impact
+
+      Workspace adds **no new transmissions, timers or polling**. Every control that sends calls the
+      same handler as Classic, and remote reads run only on a button press.
+
+
+      ### Known gaps
+
+      Classic has every feature; a few aren't in Workspace yet (for example the Overview › Messages
+      composer, some reports, MQTT send-without-radio, Script Secrets). Switch to Classic for those.
+      Bugs found in this layout will be fixed in follow-up releases.
+
+
+      ### Other changes that ship with it
+
+      - **Notifications:** new opt-in **notify on reply** push for replies to your own Meshtastic
+      messages (off by default). Meshtastic `@!id` mentions of your node now use the existing
+      **notify on mention** setting. Replies bypass the per-channel, DM and keyword filters, but
+      still respect mutes.
+
+      - **Classic:** a **Try the Workspace layout** user-menu item, and an optional admin-enabled
+      banner.
+
+      - **Backend:** a per-user preferences store (migration 263) and the notify-on-reply column
+      (migration 264), both additive.
+
+
+      ## Also in this RC
+
+      - **MeshCore path segments are now learned passively** from the relay paths of ordinary
+      received packets and adverts, and drawn under the existing **Show Paths** map toggle (#6770).
+      This replaces the data the removed Auto-Pathfinding feature used to collect, with no airtime
+      cost (migration 265).
+
+
+      ## Pull requests
+
+      ### Features
+
+      - feat(workspace): opt-in Workspace layout (#6365) (#6683), thanks @giannoug
+
+      - feat(meshcore): learn path segments passively from received relay paths (#6770)
+
+
+      ### Bug fixes
+
+      - fix(workspace): DM inbox crashed filtering when no DMs are unread (#6775)
+
+      - fix(workspace): node action menus were clipped by the map peek (#6777)
+
+
+      ### Tests
+
+      - test: stub Element.scrollTo in jsdom so a delayed chat scroll can't fail the run (#6779)
+
+
+      ### Release
+
+      - chore(release): bump version to 4.18.3-rc4 (#6778)
+
+
+      ## Issues
+
+      Relates to #6365 (Workspace layout).
+
+
+      **Full changelog:** ht
+
+      …
   - version: v4.18.3-rc3
     name: v4.18.3-rc3
     datetime: '2026-12-07T20:23:21Z'
@@ -2336,131 +2470,3 @@ releases:
       - production-dependencies g
 
       …
-  - version: v4.18.0-rc1
-    name: v4.18.0-rc1
-    datetime: '2026-11-15T01:36:35Z'
-    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.0-rc1
-    prerelease: true
-    notes: >-
-      # MeshMonitor v4.18.0-rc1
-
-
-      > [!WARNING]
-
-      > This is a **pre-release** for testing. It adds database migrations (235, 236). Back up your
-      database before upgrading, and don't run it in production unless you are helping test.
-
-
-      ## Summary
-
-
-      4.18.0 adds two new ways to connect without a radio. A new **MeshCore MQTT broker** source
-      runs an MQTT broker inside MeshMonitor. MeshCore observers connect to it with token auth and
-      an allowlist, and you can opt in to forwarding traffic upstream. Meshtastic sources can now
-      **send messages over MQTT with no radio attached**, and a PKI nonce fix restores server-side
-      decryption of PKI DMs. Notifications gain **mesh-wide defaults with per-source overrides**,
-      and the same event heard on several sources now notifies you only once. A new **Direct RF
-      Contacts** history lists nodes heard at 0 hops over RF, for both Meshtastic and MeshCore.
-      Anonymous viewers no longer see nodes that have not consented to MQTT. Smaller additions: a
-      warning when LoRa transparent mode is on, the nRF52 bootloader version, and gateway names on
-      the map. Fixes cover position requests, which now carry an empty Position. They also cover
-      MeshCore Cayenne-LPP telemetry losing sensors after an altitude record, and neighbor info
-      mixing data across sources.
-
-
-      ## Features
-
-      - Embedded MeshCore MQTT broker source with upstream forwarding (#6400)
-
-      - Send Meshtastic messages over MQTT with no radio; fix PKI nonce layout (#6395)
-
-      - Mesh-wide notification defaults, per-source overrides, cross-source dedup (#6394)
-
-      - Hide no-MQTT-consent nodes from anonymous viewers (#6393)
-
-      - Warn on LoRa transparent mode; show nRF52 bootloader version (#6392)
-
-      - Direct RF Contacts history for Meshtastic and MeshCore (#6388)
-
-      - Gateway names in the map's gateway legend and popup chips (#6387)
-
-
-      ## Bug Fixes
-
-      - Scope neighbor info by source before picking the latest per pair (#6396)
-
-      - Send position requests with an empty Position (#6391)
-
-      - Decode Cayenne-LPP telemetry locally so altitude no longer truncates sensors (#6390)
-
-
-      ## Tests
-
-      - Scale the reverse-geocode timing budget under coverage (#6385)
-
-
-      ## Issues Resolved
-
-      - #6197 Embedded MeshCore MQTT broker
-
-      - #4305 MQTT-native ("nodeless") outbound send path
-
-      - #5729 Unified mesh-scoped notifications with cross-source dedup
-
-      - #6210 Direct RF Contacts history
-
-      - #6181 Detect and warn on LoRaConfig.transparent_mode
-
-      - #6321 DeviceMetadata.bootloader_version
-
-      - #6386 Gateway name in map popups and legend
-
-      - #6047 Position exchange unanswered when the request carries coordinates
-
-      - #6389 MeshCore remote telemetry sensors missing after an altitude record
-
-
-      ## Upgrade Notes
-
-      - Migration 235 merges per-source push subscriptions into one per user and endpoint. Existing
-      per-source notification settings become overrides of a new mesh-wide default.
-
-      - Migration 236 adds the `mqtt_native_identities` table.
-
-      - The MeshCore MQTT broker listens on port 1884 by default. Docker and Helm do not expose that
-      port yet, so map it yourself if you use the broker.
-
-
-      **Full Changelog**: https://github.com/Yeraze/meshmonitor/compare/v4.17.3...v4.18.0-rc1
-
-
-      ## 🚀 MeshMonitor v4.18.0-rc1
-
-
-      ### 📦 Installation
-
-
-      **Docker (recommended):**
-
-      ```bash
-
-      docker run -d \
-        --name meshmonitor \
-        -p 8080:3001 \
-        -v meshmonitor-data:/data \
-        ghcr.io/Yeraze/meshmonitor:4.18.0-rc1
-      ```
-
-
-      ### 🧪 Testing
-
-      ✅ All tests passed
-
-      ✅ TypeScript checks passed
-
-      ✅ Docker images built for linux/amd64, linux/arm64, linux/arm/v7
-
-
-      ### 📋 Changes
-
-      See commit history for detailed changes.
