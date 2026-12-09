@@ -1,7 +1,92 @@
 source: github
 repo: Kpa-clawbot/CoreScope
-updatedAt: '2026-11-24T17:09:40.291Z'
+updatedAt: '2026-12-09T03:25:00.211Z'
 releases:
+  - version: v3.20.0
+    name: v3.20.0
+    datetime: '2026-12-08T22:09:30Z'
+    url: https://github.com/Kpa-clawbot/CoreScope/releases/tag/v3.20.0
+    prerelease: false
+    notes: |-
+      # v3.20.0
+
+      72 commits since v3.19.0: 38 fix, 16 feat, 6 perf, 6 docs, 4 test, 1 ci, 1 refactor. Sixteen
+      feats, so minor not patch.
+
+      This release changes several things a running instance does without being asked. The
+      ingestor rebuilds the observation dedup index on its first start, and ingest waits for it:
+      plan for that on a large database. With user accounts on, `users.db` moves four schema
+      versions at once. With `packetStore.maxMemoryMB` set, the server now loads the newest
+      packets that fit, measured by their observations. And a few counts change because TX
+      reports and broken frames no longer count as evidence. New features are opt-in. They
+      include phone alerts through a push relay or Pushover, approval for extra repeater
+      claimers, a tropospheric ducting overlay, observer comparison against a reference, and a
+      neighbour rank list.
+
+      ## Read this before upgrading
+
+      ### The ingestor rebuilds the observation dedup index, and ingest waits for it
+
+      Observations now keep an observer's own TX report apart from its receptions of the same
+      packet (#2551, closes #2550). For that, the ingestor replaces the unique index
+      `idx_observations_dedup` on its first start. The rebuild runs in one transaction before
+      the ingestor starts reading MQTT, so no packets are ingested until it is done. Later
+      starts reuse the index.
+
+      How long it takes depends on the number of observations. Measured on two deployments:
+
+      | Observations | Rebuild time |
+      |---:|---:|
+      | 6.4 million | 6 min 44 s |
+      | 19.9 million | 19 min 01 s |
+
+      That is roughly one minute per million observations. During the rebuild the WAL grew to
+      1.15 GB and shrank back afterwards.
+
+      What to do:
+
+      - Check the size first: `SELECT count(*) FROM observations`.
+      - Pick a quiet hour for the upgrade on a large database.
+      - Keep disk space free for the WAL next to the database.
+      - Slow storage such as a Raspberry Pi SD card takes longer.
+
+      A rollback needs a copy of the analyzer database from before the upgrade. An older
+      ingestor cannot write to the new index and fails with `ON CONFLICT clause does not match
+      any PRIMARY KEY or UNIQUE constraint`. Stored rows and their IDs stay as they are.
+
+      ### With user accounts on, `users.db` moves from schema v10 to v14
+
+      Four migrations run on the first start, each one-way:
+
+      - **v11** (#2447): push relay links and a queue for mobile push.
+      - **v12** (#2455): Pushover keys, a message queue and a send log.
+      - **v13** (#2568): pending repeater claim requests (`repeater_claim_requests`).
+      - **v14** (#2570): existing notification preferences get the new `repeater.claim_request`
+        event, except for users who have notifications on with every event turned off. A new
+        `claim_request_mails` table stops repeat mails to reviewers.
+
+      A v3.19.x binary refuses the database afterwards. Keep a copy of `users.db` from before
+      the upgrade if you may want to roll back. Without user accounts nothing changes.
+
+      The v14 step turns the claim request mail on for current users, but it is only offered
+      and only sent while `userManagement.repeaterClaimApproval` is `claimers` or `admin`. With
+      the default `open` nobody gets it.
+
+      ### With `packetStore.maxMemoryMB` set, the startup load keeps a different window
+
+      Three changes to the memory-capped startup load:
+
+      - **The newest packets are kept** (#2523, closes #2501). The load used to keep the
+        oldest packets that fit, so everything between the cap and the restart was missing from
+        memory until the next restart, and time-windowed analytics covered only the time since
+        the restart. It now keeps the newest ones and reports coverage from the oldest packet it
+        holds.
+      - **The window follows the observations in it** (#2558, closes #2547). The load sized its
+        window as if every packet had ten observations. On a mesh where more observers hear each
+        packet it loaded well over the budget: in the PR's test with a 32 MB budget and 40
+        observations per packet, 81.1 MiB. It now adds up the observations of the newest packets
+        and stops at the budget (26.2 MiB in that tes
+      …
   - version: v3.19.0
     name: v3.19.0
     datetime: '2026-11-24T11:27:06Z'
@@ -1433,22 +1518,3 @@ releases:
     datetime: '2026-05-06T19:33:26Z'
     url: https://github.com/Kpa-clawbot/CoreScope/releases/tag/v3.7.2
     prerelease: false
-  - version: v3.7.1
-    name: v3.7.1
-    datetime: '2026-05-05T00:08:03Z'
-    url: https://github.com/Kpa-clawbot/CoreScope/releases/tag/v3.7.1
-    prerelease: false
-    notes: >-
-      Identical to v3.7.0 + live PSK decrypt fix (#1031). This is the tagged release with the Docker
-      image on GHCR.
-
-
-      ```
-
-      docker pull ghcr.io/kpa-clawbot/corescope:v3.7.1
-
-      ```
-
-
-      See [v3.7.0 release notes](https://github.com/Kpa-clawbot/CoreScope/releases/tag/v3.7.0) for
-      full changelog.
