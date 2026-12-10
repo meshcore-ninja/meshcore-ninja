@@ -1,7 +1,100 @@
 source: github
 repo: venamartin/meshtrax
-updatedAt: '2026-12-04T18:48:59.944Z'
+updatedAt: '2026-12-10T07:25:39.281Z'
 releases:
+  - version: v1.14.0
+    name: Release v1.14.0
+    datetime: '2026-12-09T18:22:56Z'
+    url: https://github.com/venamartin/meshtrax/releases/tag/v1.14.0
+    prerelease: false
+    notes: >-
+      ## What's Changed
+
+      * fix(photos): a photo from a node not heard yet takes its name once the node is known by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/504
+
+      * fix(start): Keep MeshTrax running asks once per app start; the One location button note is
+      gone by @venamartin in https://github.com/venamartin/meshtrax/pull/505
+
+      * fix(chat): a <key:type:name> code with text beside it on its line becomes a card by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/508
+
+      * fix(map): the map's buttons show no pop-up label on a phone or tablet by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/506
+
+      * fix(regions): a channel's Region picker is a bottom sheet, not a centred popup by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/511
+
+      * fix(pathfinder): a repeater that answered my Discover counts as heard by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/513
+
+      * feat(observers): a switch per region, 48-hour retry, photos teach the region by @venamartin
+      in https://github.com/venamartin/meshtrax/pull/502
+
+      * fix(dm): a flooded MeshTrax DM is answered by flood the first time by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/503
+
+      * feat(photos): a photo's lost packets can be asked for during a day by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/507
+
+      * fix(dm): the MeshTrax ACK for a standard DM is listened for, and goes once more by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/510
+
+      * refactor(photos): sending and receiving a thing in packets is a package of its own, traxdtp
+      by @venamartin in https://github.com/venamartin/meshtrax/pull/514
+
+      * feat(dm): every MeshTrax DM says which DM of theirs arrived by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/509
+
+      * feat(trex): Trex, lines to follow: import, follow, edit, build and share over the radio by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/517
+
+      * feat(trex): a Trex's packets are kept across a restart, as a photo's are by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/518
+
+      * test(settings): "asks for one thing at a time" no longer depends on the machine's speed by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/516
+
+      * feat(firmware 1.19): the radio's Bluetooth name and buzzer, a repeater's read-only role by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/515
+
+      * feat(gps): My location shows the radio's own GPS state on firmware 1.19 by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/512
+
+      * fix(trex): a zip in Google Drive can be picked, the sender's card is the receiver's once
+      sent, and what a review found by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/519
+
+      * docs(weather): the zone goes in the expiry time, and nothing is shaped around older versions
+      by @venamartin in https://github.com/venamartin/meshtrax/pull/520
+
+      * feat(photos, trex): a countdown says when the rest can be asked for by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/521
+
+      * chore(release): 1.14.0+290, its texts in all 18 languages and its What's new by @venamartin
+      in https://github.com/venamartin/meshtrax/pull/522
+
+      * fix: 1.14.0 test-day fixes by @venamartin in https://github.com/venamartin/meshtrax/pull/523
+
+      * feat: 1.14.0 test-day features by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/524
+
+      * build: the image package as a dependency, to write JPEGs by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/525
+
+      * fix(trex): a split keeps its heights, a damaged GPX or zip can't end an import, and photos
+      are kept and brought back by @venamartin in https://github.com/venamartin/meshtrax/pull/526
+
+      * fix: 1.14.0 test-day fixes, part 2 by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/527
+
+      * feat(gps): GPS sleep in Settings, Location on firmware 1.19; TRAX keeps the GPS on by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/528
+
+      * fix(gps): GPS sleep can always be set; Trip setup no longer holds it by @venamartin in
+      https://github.co
+
+      …
   - version: v1.13.0
     name: Release v1.13.0
     datetime: '2026-12-04T18:05:55Z'
@@ -799,9 +892,3 @@ releases:
     url: https://github.com/venamartin/meshtrax/releases/tag/v1.5.5
     prerelease: false
     notes: "## What's Changed\r\n* Removed translation feature to minimize app size. by @venamartin in https://github.com/venamartin/meshtrax/pull/22\r\n* Link for hashtag channels to create or jump to\r\n* Font color change on links\r\n* Simple markdown support for bold, italic, and code blocks.\r\n* Minor bug fixes\r\n\r\n\r\n**Full Changelog**: https://github.com/venamartin/meshtrax/compare/v1.5.4...v1.5.5"
-  - version: v1.5.2
-    name: Release v1.5.2
-    datetime: '2026-07-05T18:55:49Z'
-    url: https://github.com/venamartin/meshtrax/releases/tag/v1.5.2
-    prerelease: false
-    notes: "## What's Changed\r\n* Enhancement/bluetooth UI and sync by @venamartin in https://github.com/venamartin/meshtrax/pull/17\r\n\r\n# Bluetooth & Connection Reliability\r\n* **Improved Android Connections**: Fix random connection failures (specifically the \"133\" error on Android).\r\n* **Detailed Sync Progress**: Added better tracking for when the app is downloading your contacts, channels, and queued messages from the hardware. \r\n* **Firmware Version Tracking**: The app now reads and remembers the exact firmware version string of your connected hardware.\r\n\r\n# Messaging Enhancements\r\n* **New Message Status Icons**: Upgraded the small icons next to your sent messages. Successfully delivered messages now show a green double-checkmark. Additionally, failed channel messages will now show a amber checkmark.\r\n* **Channel Message Retries**: Added behind-the-scenes support to track how many times a channel message has attempted to retry sending. We also added new translation keys to support a setting for \"Max Channel Message Retries\" in the UI.\r\n\r\n# Design & Layout\r\n* **Polished Connection Screens**: The buttons on the Scanner, USB, and TCP connection screens have been centered and raised slightly off the bottom edge for a cleaner, more balanced look.\r\n\r\n# Bug Fixes\r\n* **Fixed \"Phantom\" Favorites**: Resolved an issue where newly discovered contacts on the mesh would sometimes incorrectly show up with a \"Favorite\" star. Now, a contact will only be marked as a favorite if you explicitly save and favorite it on your companion device.\r\n\r\n\r\n**Full Changelog**: https://github.com/venamartin/meshtrax/compare/v1.5.0...v1.5.2"
