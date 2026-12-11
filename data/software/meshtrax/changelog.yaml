@@ -1,7 +1,30 @@
 source: github
 repo: venamartin/meshtrax
-updatedAt: '2026-12-10T07:25:39.281Z'
+updatedAt: '2026-12-11T01:15:08.772Z'
 releases:
+  - version: v1.14.1
+    name: Release v1.14.1
+    datetime: '2026-12-10T21:34:36Z'
+    url: https://github.com/venamartin/meshtrax/releases/tag/v1.14.1
+    prerelease: false
+    notes: >-
+      ## What's Changed
+
+      * feat(weather): alert and report cards, with pins, updates and cancels by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/535
+
+      * fix: 1.14.1 fixes: TREX builder and sharing, tables, YouTube Shorts by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/534
+
+      * feat(trex): Redo last stretch finds it again as the path type chosen by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/536
+
+      * chore(release): 1.14.1+291, its texts in all 18 languages and its What's new by @venamartin
+      in https://github.com/venamartin/meshtrax/pull/537
+
+
+
+      **Full Changelog**: https://github.com/venamartin/meshtrax/compare/v1.14.0...v1.14.1
   - version: v1.14.0
     name: Release v1.14.0
     datetime: '2026-12-09T18:22:56Z'
@@ -886,9 +909,3 @@ releases:
 
 
       **Full Changelog**: https://github.com/venamartin/meshtrax/compare/v1.5.5...v1.6.3
-  - version: v1.5.5
-    name: Release v1.5.5
-    datetime: '2026-07-07T22:38:18Z'
-    url: https://github.com/venamartin/meshtrax/releases/tag/v1.5.5
-    prerelease: false
-    notes: "## What's Changed\r\n* Removed translation feature to minimize app size. by @venamartin in https://github.com/venamartin/meshtrax/pull/22\r\n* Link for hashtag channels to create or jump to\r\n* Font color change on links\r\n* Simple markdown support for bold, italic, and code blocks.\r\n* Minor bug fixes\r\n\r\n\r\n**Full Changelog**: https://github.com/venamartin/meshtrax/compare/v1.5.4...v1.5.5"

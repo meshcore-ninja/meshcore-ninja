@@ -1,7 +1,13 @@
 source: github
 repo: meshcore-dev/meshcore-cli
-updatedAt: '2026-12-09T03:25:06.064Z'
+updatedAt: '2026-12-11T01:14:53.929Z'
 releases:
+  - version: v1.6.17
+    name: v1.6.17
+    datetime: '2026-12-10T21:53:52Z'
+    url: https://github.com/meshcore-dev/meshcore-cli/releases/tag/v1.6.17
+    prerelease: false
+    notes: "Introduction of `mute` and `focus` commands.\r\n\r\n* `mute` stops displaying messages from a recipient\r\n* `focus` switches to focus mode where only messages from the contact you're into are shown\r\n\r\nPrompt shows unread message count and if in focus mode, `unread` commands gives unread messages number for each recipient.\r\n\r\nBig thanks to @4nd3r for suggesting those improvements in #73.\r\n\r\n**Full Changelog**: https://github.com/meshcore-dev/meshcore-cli/compare/v1.6.16...v1.6.17"
   - version: v1.6.16
     name: v1.6.16
     datetime: '2026-12-09T00:49:30Z'
@@ -116,9 +122,3 @@ releases:
     url: https://github.com/meshcore-dev/meshcore-cli/releases/tag/v1.4.1
     prerelease: false
     notes: Now depends on meshcore_py v2.2.8, which solves lots of com issues ...
-  - version: v1.4.0
-    name: v1.4.0
-    datetime: '2026-02-08T12:43:18Z'
-    url: https://github.com/meshcore-dev/meshcore-cli/releases/tag/v1.4.0
-    prerelease: false
-    notes: "This release validates latest developments of 1.3 branch, mainly repeater mode (with `region (up/down)load` and scripting)\r\n\r\nrepeater mode is courtesy of @pescheck-bram\r\n\r\neasy install using pipx: `pipx install meshcore-cli` (or upgrade)"

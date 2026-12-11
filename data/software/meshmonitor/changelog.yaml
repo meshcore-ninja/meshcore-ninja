@@ -1,7 +1,116 @@
 source: github
 repo: Yeraze/meshmonitor
-updatedAt: '2026-12-08T17:51:45.256Z'
+updatedAt: '2026-12-11T01:15:07.368Z'
 releases:
+  - version: v4.18.3-rc5
+    name: v4.18.3-rc5
+    datetime: '2026-12-10T20:34:32Z'
+    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.3-rc5
+    prerelease: true
+    notes: >-
+      # MeshMonitor v4.18.3-rc5
+
+
+      > [!WARNING]
+
+      > This is a pre-release for testing. Not recommended for production use.
+
+
+      ## Summary
+
+
+      This release candidate adds Meshtastic channel ↔ LXMF forward templates to the Automation
+      Engine, so you can bridge a node or channel to a Reticulum destination one-way or two-way. The
+      opt-in Workspace layout gets privacy fixes for anonymous viewers, a no-transmit mode for
+      re-hosted Classic pages, and iOS PWA fixes for the bottom tab bar and map toolbar. Direct RF
+      counting now matches nodes whose number ends in `0x00` (relay byte `0xFF`). The broadcast
+      pseudo-node `!ffffffff` no longer shows up in node and DM lists. Copy NodeInfo keeps your
+      field choices across re-renders, and MeshCore's telemetry and neighbor polling checkboxes now
+      read as state, not actions.
+
+
+      ## Features
+
+      - feat(automations): Meshtastic channel ↔ LXMF forward templates and recipe (#6776) #6783
+
+      - feat(workspace): anonymous-viewer privacy and no-transmit Classic follow-ups (#6365) #6784
+
+
+      ## Bug Fixes
+
+      - fix: keep Copy NodeInfo field selection across re-renders (#6772) #6780
+
+      - fix(workspace): small follow-ups to the Workspace layout (#6365) #6781
+
+      - fix(meshcore): clearer enable labels for telemetry retrieval and neighbor polling (#6769)
+      #6782
+
+      - fix: keep the broadcast pseudo-node (!ffffffff) out of the node and DM lists #6773
+
+      - fix: match relay byte 0xFF to nodes ending in 0x00 (#6785) #6786
+
+      - fix(workspace): iOS PWA tab bar clearance, DMs/Activity fallback, map hint (#6787) #6788
+
+
+      ## CI/DevOps
+
+      - chore(release): v4.18.3-rc5 #6789
+
+
+      ## Issues Resolved
+
+      - #6772 Copy NodeInfo: unchecked field rechecks itself
+
+      - #6769 MeshCore: clarify Telemetry Retrieval / Neighbor Polling enable checkboxes
+
+      - #6776 Forward Meshtastic messages to LXMF/Reticulum destinations
+
+      - #6785 Direct RF: nodes ending 0x00 never count
+
+      - #6787 New UI on iOS PWA: DMs/Activity tabs not tappable, map toolbar hidden
+
+
+      ## New Contributors
+
+      - @shaheryar-ahmed-ten made their first contribution in #6773 — thank you!
+
+
+      Thanks also to @giannoug for the Workspace layout follow-ups.
+
+
+      **Full Changelog**: https://github.com/Yeraze/meshmonitor/compare/v4.18.3-rc4...v4.18.3-rc5
+
+
+      ## 🚀 MeshMonitor v4.18.3-rc5
+
+
+      ### 📦 Installation
+
+
+      **Docker (recommended):**
+
+      ```bash
+
+      docker run -d \
+        --name meshmonitor \
+        -p 8080:3001 \
+        -v meshmonitor-data:/data \
+        ghcr.io/Yeraze/meshmonitor:4.18.3-rc5
+      ```
+
+
+      ### 🧪 Testing
+
+      ✅ All tests passed
+
+      ✅ TypeScript checks passed
+
+      ✅ Docker images built for linux/amd64, linux/arm64, linux/arm/v7
+
+
+      ### 📋 Changes
+
+      See commit history for detailed changes.
   - version: v4.18.3-rc4
     name: v4.18.3-rc4
     datetime: '2026-12-08T17:24:57Z'
@@ -2326,147 +2435,5 @@ releases:
       (#6395)
 
       - feat(notifications): mesh-wide defaults, per-source overrid
-
-      …
-  - version: v4.18.0-rc2
-    name: v4.18.0-rc2
-    datetime: '2026-11-16T23:56:47Z'
-    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.0-rc2
-    prerelease: true
-    notes: >-
-      # MeshMonitor v4.18.0-rc2
-
-
-      > [!WARNING]
-
-      > This is a **pre-release** for testing. Don't run it on a deployment you can't roll back.
-
-
-      ## Summary
-
-
-      This RC adds **public-instance mode** (#5156). It is one global setting that limits what
-      signed-out visitors and embed maps can see:
-
-      - Positions are snapped to a grid of about 1.5 km.
-
-      - Distances, bearings and altitudes are rounded.
-
-      - Raw packet data and file exports are blocked.
-
-      - Separate admin toggles hide long names, public keys, exact times and message text.
-
-
-      A new audit test calls every API route while signed out and fails the build if exact data
-      leaks.
-
-
-      Meshtastic admin config saves can now be verified by reading the setting back, and MQTT saves
-      report when the node refuses them.
-
-
-      MeshCore gets several fixes:
-
-      - `source-connected` and `source-disconnected` automation events now fire.
-
-      - Companion sources now get a 60 s heartbeat by default.
-
-      - Room Sync rooms re-join with a blank-password login.
-
-      - Neighbour directions on the map are fixed.
-
-      - MeshMonitor's own channel sends no longer show "63 hops" in the app.
-
-
-      On the Virtual Node, apps now see each other's messages, and Android 2.8 shows the correct
-      lock and link status. Several dependencies moved to new major versions, including `web-push` 4
-      and `rotating-file-stream` 4.
-
-
-      ## Features
-
-      - Public-instance mode, phase 1: settings, redactor and middleware (#5156) — #6433
-
-      - Public-instance mode, phase 2: sentinel audit of every route a signed-out viewer can reach
-      (#5156) — #6434
-
-      - Public-instance mode, phase 3: UI for redacted views, plus docs (#5156) — #6435
-
-      - Verified remote config saves that read the setting back (#4487) — #6417
-
-      - MeshCore: re-join Room Sync rooms with a blank-password ACL login (#6408) — #6415
-
-      - Auto-Responder: per-trigger enable/disable for Meshtastic (#6405) — #6413
-
-      - MeshCore: pass HOPS, ROUTE, ROUTE_NAMES, HASH_SIZE and SCOPE to Auto-Responder scripts
-      (#6402) — #6412
-
-
-      ## Bug Fixes
-
-      - MeshCore: `source-connected` and `source-disconnected` automation events now fire. Companion
-      sources get a 60 s heartbeat by default, and the automation editor recommends a cooldown on
-      these rules (#6437) — #6446
-
-      - Report when the node refuses an MQTT config save, instead of showing "saved" (#6439) — #6448
-
-      - Embed maps now follow public-instance mode (#5156) — #6445
-
-      - Settings: checkbox settings now sit inline with their labels — #6444
-
-      - MeshCore Virtual Node: MeshMonitor's own channel sends show as 0 hops, not "63 hops, 4-byte"
-      (#6441) — #6443
-
-      - Frontend: fixed a blank page caused by a server constant loading in the browser — #6447
-
-      - Virtual Node: stopped blocking waypoints from apps; only admin packets are blocked — #6442
-
-      - Virtual Node: text messages from one app now reach the other connected apps (#6436) — #6438
-
-      - Virtual Node: forward the radio's NodeDB flags, so Android 2.8 shows the right lock and no
-      "unheard" badge (#5921) — #6416
-
-      - Automation: the MT↔MC bridge now relays the operator's own MeshCore channel posts (#6409) —
-      #6410
-
-      - MeshCore: show the stock "hello" guest password on room logins (#6407) — #6414
-
-      - MeshCore: Remote Telemetry and Time Sync automation sections now send PATCH (#6399) — #6411
-
-      - MeshCore: pair neighbour directions by freshness on the maps (#6403) — #6404
-
-      - Automation: MeshCore telemetry triggers now carry node name, key and role (#6397) — #6398
-
-      - MeshCore: parse the repeater `get name` replies the console actually sends — #6431 (@vitska)
-
-
-      ## Refactoring
-
-      - Use `PortNum` constants for port numbers, and ban bare ones in lint — #6440
-
-
-      ## Documentation
-
-      - Update CardMesh links after its GitHub rename — #6419 (@maxhayim)
-
-
-      ## Translations
-
-      - Translations update from Hosted Weblate (Italian) — #6340
-
-
-      ## Dependencies
-
-      - `web-push` 3.6.7 → 4.0.0. It is now ESM-only; the import was updated to match — #6424
-
-      - `rotating-file-stream` 3.2.10 → 4.0.0 — #6423
-
-      - `maplibre-gl` 6.16.0 → 6.18.0 — #6426
-
-      - `satellite.js` 7.1.0 → 7.2.0 — #6429
-
-      - `@rollup/rollup-linux-arm64-musl` 4.66.0 → 4.68.2 — #6428
-
-      - production-dependencies g
 
       …
