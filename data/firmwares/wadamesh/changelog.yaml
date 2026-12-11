@@ -1,96 +1,95 @@
 source: github
 repo: ALLFATHER-BV/wadamesh
-updatedAt: '2026-12-07T14:50:18.047Z'
+updatedAt: '2026-12-11T17:47:02.521Z'
 releases:
   - version: beta_112
     name: wadamesh beta_112
     datetime: '2026-12-07T13:52:45Z'
     url: https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_112
-    prerelease: true
+    prerelease: false
     notes: >-
-      Test build, on top of beta_111. Stable stays **beta_109**.
+      **Stable.** This is the same build as the beta_112 test release, promoted unchanged, and it
+      replaces beta_109 as the recommended version.
 
 
-      Flash it at **[wadamesh.com](https://wadamesh.com/#install)** (switch the toggle to Beta), or
-      update on the device if you have "Get test builds (beta)" turned on.
+      Flash it at **[wadamesh.com](https://wadamesh.com/#install)**, or update on the device.
 
 
-      **@oumike** sent the T-Display P4 auto-rotate, the LR2021 radio fixes, the P4 keyboard symbols
-      and the High Contrast pass, **@feraudet** found and fixed the channel crash,
-      **@marcelverdult** traced the double messages in companion apps, and **@thepacket**,
-      **@maughanorama**, **@JackCortines** and **@hamm-spec** brought 8 new apps and 21 updates to
-      the Store.
+      Three builds went into this one, beta_110 through beta_112, and everything below is in it:
+      MeshCore 1.19, companion apps that get each message once, Do Not Disturb that means now,
+      T-Display P4 auto-rotate, 35 new Store apps and a list of fixes, most of them from the
+      community.
 
 
-      ### Fixes
+      Much of it is community work: **@oumike** sent the largest share again (the 1.19 merge into
+      meshcomod, the P4 work, the M9 fixes, map names and the brightness slider), **@jcyrio** the
+      T-Deck Pro and Max e-paper work, **@thepacket** 27 radio diagnostic apps, **@feraudet** the
+      channel crash fix and **@marcelverdult** traced the double messages in companion apps.
 
 
-      - **Companion apps get each message once.** Every received message, channel post and channel
-      datagram went to the app as it arrived and then again when the app synced, so stock-style apps
-      synced on every message and saw it twice. Now only apps that ask for live delivery get it
-      live; every other app gets the usual "message waiting" signal and takes the message once, as
-      on stock MeshCore. Reported by **@marcelverdult** (#975), confirmed by **@ge0rg**.
-
-      - **Opening a channel after another one** no longer crashes the T-Deck: three chat scroll
-      corrections answered each other until the stack ran out. By **@feraudet** (#966), reported by
-      **@J14111** (#958).
-
-      - **Removing a channel, or deleting a chat, from inside that chat** closes it and goes back to
-      the list, instead of leaving an emptied chat on screen. Reported by ge0rg.
-
-      - **"Install update" no longer crashes at 0%** on a board installed through the Launcher with
-      a single update slot: the update would have written over the firmware that was running. Those
-      boards now update through the Launcher or the SD card. Reported by syadasti.
-
-      - **Launcher installs of the T-Deck and Heltec V4 work at the first try again.** A leftover
-      build job replaced those two downloads on this page minutes after each release, so their size
-      no longer matched what the Launcher expected ("Download incomplete"). The job is gone.
-      Reported by syadasti.
-
-      - **T-Deck DS3231 clock module:** it is looked for again once the I2C bus is up, so a module
-      the first check missed is found, and About > Clock says what it found. Sunday is now written
-      to the module as the module expects. Traced by **@robots**, reported by **@jrote1** and
-      **@zomgugoff** (#378).
-
-      - **Control panel:** on screens where the tiles did not fit, such as the T-Display P4 in
-      landscape, the tiles wrap onto more rows, get a little smaller, or the panel scrolls, so every
-      tile can be reached. Reported by **@caffeine-1** (#964).
-
-      - **T-Display P4 keyboard:** the symbols page has - _ : ~ | ^ and the backtick, so a Wi-Fi
-      password with a hyphen can be typed. By **@oumike** (#972), also fixed by **@feraudet** in
-      #967, reported by **@wb6zsu** (#961).
-
-      - **T-Display P4 with the LR2021 radio:** a radio that holds its BUSY line no longer trips the
-      watchdog, Spectrum works with it, and a radio stuck for 3 seconds is reset. By **@oumike**
-      (#969), reported by **@Banan353** (#965).
-
-      - **High Contrast:** the route list in a message's Info is plain text instead of each
-      repeater's colour, and the accent surfaces, borders and glow are grey, black and white. By
-      **@oumike** (#963), reported by **@wb6zsu** (#962).
+      ## Read this first if you are coming from beta_109
 
 
-      ### New
+      - MeshCore 1.19: wadamesh now runs on MeshCore 1.19 (meshcomod v1.19.0), and About says so.
+      The merge of 1.19 into meshcomod is by @oumike (ALLFATHER-BV/meshcomod#69), asked for by
+      catparty.
+
+      - Companion apps such as KiekR get each received message once. Every message, channel post and
+      channel datagram was sent to the app as it arrived and then again when the app synced, so
+      stock-style apps synced on every message and saw it twice. Now only apps that ask for live
+      delivery get it live; every other app gets the usual "message waiting" signal and takes the
+      message once, as on stock MeshCore (#975 by @marcelverdult, confirmed by ge0rg).
+
+      - Do Not Disturb: the DND tile in the control panel and the Home widget now mean Quiet now, on
+      until you switch it off, on every board. Before, they only switched on the daily window (22:00
+      to 06:00 by default), so in the daytime the tile lit up and nothing went quiet. While DND is
+      on, "Flash on new message" no longer wakes the screen or lights the keys either. The daily
+      window stays in Settings > Sound, next to a Quiet now switch (reported by ge0rg).
 
 
-      - **T-Display P4 auto-rotate:** Settings > Layout > Auto-rotate turns the screen to how the
-      board is held, from its accelerometer: Off, Flip only or Full. Off by default. By **@oumike**
-      (#970, #968).
+      ## Fixes from MeshCore 1.19
 
 
-      ### Apps
+      - A packet that arrives without a CRC is dropped by the radio layer instead of being handed to
+      the mesh, and the radio library moves to RadioLib 7.8.1.
+
+      - A text message from another node must be valid UTF-8; one that is not is ignored instead of
+      shown as garbage.
+
+      - Empty contact slots are skipped when adverts are matched, contacts are searched and a
+      contact is removed.
+
+      - A flood sent with region scope 0 counts as unscoped, so it is passed on like any other
+      flood.
+
+      - Companion app: a contact name sent by the app always ends inside its field, and a channel
+      message frame that is too short to hold a message is refused instead of read past its end.
 
 
-      - **Weather:** hourly, tomorrow and 7-day forecast for your position from Open-Meteo, with a
-      Home widget. By **@JackCortines** (#974).
+      ## Fixes
 
-      - **Calc+:** a scientific calculator. By **@hamm-spec** (#976).
 
-      - **Link Calc, Mesh Chess, Battleship and Mesh Cache:** repeater siting and link budgets,
-      chess and battleship over DMs, and offline geocaching. By **@maughanorama** (#973).
+      - Opening a channel after another one no longer crashes the T-Deck: three chat scroll
+      corrections answered each other until the stack ran out (#966 by @feraudet, #958 reported by
+      @J14111).
 
-      - **Interfere and Flooders** are new, **GPS Status 1.1** has a view per screen, vertical
-      signal bars and a sky plot, and **20 of the radio diagnostic apps** reach 1.1 for large
-      meshes: search, paging and do
+      - Removing a channel, or deleting a chat, from inside that chat closes it and goes back to the
+      list, instead of leaving an emptied chat on screen (reported by ge0rg).
+
+      - On a board installed through the Launcher with a single update slot, "Install update" no
+      longer crashes at 0%: the update would have written over the firmware that was running. Those
+      boards now update through the Launcher or the SD card (reported by syadasti).
+
+      - Launcher installs of the T-Deck and Heltec V4 work at the first try again: a leftover build
+      job replaced those two downloads on GitHub minutes after each release, so their size no longer
+      matched what the Launcher expected ("Download incomplete") (reported by syadasti).
+
+      - The Wi-Fi scan no longer stays on "Scanning..." away from home: the radio kept trying to
+      join a saved network that is not around, which blocked the scan. The scan now stops that
+      attempt first and joins again afterwards (reported by ge0rg).
+
+      - Settings > App permissions lists every installed app. It stopped at 12, so the 13th app had
+      no switches. Each app now shows how many permissions it has, a
 
       …
   - version: beta_111

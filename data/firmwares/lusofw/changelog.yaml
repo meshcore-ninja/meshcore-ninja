@@ -1,7 +1,89 @@
 source: github
 repo: Meshcore-Portugal/lusofw
-updatedAt: '2026-11-20T21:42:30.244Z'
+updatedAt: '2026-12-11T17:46:44.327Z'
 releases:
+  - version: v2026.11.1-rc3-95d8d94
+    name: v2026.11.1-rc3-95d8d94
+    datetime: '2026-12-11T09:05:36Z'
+    url: https://github.com/Meshcore-Portugal/lusofw/releases/tag/v2026.11.1-rc3-95d8d94
+    prerelease: true
+    notes: >-
+      Automated dev prerelease of dev@95d8d94 for v2026.11.1-rc3.
+
+
+
+      Based on MeshCore v1.18.0
+
+      main@81dbae592ffad40b4212bc0b37e82b38da08f4bc
+
+
+      ### Funcionalidades
+
+
+      - UPSTREAM: Sincronizado com MeshCore v1.18.0 (companion/repeater/room-server). Os comandos de
+      rádio (`set/get af`, `dutycycle`, `tx`, `int.thresh`, `cad`, `rxdelay`, `txdelay`,
+      `direct.txdelay`, `agc.reset.interval`, `multi.acks`, `radio.rxgain`, `path.hash.mode`) passam
+      a ser tratados por `CommonRadioPrefs`; `set tx`, `set af` e `set dutycycle` continuam a
+      bloquear o AutoRegions (`radio_manual`).
+
+
+      - NRF52: A flag de build `LUSOFW_OTA_DIRECT` está activa em todas as placas nRF52. Com um
+      bootloader cuja versão começa por `gdfu-`, `start ota` reinicia directamente para o bootloader
+      em vez de iniciar o serviço BLE DFU. A resposta é `OK: 0x<target_id>`, o identificador que o
+      bootloader anuncia, ou seja, os 32 bits inferiores do endereço BLE. Com qualquer outro
+      bootloader, mantém-se o comportamento anterior.
+
+
+      - CLIENTE: Os companions SenseCAP MeshTracker X1, SenseCAP Solar P1, Seeed T1000-E e Wio
+      Tracker L1 passam a incluir GPS. O companion Heltec T1 deixa de o incluir.
+
+
+      ### Correções
+
+      - RÁDIO: Com a flag de build `LUSOFW_PACKET_FILTER` (activa por omissão), o nó descarta
+      pacotes recebidos corrompidos. O cabeçalho LoRa tem apenas um checksum de 5 bits. Quando um
+      erro no ar apaga o bit "CRC presente", os rádios SX126x, LR11x0 e LR2021 não verificam o CRC
+      do payload e o RadioLib entrega o pacote como válido. O repetidor reencaminhava-o com um CRC
+      novo e os nós seguintes aceitavam-no. Agora o nó descarta os pacotes cujo cabeçalho indique
+      que não têm CRC, porque o MeshCore envia sempre com CRC. Descarta também os pacotes cifrados
+      cujo texto cifrado não é múltiplo de 16 bytes, o que apanha pacotes já corrompidos antes de
+      chegarem ao nó. Esta verificação corre antes do encaminhamento directo, para que um repetidor
+      não retransmita um pacote em trânsito que nunca chegaria a decifrar, e aplica-se apenas ao
+      payload V1. Num registo de campo, cerca de 6% dos pacotes recebidos tinham bits trocados ou
+      comprimentos inválidos. Se o driver devolver um erro ao ler o cabeçalho, o pacote é descartado
+      em vez de aceite.
+
+      - DUTY CYCLE: Com a flag de build `LUSOFW_DUTY_WINDOW` (activa por omissão), o limite de duty
+      cycle passa a usar uma janela deslizante de 1 h com slots de 1 min, em vez do token bucket. O
+      token bucket permitia até ~2× o limite em qualquer hora e cada envio podia exceder o
+      orçamento. Num T114 com `set dutycycle 10`, o SDR mediu 721 s de emissão numa hora (20%) com o
+      token bucket e 358 s (10%) com a janela. Depois de gastar o limite da hora, o nó fica em
+      silêncio até expirarem os slots mais antigos (até 60 min).
+
+      - CLI: `set dutycycle` aceita apenas 10-100%. No reinício, o firmware limitava sem aviso os
+      valores abaixo de 10% a 10% (`af` 9). A 1%, os pacotes expiravam na fila (60 s) antes de
+      poderem ser enviados.
+
+      - REPETIDOR: Numa instalação nova, o tier 3 é aplicado depois da migração de predefinições.
+      Antes, a migração de 2026.7.1 repunha os atrasos do upstream e o `get tier` reportava `3` com
+      valores errados. Os nós já afectados devem correr `set tier 3` (ou o tier correcto) uma vez.
+
+      - CLIENTE: A migração de `int.thresh` de `0` para `auto` corre apenas uma vez (flag
+      `int_thr_mig` nos prefs). Antes corria em cada arranque e um `0` explícito nunca ficava
+      guardado.
+
+      - CLIENTE: Repostos os hashes de caminho de 2 bytes (`path_hash_mode=1`) como predefinição em
+      instalações novas, conforme anunciado na 2026.7.1. A predefinição perdeu-se na reescrita dos
+      prefs do companion. Os companions com prefs guardados mantêm o valor actual.
+
+      - LILYGO T-LORA V2.1-1.6: Removido o botão de utilizador (`PIN_USER_BTN`, GPIO0), inexistente
+      nesta placa. Um GPIO0 flutuante podia ser lido como pressão longa e desligar o repetidor
+      (`Powering Off`) logo após o arranque.
+
+      - CLIENTE: Migração do limiar de interferência RSSI para modo automático (`AUTO`) ao carregar
+      preferências com valor `0` quando `LUSOFW_RADIO_AUTO_TH
+
+      …
   - version: v2026.11.1-rc2-85eb123
     name: v2026.11.1-rc2-85eb123
     datetime: '2026-11-20T17:47:18Z'
@@ -1141,9 +1223,3 @@ releases:
     url: https://github.com/Meshcore-Portugal/lusofw/releases/tag/v0.0.7
     prerelease: true
     notes: "# Changelog\r\n\r\n## [v0.0.7] - 01/04/2026\r\n\r\nBased on MeshCore v1.14.1\r\nmain@467959cc3bfc884e5f3425caac89453a450151b6\r\n\r\n### Features\r\n\r\n- Increase default airtime factor to 9.0 (targets ~10% duty cycle)\r\n- Set default `flood_advert_interval` to 24 hours (instead of disabled)\r\n- Only schedule flood advert timers when `flood_advert_interval` is greater than 0\r\n- Add version-aware defaults migration with persisted firmware version tracking\r\n- Apply only defaults newer than the stored version during migration\r\n- `radio.lna` renamed to `radio.rxgain`, use with `get` and `set`\r\n- Add rs232 support for Xiao NRF52 (serial1, rx(7), tx(6))\r\n\r\n**Full Changelog**: https://github.com/Meshcore-Portugal/lusofw/compare/v0.0.6...v0.0.7"
-  - version: v0.0.6
-    name: v0.0.6
-    datetime: '2026-03-06T13:49:38Z'
-    url: https://github.com/Meshcore-Portugal/lusofw/releases/tag/v0.0.6
-    prerelease: true
-    notes: "# Changelog\r\n\r\n## [v0.0.6] - 06/03/2026\r\n\r\nBased on MeshCore v1.14.0\r\ndev@3fe2dd7f48733fe77da7549cd24ef28bf07e1e5a\r\n\r\n### Features\r\n\r\n- Disable advert interval by default (was 2 minutes)\r\n- Disable flood advert interval by default (was 12 hours)\r\n- Enable listen before talk with interference threshold of 14\r\n- Refactor buildAdvertData to use prefs when no GPS support is enabled\r\n- Set default loop detection preference to minimal sensitivity\r\n- Add 0x01 to reserved identity hash prefixes\r\n\r\n------\r\n\r\n**Full Changelog**: https://github.com/Meshcore-Portugal/lusofw/compare/v0.0.5...v0.0.6"
