@@ -1,11 +1,15 @@
 name: Offband Mesh
 type: fork
 maintainer: OffbandMesh
+maintainerUrl: https://github.com/OffbandMesh
 description: >
-  A MeshCore fork for cross-role firmware enhancements and optimization. Active roles include
-  companion/observer with WiFi+MQTT observation publishing, NimBLE migration, web UI, and repeater
-  with MQTT-to-Mosquitto bridging, burst-WiFi telemetry, heap and power tuning.
+  A MeshCore fork focused on performance, recovery and stability across roles. Ships companion
+  (BLE and USB serial), repeater, room server, WiFi/MQTT observer and on-device GUI builds, with
+  boot-rollback and crash/reset diagnostics, SafeBoot recovery, MQTT bridging and burst-WiFi
+  telemetry on repeaters, and power and heap tuning. Interoperates with the standard MeshCore
+  protocol and the stock MeshCore clients.
 repository: https://github.com/OffbandMesh/meshcore-firmware
+website: https://offband.org
 license: MIT
 status: active
 scope: universal
@@ -22,18 +26,25 @@ runtime:
 roles:
   - companion
   - repeater
+  - room-server
   - observer
+  - standalone-ui
 features:
-  - Companion/observer with WiFi+MQTT observation publishing
+  - Companion radio over BLE or USB serial
+  - Repeater with MQTT-to-Mosquitto bridging and burst-WiFi telemetry
+  - Room server
+  - WiFi/MQTT observer that publishes observed mesh traffic
+  - On-device GUI builds for TFT and e-paper boards
+  - Boot-rollback on repeated boot failure, with a record of the reverted image
+  - CrashLog and reset-reason diagnostics that survive the reset
+  - SafeBoot recovery mode
+  - Authenticated firmware-upload server on the joined network
   - NimBLE migration (off Bluedroid)
-  - CrashLog / boot-survival diagnostics
-  - MQTT-to-Mosquitto bridging (repeater)
-  - Burst-WiFi telemetry
-  - Heap and power optimization for ESP32-S3
-  - Web UI
+  - Heap and power tuning, GPS power-save duty cycling
 capabilities:
   protocol:
     meshcoreCompatible: true
+    rawPacketObserve: true
   transports:
     ble: true
     usbSerial: true
@@ -44,22 +55,47 @@ capabilities:
     webFlasher: false
   networking:
     repeater: true
-    roomServer: false
+    roomServer: true
     observer: true
     mqtt: true
     kissModem: false
   hardware:
     gps: true
     display: true
-    sensors: false
+    sensors: true
     lowPowerRx: false
 devices:
-  # Source: README build envs — heltec_v4_companion_observer_wifi
-  - id: heltec-v4
+  - id: heltec-v2
     status: supported
-  # Source: README build envs — Heltec_v3_companion_observer_wifi
   - id: heltec-v3
     status: supported
-  # Source: README build envs — Xiao_S3_WIO_companion_observer_wifi
+  - id: heltec-v4
+    status: supported
+  - id: heltec-e290
+    status: supported
+  - id: heltec-t096
+    status: supported
+  - id: heltec-t114
+    status: supported
+  - id: lilygo-techo
+    status: supported
+  - id: lilygo-t-deck
+    status: supported
+  - id: rak-4631
+    status: supported
+  - id: rak-wismesh-tag
+    status: supported
+  - id: sensecap-t1000e
+    status: supported
+  - id: wio-tracker-l1
+    status: supported
+  - id: meshsmith-photon-1w
+    status: supported
+  - id: xiao-esp32c3
+    status: supported
+  - id: xiao-esp32c6
+    status: supported
   - id: xiao-esp32s3
+    status: supported
+  - id: xiao-nrf52
     status: supported
