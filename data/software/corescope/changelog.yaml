@@ -1,7 +1,85 @@
 source: github
 repo: Kpa-clawbot/CoreScope
-updatedAt: '2026-12-09T17:43:01.930Z'
+updatedAt: '2026-12-13T15:41:31.094Z'
 releases:
+  - version: v3.21.0
+    name: v3.21.0
+    datetime: '2026-12-13T13:44:47Z'
+    url: https://github.com/Kpa-clawbot/CoreScope/releases/tag/v3.21.0
+    prerelease: false
+    notes: |-
+      # CoreScope v3.21.0
+
+      71 commits since v3.20.1: 65 fix, 1 feat, 1 perf, 1 docs, 1 test, and 2 without a type
+      prefix (the Live page rework and a Pushover follow-up). One feature and a changed default,
+      so minor not patch.
+
+      This release is about trust in what the pages say. Every page now names a relay only
+      when its hop prefix can belong to no other node, and a 1-byte hop no longer counts as
+      evidence unless you say so in the config. Relay counts, neighbours and route lists drop
+      as a result: they were counting guesses. Around that, a page-by-page audit fixed labels,
+      windows and units that said something the number could not carry. One feature is new (a
+      Pushover title), and the Live page no longer blinks a row or replays a path for every
+      repeat observation.
+
+      ## Read this before upgrading
+
+      ### A 1-byte hop no longer names a node (#2601)
+
+      `pathTrust.minHashBytesForMapping` now defaults to **2** instead of 1. A 1-byte prefix
+      has 256 values, and one that looks unique can belong to a repeater that never sent an
+      advert, so CoreScope has never seen it. Without `pathTrust` in your config, after the
+      upgrade:
+
+      - **New packets:** a 1-byte hop names no node. Relay counts, Paths Through, Topology,
+        Route Patterns, subpaths and the path inspector leave it out. The map route view shows
+        "Route not displayed" for such a packet, and the Live feed marks it as below the trust
+        threshold.
+      - **Neighbours:** no new edge is built from a 1-byte observation. Existing edges age out
+        over `neighborEdgesMaxAgeDays` (default 5), so the neighbour graph and Neighbor Rank
+        shrink over those days, not at once.
+      - **Status:** Last Heard does not change: a hop only one node can have still proves that
+        node alive.
+      - **Stored packets** keep the names they were stored with until retention removes them.
+
+      How much this changes depends on your mesh. On one live instance (BE/NL), 26% of flood
+      receptions in 24 hours had a 1-byte hop. On a mesh where most repeaters still use 1-byte
+      hashes the share is larger.
+
+      **What to do:** nothing, if you want certain names. To keep the old behaviour, set
+      `"pathTrust": {"minHashBytesForMapping": 1}` in **both** the server and the ingestor
+      config, and restart both.
+
+      ### Every page names a relay only when it is certain (#2585, #2586, #2588 to #2596, #2599)
+
+      A hop prefix that several known nodes share used to be resolved by a best guess
+      (neighbour adjacency, closeness), and the pick looked exactly like a certain name. Now a
+      hop names a node only when one relay-capable node has that prefix and no recently retired
+      relay had it. That applies to the ingestor's stored `resolved_path`, Topology, Route
+      Patterns, Distance, hop counts, the path inspector, relay counts and packets per node, the
+      neighbour list, coverage and the hop names in the UI.
+
+      What you will see: lower relay counts, fewer neighbours, shorter Distance and Route
+      Pattern lists, and more hops shown as a bare prefix. Those numbers were counting guesses.
+      Far links (over 100 km) need proof: a 3-byte hash or a direct reception for a neighbour,
+      a stored path with 3-byte prefixes for Distance. Deploy the server and the ingestor
+      together: both apply the rule.
+
+      ### The "Uncertain" status is gone (#2593)
+
+      "Uncertain" was for a silent repeater whose shared prefix still showed up in paths. Shared
+      prefixes no longer count as relays, so nothing feeds that status: such a repeater is
+      stale. The Uncertain filter buttons, the chip on My account, the label on Live and the
+      sentence in the offline mail are gone. A saved "uncertain" filter falls back to all. This
+      does not depend on the pathTrust setting.
+
+      ### Relay Airtime Share uses the radio setting your observers report (#2672)
+
+      Without `analytics.loraPreset`, airtime was computed at coding rate 4/5. It now takes
+      bandwidth, spreading factor and coding rate from what the active observers report; on one
+      live instance 52 of 55 observers report CR 8, so the computed time on air is longer there
+      and the shares per packet type shift. A field set in `analy
+      …
   - version: v3.20.1
     name: v3.20.1
     datetime: '2026-12-09T08:47:40Z'
@@ -1494,126 +1572,5 @@ releases:
 
 
       - **GRP_DATA + MULTIPART** wire-format decoded (#12
-
-      …
-  - version: v3.8.0
-    name: v3.8.0 — Route, Refined (superseded by v3.8.1)
-    datetime: '2026-05-27T08:11:17Z'
-    url: https://github.com/Kpa-clawbot/CoreScope/releases/tag/v3.8.0
-    prerelease: true
-    notes: >-
-      > ⚠️ **Superseded by [v3.8.1](https://github.com/Kpa-clawbot/CoreScope/releases/tag/v3.8.1)**
-      — released the same day with a community-contributed `/api/nodes` TTL fix (#1425, @efiten).
-      Use v3.8.1 instead.
-
-
-      ---
-
-
-      # CoreScope v3.8.0 — Route, Refined
-
-
-      _Released 2026-05-27. Previous:
-      [v3.7.2](https://github.com/Kpa-clawbot/CoreScope/releases/tag/v3.7.2) (2026-05-06)._
-
-
-      Three weeks, 135 merged PRs. The headline is the **Route Viewer redesign** — packets and the
-      paths they travel, finally rendered as one coherent story. Underneath: startup-window
-      improvements for large DBs, a near-complete mobile chrome overhaul.
-
-
-      ---
-
-
-      ## 🗺️ NEW: Route Viewer
-
-
-      The new route viewer (`route-view.js` + `route-view.css`) puts packet context, observer paths,
-      and resolved hops in one sidebar — and reflows cleanly to a bottom sheet on mobile.
-
-
-      - **Packet context block** in the sidebar header — per-type fact list (ADVERT
-      name/role/sig/pubkey, DM src→dst with encryption state, GRP_TXT channel + decrypted preview,
-      TRACE official-vs-observed hops, PATH src→dst with payload-source chips). Merges
-      `pkt.decoded_json` + `obs.decoded_json` and falls back to byte-level `raw_hex` parsing for
-      encrypted DMs.
-
-      - **Multi-path picker** — chip per unique observer-path (`<count>/<total>` + hex hop string).
-      Click to isolate; "All" renders an edge-deduplicated UNION view (each unique edge once, stroke
-      weight = observer count).
-
-      - **Deep-link URLs** — `#/map?packet=<hash>&obs=<id>`. Bookmarkable, shareable, single source
-      of truth. sessionStorage flow removed.
-
-      - **Hop resolution priority chain** — server `resolved_path` → shared `HopResolver`
-      (observer-IATA-aware, same as packets page) → raw prefix. Kills a whole class of "route view
-      named hops differently than packet detail" bugs.
-
-      - **Markers** — uniform 22 px filled circle with seq number inside, hollow endpoint ring for
-      SRC/DST, double concentric ring on SRC=DST loops, spider-fan for sub-14 px collisions
-      debounced to `zoomend`.
-
-      - **Colorblind-preset live colors** — `routeRamp` per preset (viridis / plasma /
-      pure-luminance) written to `--mc-rt-ramp-0..4` CSS vars and hot-recoloured on
-      `cb-preset-changed` / `theme-changed`.
-
-      - **Desktop chrome** — drag-to-resize sidebar persisted to localStorage, Material/Drive-style
-      collapse chevron centred on the right edge.
-
-      - **Mobile bottom sheet** — anchored above bottom-nav + safe-area inset, thin summary line
-      when collapsed (`TYPE · N hops · X km · M obs`), expands to ~75 vh. All three legacy mobile
-      detail panels closed on route entry.
-
-
-      Closes: #1418, #1419, #1422 · PR #1423
-
-
-      Related map work that landed this cycle: role-aware marker shapes + outline rings (#1334),
-      WCAG 2.2 AA pass on cluster bubbles + role pills + multi-byte labels (#1357), thinner
-      always-on marker outline (#1347).
-
-
-      ---
-
-
-      ## ⚡ Startup
-
-
-      - **Hot startup window** — new `packetStore.hotStartupHours` config loads only N hours of
-      packet history synchronously and fills the rest in background daily chunks. Large DBs
-      (multi-GB) no longer block the HTTP listener on a full-retention load before serving traffic
-      (#1187).
-
-      - **Ingestor now owns the neighbor-graph and all schema migrations**; the server is read-only.
-      Removes a class of startup races where two processes raced the same migration (#1286, #1289).
-
-
-      ---
-
-
-      ## 🔬 NEW: Protocol decoder coverage
-
-
-      The MeshCore decoder now handles every documented payload type, with the legend updated
-      end-to-end so operators see real names instead of `Type 6`.
-
-
-      - **GRP_DATA + MULTIPART** wire-format decoded (#1280) — group-data sensor payloads +
-      multipart fragmentation are no longer opaque blobs.
-
-      - **CONTROL flags** + `advertRole` fix — accurate role attribution on ADVERTs from edge cases
-      that were previously misclassified (#1280).
-
-      - **`payloadTypeNames` table** centralised, exposed at the API + UI; new TransportCodes /
-      Feat1 / Feat2 enums; RAW_CUSTOM type plumbed through; sensor-payload docs published (#1291).
-
-
-      ---
-
-
-      ## 🆕 NEW: Operator features
-
-
-      - **Repeater "usefulness score" (bridge axis)** — secon
 
       …

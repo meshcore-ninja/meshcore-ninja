@@ -1,7 +1,38 @@
 source: github
 repo: meshcore-dev/meshcore-ha
-updatedAt: '2026-12-02T10:22:09.186Z'
+updatedAt: '2026-12-13T15:41:38.375Z'
 releases:
+  - version: v3.0.7
+    name: v3.0.7
+    datetime: '2026-12-13T03:27:59Z'
+    url: https://github.com/meshcore-dev/meshcore-ha/releases/tag/v3.0.7
+    prerelease: false
+    notes: >-
+      ## Fixes
+
+
+      - **BLE connections work again.** meshcore 2.3.23 and 2.3.24 read the Bluetooth client's
+      address before connecting, which fails under Home Assistant's Bluetooth stack with `'NoneType'
+      object has no attribute 'address'`. The integration now requires `meshcore<2.3.23`; Home
+      Assistant installs 2.3.22 on restart. Thanks @tipavit, @romanlytvyn and @tomtomKMSt1978 for
+      the reports. (#452, #441)
+
+      - **Incoming channel messages no longer hold up Home Assistant startup.** The adaptive
+      `RX_LOG` collector runs as a config entry background task, so startup does not wait for it and
+      it is cancelled on unload. Thanks @Mohith-Kumar28. (#438, #339)
+
+
+      ## Notes
+
+
+      - Removed the unused `meshcore-cli` requirement. Its latest release requires
+      `meshcore>=2.3.24`, which conflicts with the pin.
+
+      - If you pinned `meshcore==2.3.22` by hand in `manifest.json`, updating to 3.0.7 replaces that
+      edit.
+
+
+      **Full changelog:** https://github.com/meshcore-dev/meshcore-ha/compare/v3.0.6...v3.0.7
   - version: v3.0.6
     name: v3.0.6
     datetime: '2026-12-01T21:59:32Z'
@@ -801,9 +832,3 @@ releases:
     notes: >-
       Fixes minor issue with sensors reverting to discovered after being added to the connected
       client.
-  - version: v2.2.2
-    name: v2.2.2
-    datetime: '2025-11-27T06:39:05Z'
-    url: https://github.com/meshcore-dev/meshcore-ha/releases/tag/v2.2.2
-    prerelease: false
-    notes: "- Fixes some bugs preventing proper contact sensor synchronization when adding/removing contacts.\r\n- Changes RX and TX Airtime sensors to be TOTAL_INCREASING"
