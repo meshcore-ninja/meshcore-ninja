@@ -1,7 +1,13 @@
 source: github
 repo: Avi0n/MeshCoreOne
-updatedAt: '2026-12-09T03:25:12.180Z'
+updatedAt: '2026-12-14T06:09:42.587Z'
 releases:
+  - version: v1.9.0
+    name: 1.9.0
+    datetime: '2026-12-13T21:30:20Z'
+    url: https://github.com/MeshCore-One/MeshCoreOne/releases/tag/v1.9.0
+    prerelease: false
+    notes: "## What's Changed\r\n- Global & in-chat message search\r\n- Customizable Quick Replies & Quick Messages\r\n- meshseq playback & sending, single packet music tunes. See their project for more info: https://github.com/gurton-thego/meshseq)\r\n- Maidenhead grid on maps & contact details\r\n- Configure Low Battery alerts in Settings > Notifications\r\n- New theme, \"Spruce\", inspired by a cabin in snow filled woods.\r\n- Granular telemetry sharing permissions\r\n- Add contacts in Watchlist\r\n- Redesigned message actions sheet\r\n- Redesigned theme picker with live preview\r\n- RX Log search by node prefix\r\n- Unread count in compact Live Activities (thanks @benaltair)\r\n- Same contact avatars across paired radios\r\n- MCOimg pasting & preview in channels\r\n- Smarter map zoom excluding distant outliers\r\n- Faster chat loading & lower idle battery use\r\n- Support map previews for coordinates copied from Apple Maps\r\n- Message Info shows if the message is unscoped\r\n- Updated CLI command completions for firmware 1.19.0\r\n\r\n## Bug Fixes\r\n- Bluetooth, Wi-Fi, room sync, and radio command timing issues could cause timeouts, dropped connections, or stuck sends.\r\n- Tapping the map before a GPS fix could cause MeshCore One to crash, and map framing, basemap labels, saved trace paths, and Live Map layouts would sometimes fall out of sync.\r\n- Notifications, link previews, Apple Maps coordinates, chat scrolling, and the composer share menu would occasionally misbehave\r\nacross disconnected states and layout changes.\r\n- Backup imports, key recovery, offline theme unlocks, and VoiceOver support on theme and support screens had a number of\r\nedge-case issues.\r\n- MECP fixes (thanks @Blake-Latchford)\r\n\r\n## New Contributors\r\n* @Blake-Latchford made their first contribution in https://github.com/MeshCore-One/MeshCoreOne/pull/495\r\n* @benaltair made their first contribution in https://github.com/MeshCore-One/MeshCoreOne/pull/515\r\n\r\n**Full Changelog**: https://github.com/MeshCore-One/MeshCoreOne/compare/v1.8.0...v1.9.0"
   - version: v1.8.0
     name: 1.8.0
     datetime: '2026-12-01T05:39:39Z'
@@ -116,9 +122,3 @@ releases:
     url: https://github.com/MeshCore-One/MeshCoreOne/releases/tag/v0.10.2
     prerelease: false
     notes: "## What's Changed\r\nMeshCore One name change\r\n\r\n\r\n**Full Changelog**: https://github.com/Avi0n/MeshCoreOne/compare/v0.10.1...v0.10.2"
-  - version: v0.10.1
-    name: 0.10.1
-    datetime: '2026-03-10T19:10:44Z'
-    url: https://github.com/MeshCore-One/MeshCoreOne/releases/tag/v0.10.1
-    prerelease: false
-    notes: "## What's Changed\r\n- Reactions: Support for rendering (not sending) MeshCore Open reactions\r\n- Chat: Improved message bubble spacing in chats\r\n- Chat: Tell at a glance if the current chat is encrypted or not by looking at the new padlock in the input bar\r\n- Location permissions: GPS source now shown in settings with an alert when location access is denied\r\n- Onboarding: Check if device is connected to another app and warn user if detected\r\n- Connect Device: Allow connecting to another device while app is attempting to reconnect to a different node\r\n- Protocol: Added support for selecting Path Hash Size in Advanced Settings\r\n- Protocol: Added support for setting Auto-Add Max Hop Limit in Advanced Settings\r\n\r\n## Bug Fixes\r\n- Fixed devices without GPS being unable to use the phone's GPS to update their location\r\n- Fixed message ordering so messages sort by receive time correctly\r\n- Fixed channel row disappearing before MeshCore device confirmation completed\r\n- Fixed invalid placeholder text in trace path code input\r\n- Removed \"time since disconnected\" from Live Activity\r\n- Added missing alert title when channel deletion fails\r\n- Made repeater telemetry and admin sheet data fetches more reliable\r\n- Fixed multiple bluetooth devices appearing in picker\r\n\r\n## New Contributors\r\n* @mikewren made their first contribution in https://github.com/Avi0n/PocketMesh/pull/234\r\n\r\n**Full Changelog**: https://github.com/Avi0n/PocketMesh/compare/v0.10.0...v0.10.1"

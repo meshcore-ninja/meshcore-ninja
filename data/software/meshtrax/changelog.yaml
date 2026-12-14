@@ -1,7 +1,66 @@
 source: github
 repo: venamartin/meshtrax
-updatedAt: '2026-12-11T01:15:08.772Z'
+updatedAt: '2026-12-14T06:09:49.126Z'
 releases:
+  - version: v1.15.0
+    name: Release v1.15.0
+    datetime: '2026-12-13T22:07:55Z'
+    url: https://github.com/venamartin/meshtrax/releases/tag/v1.15.0
+    prerelease: false
+    notes: >-
+      ## What's Changed
+
+      * chore(release): 1.14.2+292 for the App Store, the same as 1.14.1 by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/538
+
+      * fix(rooms): posts go on the radio's clock; Room users drops padding by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/541
+
+      * feat(trex): a Trex in a chat says where it is and how far from you by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/542
+
+      * feat(gps): firmware 1.19 follow-ups: TRAX keeps the GPS awake, the radio's GPS report
+      everywhere, Locate now by @venamartin in https://github.com/venamartin/meshtrax/pull/540
+
+      * feat: hop count and Copy path; GPS sleep in My location; photos' thin edge by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/545
+
+      * fix(channels): a Nearby only message too long for the radio fails at once by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/544
+
+      * fix(cards): expired cards fold to one grey line; expires= takes a time alone by @venamartin
+      in https://github.com/venamartin/meshtrax/pull/543
+
+      * fix(observers): Northern California's server is now cs.baymc.org by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/548
+
+      * fix(youtube): a broken link no longer breaks the chat; Shorts get a tall picture by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/539
+
+      * fix(chat): a picture's bubble is the picture's width; a long path wraps under it by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/547
+
+      * fix(usb): Android reconnects when the USB radio is plugged back in by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/550
+
+      * feat(voice): voice notes over the mesh: Mimi, RNNoise, 160 bits a second by @venamartin in
+      https://github.com/venamartin/meshtrax/pull/549
+
+      * fix(dm): DMs on a busy mesh: proven starts last, pass-ons wake, late ACKs taken back by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/546
+
+      * feat(photos, trex): carry the sender's name; fix(rooms): settings switches tell the truth by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/551
+
+      * fix(events): a new event starts at the next 18:00, tomorrow once today's has passed by
+      @venamartin in https://github.com/venamartin/meshtrax/pull/553
+
+      * chore(release): 1.15.0+293, its texts in all 18 languages and its What's new by @venamartin
+      in https://github.com/venamartin/meshtrax/pull/552
+
+
+
+      **Full Changelog**: https://github.com/venamartin/meshtrax/compare/v1.14.1...v1.15.0
   - version: v1.14.1
     name: Release v1.14.1
     datetime: '2026-12-10T21:34:36Z'
@@ -857,55 +916,3 @@ releases:
     url: https://github.com/venamartin/meshtrax/releases/tag/v1.7.0
     prerelease: false
     notes: "## What's New in 1.7.0\r\n\r\n### Room server\r\nIf you're an admin on a room server, you can now manage it right from the room\r\nchat — tap the manage icon to reach status, telemetry, settings, neighbors, and\r\nthe command line.\r\n\r\n### Replies that point at the right message\r\nReplying in a channel now quotes the exact message you picked, instead of the\r\nperson's most recent one. Mentioning someone with @ no longer accidentally turns\r\nyour message into a reply, and quoted replies now appear correctly in other\r\nMeshCore apps too.\r\n\r\n### Smarter contact list\r\nNodes with a broken clock no longer show nonsense ages like \"755 days ago\".\r\nMeshTrax corrects the time and marks the contact with a small clock icon so you\r\nknow why.\r\n\r\n### Notifications that go where you expect\r\nTapping a notification now opens the right conversation, even if the app was\r\nclosed.\r\n\r\n### Bug fixes\r\nChannel messages send more reliably over USB, message retries can be turned off,\r\na reconnecting status now shows in chat, notifications no longer appear for\r\nunused channel slots, duplicate device info entries removed, and various fixes\r\nfor improved compatibility with the latest device firmware.\r\n\r\n**Full Changelog**: https://github.com/venamartin/meshtrax/compare/v1.6.3...v1.7.0"
-  - version: v1.6.3
-    name: Release v1.6.3
-    datetime: '2026-07-12T00:20:30Z'
-    url: https://github.com/venamartin/meshtrax/releases/tag/v1.6.3
-    prerelease: false
-    notes: >-
-      ## What's Changed
-
-      * Fixed bug on showing repeaters farther that 50 miles away as unknown. by @venamartin in
-      https://github.com/venamartin/meshtrax/pull/24
-
-      * Bugfix: DM duplicate message by @venamartin in
-      https://github.com/venamartin/meshtrax/pull/25
-
-      * Chore/flutter analyze cleanup by @venamartin in
-      https://github.com/venamartin/meshtrax/pull/26
-
-      * Feature/auto connect last by @venamartin in https://github.com/venamartin/meshtrax/pull/27
-
-      * chore: add Google Play Store icon and feature graphic by @venamartin in
-      https://github.com/venamartin/meshtrax/pull/28
-
-      * Feature/UI improvements by @venamartin in https://github.com/venamartin/meshtrax/pull/29
-
-      * chore: remove dead code files by @venamartin in
-      https://github.com/venamartin/meshtrax/pull/30
-
-      * Play Store readiness: moderation, terms, notifications, and defaults by @venamartin in
-      https://github.com/venamartin/meshtrax/pull/31
-
-      * Fix/notification tap and names by @venamartin in
-      https://github.com/venamartin/meshtrax/pull/32
-
-      * Docs/readme screenshots by @venamartin in https://github.com/venamartin/meshtrax/pull/33
-
-      * chore: set Play Store package name to com.vena.meshtrax by @venamartin in
-      https://github.com/venamartin/meshtrax/pull/34
-
-      * Lost ble notification by @venamartin in https://github.com/venamartin/meshtrax/pull/35
-
-      * fix: resolve ack-queue race that falsely marked USB channel sends as failed by @venamartin
-      in https://github.com/venamartin/meshtrax/pull/36
-
-      * chore: bump version to 1.6.2+2 by @venamartin in
-      https://github.com/venamartin/meshtrax/pull/37
-
-      * Fix/channel reply wire format by @venamartin in
-      https://github.com/venamartin/meshtrax/pull/38
-
-
-
-      **Full Changelog**: https://github.com/venamartin/meshtrax/compare/v1.5.5...v1.6.3

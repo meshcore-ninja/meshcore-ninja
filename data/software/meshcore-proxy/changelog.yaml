@@ -1,7 +1,35 @@
 source: github
 repo: rgregg/meshcore-proxy
-updatedAt: '2026-10-22T19:49:31.181Z'
+updatedAt: '2026-12-14T06:09:43.515Z'
 releases:
+  - version: v0.5.1
+    name: v0.5.1
+    datetime: '2026-12-14T02:05:23Z'
+    url: https://github.com/rgregg/meshcore-proxy/releases/tag/v0.5.1
+    prerelease: false
+    notes: >-
+      ## What's Changed
+
+      * fix(docs): use correct logging flag in docs by @crankynetmaam in
+      https://github.com/rgregg/meshcore-proxy/pull/24
+
+      * fix: Windows asyncio hasn't implemented `add_signal_handler` by @evanpacini in
+      https://github.com/rgregg/meshcore-proxy/pull/22
+
+      * Close the previous radio connection before reconnecting (Fixes #23) by @rgregg in
+      https://github.com/rgregg/meshcore-proxy/pull/25
+
+
+      ## New Contributors
+
+      * @crankynetmaam made their first contribution in
+      https://github.com/rgregg/meshcore-proxy/pull/24
+
+      * @evanpacini made their first contribution in
+      https://github.com/rgregg/meshcore-proxy/pull/22
+
+
+      **Full Changelog**: https://github.com/rgregg/meshcore-proxy/compare/v0.5.0...v0.5.1
   - version: v0.5.0
     name: v0.5.0
     datetime: '2026-10-03T06:13:37Z'
