@@ -1,7 +1,13 @@
 source: github
 repo: meshcore-dev/meshcore-cli
-updatedAt: '2026-12-11T01:14:53.929Z'
+updatedAt: '2026-12-15T04:39:22.455Z'
 releases:
+  - version: v1.6.18
+    name: v1.6.18
+    datetime: '2026-12-14T14:53:16Z'
+    url: https://github.com/meshcore-dev/meshcore-cli/releases/tag/v1.6.18
+    prerelease: false
+    notes: "Following https://github.com/meshcore-dev/meshcore_py/pull/137 you can now show message scopes using `set print_scopes` after adding known scopes using `add_known_scopes` (add it in you init file)\r\n\r\n**Full Changelog**: https://github.com/meshcore-dev/meshcore-cli/compare/v1.6.17...v1.6.18"
   - version: v1.6.17
     name: v1.6.17
     datetime: '2026-12-10T21:53:52Z'
@@ -116,9 +122,3 @@ releases:
     url: https://github.com/meshcore-dev/meshcore-cli/releases/tag/v1.5.0
     prerelease: false
     notes: This version supports multibyte path
-  - version: v1.4.1
-    name: v1.4.1
-    datetime: '2026-02-10T14:38:00Z'
-    url: https://github.com/meshcore-dev/meshcore-cli/releases/tag/v1.4.1
-    prerelease: false
-    notes: Now depends on meshcore_py v2.2.8, which solves lots of com issues ...

@@ -1,7 +1,103 @@
 source: github
 repo: ALLFATHER-BV/wadamesh
-updatedAt: '2026-12-11T17:47:02.521Z'
+updatedAt: '2026-12-15T04:39:13.987Z'
 releases:
+  - version: beta_113
+    name: wadamesh beta_113
+    datetime: '2026-12-14T18:20:53Z'
+    url: https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_113
+    prerelease: true
+    notes: >-
+      Test build, on top of beta_112, which is also the **stable** build.
+
+
+      Flash it at **[wadamesh.com](https://wadamesh.com/#install)** (switch the toggle to Beta), or
+      update on the device if you have "Get test builds (beta)" turned on.
+
+
+      Community work in this one: **@halflive-743** brought up the Attaky 1 W pager, **@oumike**
+      fixed the T-Display P4's auto-rotate and charging bolt, **@tekk** made Wi-Fi and Bluetooth fit
+      together on the Heltec V4, and **@thepacket**, **@ViVSoftComputers**, **@Blake-Latchford** and
+      **@hamm-spec** sent the new and updated apps.
+
+
+      ### Fixes
+
+
+      - **An https request no longer closes a file the firmware has open.** The TLS library forgot
+      its socket number after closing it, so closing it a second time shut whatever file was open at
+      that moment: the contacts, the chat history or the settings. Every page in the Reader and
+      every app that uses https did this, and it could crash the device or lose a save. Found in the
+      crash file of #982 (reported by @JackCortines).
+
+      - **Holding the contact name** at the top of a chat opens the chat's settings, the same as
+      tapping it, instead of only showing a label (reported by lp_2002165).
+
+      - **Message info lists the whole route.** With 3-byte hashes it stopped at 10 hops (reported
+      by playthatb3at and benanderson).
+
+      - **T-Deck:** putting in an SD card later brings the chat history and the installed apps along
+      (reported by medievalmaker).
+
+      - **Heltec V4:** Wi-Fi connects with Bluetooth on again (#989 by @tekk).
+
+      - The Wi-Fi page opened from Home's Links tile shows the connection instead of "Loading..."
+      (#981 by @oumike, #978 reported by @ofnabua).
+
+      - **T-Display P4:** Auto-rotate follows the way the screen is held, and Restart now no longer
+      brings the question back (#994 by @oumike, #988 reported by @wb6zsu). The charging bolt goes
+      away when the cable does (#993 by @oumike, #990 reported by @booksearchers219).
+
+      - "Chat history is NOT saving" stays on screen until it is dismissed (#979 by @feraudet,
+      #363).
+
+      - The Slovakia (Narrow) preset is SF7 CR5 (#991 by @tekk).
+
+      - Settings buttons with a long name take a second line on a 240 px screen instead of ending in
+      dots, the strip above the on-screen keyboard names the field you are editing, and the map's
+      credit line shows its copyright sign on narrow screens.
+
+
+      ### New
+
+
+      - **Map traffic you cannot miss:** a comet with a tail runs the whole way a packet came, with
+      a shockwave at every repeater it passed and a burst where it ends. Each overheard route has
+      its own colour, channel posts are sonar rings, and sent, received and acknowledged are cyan,
+      green and gold. Now also on the T-LoRa Pager (asked for by gubbinsgalore, #827).
+
+      - **Saved setups** in Settings > Radio & Mesh: keep frequencies of your own under a name and
+      switch between them (asked for by noble_dolphin).
+
+      - **Receiver reset (AGC)** in Settings > Radio & Mesh, for a device that has gone deaf to weak
+      signals next to a strong one. Off by default (#996 by @FortWorthMadScientist).
+
+      - **Attaky Mesh Deck Pager 1W 6X (v1.9):** a new board, with its own image. Use this one and
+      not the Attaky Core image, which does not start its radio (#987 by @halflive-743).
+
+      - **Heltec V4 and V4-R8:** the on-screen keyboard is bigger, with larger letters and fewer
+      other keys. Punctuation is under `1#`, and Settings > Keyboard > Large keys switches back to
+      the old one (asked for by bertuk).
+
+      - **T-LoRa Pager:** Store search and sort, contact cards, reply quotes, pictures in apps and a
+      fixed browser access code.
+
+
+      ### Apps
+
+
+      - **D-pad control** on boards without a touchscreen, such as the ThinkNode M9: Weather,
+      HomeBase, Calc+, Mesh Chess, Battleship, Link Calc, Mesh Cache, Trip Odometer and ToDo+
+      (reported by benanderson).
+
+      - **GPS Tracker** is new: a live map and speed, saved as GPX (#985 by @ViVSoftComputers).
+
+      - **Fix Scatter, DX Log and Net Log** are new, Packet Log, Link Meter and Advert Log reach
+      1.2, and one tap opens a row in 18 radio apps (#957 by @thepacket).
+
+      - **MECP 1.2** follows MECP 1.5.0 (#992 by @Blake-La
+
+      …
   - version: beta_112
     name: wadamesh beta_112
     datetime: '2026-12-07T13:52:45Z'
@@ -1534,100 +1630,5 @@ releases:
 
       - **T-Display P4 Bluetooth** can be switched on again when it was off at start-up (#612).
       Since beta_88 that failed every time, with a "not enough 
-
-      …
-  - version: beta_93
-    name: wadamesh beta_93
-    datetime: '2026-10-10T20:35:41Z'
-    url: https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_93
-    prerelease: true
-    notes: >-
-      Test build, on top of beta_92. Stable stays **beta_85**.
-
-
-      Flash it at **[flasher.wadamesh.com](https://flasher.wadamesh.com)** (switch the toggle to
-      Beta), or update on the device if you have "Get test builds (beta)" turned on.
-
-
-      ## New
-
-
-      - **Contact nicknames.** Contact options > Nickname gives a contact a name of your own. It
-      shows wherever that contact appears: Contacts, Chats, the chat header, sender names in
-      channels and rooms, the lock screen, notifications, Home widgets and the map. Contact options
-      keeps the name it advertises under it, and Contacts search finds either name. Nicknames stay
-      on the device: the mesh, the phone app and Lua apps keep the real name. Clear the text and
-      press OK to go back.
-
-      - **A new control panel**, in the launcher's style: square tiles coloured by their Settings
-      group, filled while on, and a new **Battery saver** tile.
-
-      - **Tooltips.** Icon buttons say what they are. With a keyboard, the selected button shows a
-      small card after a moment; on touch, hold a button to see it, and lifting never taps it. On a
-      control panel tile, keep holding to open its settings.
-
-      - **An amber keyboard cursor**, so the selected control stands out on every background.
-
-      - **Emoji chat icons** (#640, an idea from @jesshampshire): a contact's chat without an icon
-      of its own uses the first emoji in its name.
-
-      - **Default wallpaper** (#626, asked for by @neoemit): Lock screen > Default wallpaper takes
-      you back from a picture of your own.
-
-
-      ## T-LoRa Pager
-
-
-      - **Shortcuts:** M, C, A and S work from Home again; hold H for the launcher options and S for
-      the control panel; H on the app drawer switches to the widgets. Backspace goes back when
-      nothing is being typed, N jumps to the first new message in a chat, and holding Enter is a
-      long press.
-
-      - **Navigation:** each tab remembers where you were, Contacts opens on the first contact, a
-      chat opens on its first unread message, and Power off asks first.
-
-      - **Faster:** the screen draws quicker, tabs switch at once, and the keyboard is only read
-      when a key is waiting, so the Pager does far less while idle.
-
-      - **Battery:** the GPS rests in standby between position checks and is switched off completely
-      when GPS is off; the display panel sleeps with the screen off; the speaker amplifier only runs
-      while a sound plays; and Power off now also puts the radio to sleep and switches off the GPS,
-      the panel and the keyboard light.
-
-      - Map labels show their copyright sign and arrows again instead of boxes.
-
-
-      ## Fixes
-
-
-      - **Direct-message retries from the phone app** (#636, traced by @guidokok): the app's retries
-      keep the time and count up an attempt number, and wadamesh took them for a resent copy, so
-      nothing went out, flood fallback included, while the app was told the message had been
-      flooded. The direct-send timeout also read a packed path byte as 76 hops instead of 12, and
-      the web remote shows real hop counts now.
-
-      - **Changelog on the T-Deck Pro** (#638, reported by @jesshampshire): it loads over plain http
-      now, since the Pro has no memory to spare for the secure handshake.
-
-      - **A sending budget for Lua apps** (#606, reported by @TransientOddity): all apps share it
-      and restarting an app does not refill it. Channel posts three in a row, then one a minute;
-      direct messages six, then one every ten seconds; the same text to the same channel twice
-      within ten minutes is refused. Documented in the [SDK guide](https://wadamesh.com/sdk.html).
-
-      - **GPS speed setting** (#613, reported by @D-Melhede): on the T-LoRa Pager, T-Deck Pro and
-      Max and T-Display P4 the device finds the speed itself, and the setting now says it is only
-      where it starts.
-
-      - **ThinkNode M9 builds** with RadioLib 7.8.1 (#633, by @oumike).
-
-      - **Translations** for the background and battery settings from beta_90 and beta_91 (#632, by
-      @jcyrio), plus this build's new texts, in all 14 languages.
-
-
-      ## Heltec V4
-
-
-      - To make room, the V4 keeps **Snake** as its only built-in game: Tetris, 2048 and Breakout
-      are no longer built in (they stay in the Store on every 
 
       …

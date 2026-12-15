@@ -1,7 +1,21 @@
 source: github
 repo: rgregg/meshcore-proxy
-updatedAt: '2026-12-14T06:09:43.515Z'
+updatedAt: '2026-12-15T04:39:29.100Z'
 releases:
+  - version: v0.6.0
+    name: v0.6.0
+    datetime: '2026-12-14T16:12:57Z'
+    url: https://github.com/rgregg/meshcore-proxy/releases/tag/v0.6.0
+    prerelease: false
+    notes: >-
+      ## What's Changed
+
+      * feat: per-client message queues and reply routing for multiple clients by @rgregg in
+      https://github.com/rgregg/meshcore-proxy/pull/26
+
+
+
+      **Full Changelog**: https://github.com/rgregg/meshcore-proxy/compare/v0.5.1...v0.6.0
   - version: v0.5.1
     name: v0.5.1
     datetime: '2026-12-14T02:05:23Z'

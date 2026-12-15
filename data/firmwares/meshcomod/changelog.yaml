@@ -1,7 +1,28 @@
 source: github
 repo: ALLFATHER-BV/meshcomod
-updatedAt: '2026-10-22T19:49:02.097Z'
+updatedAt: '2026-12-15T04:38:58.900Z'
 releases:
+  - version: companion-v1.19.0.1
+    name: Companion Firmware v1.19.0.1
+    datetime: '2026-12-14T15:28:16Z'
+    url: https://github.com/ALLFATHER-BV/meshcomod/releases/tag/companion-v1.19.0.1
+    prerelease: false
+    notes: >-
+      ## What's Changed
+
+      * companion: reuse the stalest sync cursor when all slots are taken by @B0N3-GD in
+      https://github.com/ALLFATHER-BV/meshcomod/pull/62
+
+      * Merge MeshCore v1.19.0 by @oumike in https://github.com/ALLFATHER-BV/meshcomod/pull/69
+
+
+      ## New Contributors
+
+      * @oumike made their first contribution in https://github.com/ALLFATHER-BV/meshcomod/pull/69
+
+
+      **Full Changelog**:
+      https://github.com/ALLFATHER-BV/meshcomod/compare/companion-v1.18.0.1...companion-v1.19.0.1
   - version: companion-v1.18.0.1
     name: Companion Firmware v1.18.0.1
     datetime: '2026-10-15T15:02:55Z'
@@ -50,22 +71,3 @@ releases:
 
       **Full Changelog**:
       https://github.com/ALLFATHER-BV/meshcomod/compare/companion-v1.17.0.1...companion-v1.17.0.2
-  - version: companion-v1.17.0.1
-    name: Companion Firmware v1.17.0.1
-    datetime: '2026-08-13T09:38:04Z'
-    url: https://github.com/ALLFATHER-BV/meshcomod/releases/tag/companion-v1.17.0.1
-    prerelease: false
-    notes: >-
-      ## What's Changed
-
-      * fix: ThinkNode M7 support + three 1.17.0 merge regressions by @ptr727 in
-      https://github.com/ALLFATHER-BV/meshcomod/pull/47
-
-
-      ## New Contributors
-
-      * @ptr727 made their first contribution in https://github.com/ALLFATHER-BV/meshcomod/pull/47
-
-
-      **Full Changelog**:
-      https://github.com/ALLFATHER-BV/meshcomod/compare/companion-v1.17.0...companion-v1.17.0.1
