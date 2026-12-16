@@ -1,7 +1,139 @@
 source: github
 repo: Yeraze/meshmonitor
-updatedAt: '2026-12-12T09:14:57.722Z'
+updatedAt: '2026-12-16T02:00:47.013Z'
 releases:
+  - version: v4.18.3-rc7
+    name: v4.18.3-rc7
+    datetime: '2026-12-15T22:17:11Z'
+    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.3-rc7
+    prerelease: true
+    notes: >-
+      # MeshMonitor v4.18.3-rc7
+
+
+      > [!WARNING]
+
+      > This is a **pre-release** for testing. It is not tagged `latest`. Please report problems on
+      GitHub or Discord.
+
+
+      ## Summary
+
+
+      This release candidate adds long-term telemetry. Favorited telemetry can now be kept for up to
+      10 years, plain telemetry retention is configurable, and graphs gain longer range buttons plus
+      a custom start/end date range. Unified Telemetry panels and sections can be reordered by drag
+      or by Move up / Move down buttons, and the order is saved per user. The Dashboard map now
+      fades markers by each source's own Node dimming settings, and MeshCore repeaters and room
+      servers fade across the infrastructure window rather than the companion one. MQTT sources can
+      ingest `MAP_REPORT_APP` packets to fill in node names and details, and a new lookup-only MQTT
+      bridge source type arrives. The Automation Engine gains MeshCore path-hash collision triggers.
+      The LXC updater can now update itself and asks whether to follow stable releases, release
+      candidates, or `main`. The Workspace layout gets a large batch of fixes, including iOS PWA
+      safe-area handling. Imported scripts now appear in every script picker right away, and stale
+      Auto Traceroute log rows are now failed after their timeout.
+
+
+      ## Features
+
+      - Reorder Unified Telemetry panels and sections, saved per user (#6838)
+
+      - Favorite telemetry retention up to 3650 days and a custom graph date range (#6836)
+
+      - Configurable retention for non-favorite telemetry (#6830)
+
+      - `meshmonitor-update` updates itself and asks which release to follow (#6811)
+
+      - Search in the node pickers of built-in automations (#6808)
+
+      - Automation triggers: MeshCore path-hash collision detected / cleared (#6807)
+
+      - Lookup-only MQTT bridge sources, phase 1 (#6802)
+
+      - Ingest `MAP_REPORT_APP` from MQTT sources (#6801)
+
+      - Separate Node Details time window from the Map window (#6791)
+
+
+      ## Bug Fixes
+
+      - Dashboard markers fade by each source's Node dimming settings (#6837)
+
+      - Dashboard: MeshCore infrastructure markers fade across the infrastructure window (#6827)
+
+      - Every script picker refreshes after a script import or delete (#6835)
+
+      - Workspace wrap-up fixes (#6812)
+
+      - Workspace bug fixes (#6798)
+
+      - Workspace: clear iOS PWA safe-area insets in the shell (#6809)
+
+      - Reports: wrap expanded detail rows in Mesh Issues and MQTT Violations (#6832)
+
+      - Auto Traceroute: fail stale log rows after the timeout (#6810)
+
+      - Mesh Beacon: recognize default-channel offers with an empty name (#6797)
+
+
+      ## Tests
+
+      - McoImage: wait for the drawing in the draws-once test (#6833)
+
+
+      ## Translations
+
+      - Translations update from Hosted Weblate (#6692)
+
+
+      ## Release
+
+      - chore(release): v4.18.3-rc7 (#6839)
+
+
+      ## Dependencies
+
+      - maplibre-gl 6.20.0 → 6.22.0 (#6819), lucide-react 1.87.0 → 1.89.0 (#6824),
+      @simplewebauthn/server 14.1.0 → 14.2.0 (#6821), croner 11.0.1 → 11.1.0 (#6822),
+      @rollup/rollup-linux-arm-gnueabihf (#6818)
+
+      - Production dependencies group, 7 updates (#6817); development dependencies group, 2 updates
+      (#6816)
+
+      - jsdom 31.0.1 → 31.2.0 (#6820), @playwright/test 1.63.0 → 1.66.0 (#6823), puppeteer 26.0.0 →
+      26.1.0 (#6825)
+
+      - CI: actions/setup-node 7.1.0 → 7.2.0 (#6815), codeql-action group, 4 updates (#6814)
+
+
+      ## Issues Resolved
+
+      - #6834 Imported script missing from Timer Trigger (and Geofence) script pickers until page
+      reload
+
+      - #6831 Mesh Issues "By issue" view: expanded finding fields overflow into each other
+
+      - #6829 Long-term telemetry: favorite retention, custom graph date range, draggable Unified
+      Telemetry panels
+
+      - #6826 Option to disable map icon opacity fading / align MeshCore fade timing with advert
+      interval
+
+      - #6806 Auto Traceroute log rows stay "waiting" forever
+
+      - #6805 Workspace: search in the Auto Traceroute "Specific nodes" picker
+
+      - #6804 Workspace ignores top/side safe-area insets on iOS PWA
+
+      - #6803 Automation Engine trigger: MeshCore path-hash collision detected
+
+      - #6799 Ingest `MAP_REPORT_APP` from MQTT broker/bridge sources
+
+      - #6795 Mesh Beacon default channel offers treated as missing channels
+
+      - #5728 Separate t
+
+      …
   - version: v4.18.3-rc6
     name: v4.18.3-rc6
     datetime: '2026-12-11T19:01:51Z'
@@ -2277,154 +2409,6 @@ releases:
         -p 8080:3001 \
         -v meshmonitor-data:/data \
         ghcr.io/Yeraze/meshmonitor:4.18.1-rc2
-      ```
-
-
-      ### 🧪 Testing
-
-      ✅ All tests passed
-
-      ✅ TypeScript checks passed
-
-      ✅ Docker images built for linux/amd64, linux/arm64, linux/arm/v7
-
-
-      ### 📋 Changes
-
-      See commit history for detailed changes.
-  - version: v4.18.1-rc1
-    name: v4.18.1-rc1
-    datetime: '2026-11-18T16:26:14Z'
-    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.1-rc1
-    prerelease: true
-    notes: >-
-      # MeshMonitor v4.18.1-rc1
-
-
-      > ⚠️ **Pre-release.** This is a release candidate for testing. It is published to the `:dev`
-      image tag, not `:latest`. Run it on a test instance or back up first.
-
-
-      ## Summary
-
-
-      This release adds a Script Secrets store, so an admin can save API keys once and every user
-      script gets them as environment variables, encrypted at rest. The Automation Engine now
-      respects each source's airtime cutoff, and the built-in automations point users toward it.
-      Several schedulers no longer lose their timing when you save settings or restart. Auto
-      Traceroute and Auto Remote LocalStats no longer send an extra request on a save, reconnect or
-      restart. The remote admin scanner, Auto Time Sync and Auto Key Repair no longer get pushed
-      back by each save. Saving only a Time Sync interval no longer turns Time Sync off. The Helm
-      chart and Compose files no longer fill in a fake node IP. Swagger UI's "Try it out" now works
-      behind a public IP or domain. The documentation site was reviewed end to end, with
-      restructured MeshCore, automation and FAQ pages.
-
-
-      ## Upgrade notes
-
-
-      - **Helm / Docker Compose (#6467):** the chart and Compose files no longer set a placeholder
-      node IP, and the retired upgrade and TLS settings are gone. If you relied on the old default,
-      set `MESHTASTIC_NODE_IP` yourself, or add a source from the sidebar after first start.
-
-
-      ## Features
-
-
-      - Script Secrets store for user-script API keys (#6477)
-
-      - Automation Engine honors the per-source airtime cutoff (#6476)
-
-      - Built-in automations point users to the Automation Engine (#6475)
-
-      - Support LoRa `FEM_LNA_Mode` AUTO (3) and keep unknown values (#6461)
-
-
-      ## Bug Fixes
-
-
-      - Saves and restarts keep the Auto Traceroute interval (#6479)
-
-      - Treat an unsaved Auto Traceroute interval as off everywhere (#6474)
-
-      - Saves and restarts keep the Auto Remote LocalStats interval (#6482)
-
-      - Saves no longer re-time the remote admin scan, Time Sync and Key Repair (#6483)
-
-      - Stop leaking the local LocalStats first-request timer (#6484)
-
-      - An interval-only save no longer turns Time Sync off (#6485)
-
-      - Send `add_contact` before `set_favorite_node` from Admin Commands (#6460)
-
-      - Swagger UI derives its server URL from the request (#6463)
-
-      - Keep Script Secret names on one line (#6480)
-
-      - Helm and Compose: stop seeding a fake node IP; drop retired upgrade/TLS settings (#6467)
-
-      - Default the compose configurator to plain HTTP production mode (#6473)
-
-
-      ## Documentation
-
-
-      - Fix leaked internal pages, a broken logo, dead anchors and wrong claims (#6464)
-
-      - Fix login, backup, merge, permission and stale UI answers in the FAQ (#6465)
-
-      - Fix install and onboarding facts against the code (#6466)
-
-      - New "Choosing a database" page (#6468), linked from the FAQ (#6472)
-
-      - Split the MeshCore page into a hub and five task pages (#6469)
-
-      - Split the automation pages and lead with the Automation Engine (#6470)
-
-      - Restructure the FAQ into nine sections with short answers (#6471)
-
-      - Helm chart default node IP is now empty (#6478)
-
-
-      ## Tests
-
-
-      - Stop the public-instance sentinel audit flagging random tokens (#6481)
-
-
-      ## Translations
-
-
-      - Translations update from Hosted Weblate (#6457)
-
-
-      ## Issues Resolved
-
-
-      - #6462 Swagger UI server URL is hardcoded, breaking "Try it out" when accessed via public
-      IP/domain. Thanks to @dmitrym-web for the report.
-
-      - #6452 Support FEM_LNA_Mode AUTO (3) in LoRa config (firmware #12380)
-
-
-      **Full changelog:** https://github.com/Yeraze/meshmonitor/compare/v4.18.0...v4.18.1-rc1
-
-
-      ## 🚀 MeshMonitor v4.18.1-rc1
-
-
-      ### 📦 Installation
-
-
-      **Docker (recommended):**
-
-      ```bash
-
-      docker run -d \
-        --name meshmonitor \
-        -p 8080:3001 \
-        -v meshmonitor-data:/data \
-        ghcr.io/Yeraze/meshmonitor:4.18.1-rc1
       ```
 
 

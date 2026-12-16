@@ -1,7 +1,73 @@
 source: github
 repo: MeshCore-Beacon/beacon-server
-updatedAt: '2026-11-30T06:55:26.317Z'
+updatedAt: '2026-12-16T02:00:36.135Z'
 releases:
+  - version: v2.3.5
+    name: v2.3.5
+    datetime: '2026-12-16T00:15:45Z'
+    url: https://github.com/MeshCore-Beacon/beacon-server/releases/tag/v2.3.5
+    prerelease: false
+    notes: >-
+      Beacon Server 2.3.5 adds measured repeater range, new ways to follow traffic between areas,
+      and more detail about who polled a repeater. **Beacon Web and BEACON Mobile 2.3.4 remain
+      compatible.**
+
+
+      ## New
+
+
+      - **Repeater range and reach.** Where MeshMapper has measurements, repeater details show how
+      far away a mobile radio was heard. New API queries show where a repeater was heard, which
+      relays carried traffic between two areas, and which packets crossed between groups of areas.
+
+      - **Polling.** The server accepts v2 signed claims and readings. Clients can show whether a
+      poll was requested, which key was verified, and what the poller can read. Observers can flag
+      brokers that strip signal data.
+
+      - **Ask Beacon with MCP.** Connect a compatible assistant to [40 read-only
+      tools](https://github.com/MeshCore-Beacon/beacon-docs/blob/main/docs/mcp.md) and ask questions
+      like “Who heard this packet?” or “Which relays carried traffic between these areas?” MCP uses
+      public Beacon data and is off by default.
+
+      - **Advanced statistics.** Operators can [collect and export regional
+      summaries](https://github.com/MeshCore-Beacon/beacon-docs/blob/main/docs/configuration.md#advanced-statistics).
+      Collection and export are off by default.
+
+      - **ARM64 Docker support.** Linux amd64 and arm64 hosts now use the same image tag.
+
+
+      ## Fixes
+
+
+      - Trace summaries pick the observation that reached the most hops. A reading of 0 dB counts.
+      Migration 108 also corrects saved summaries.
+
+      - Later copies of a packet can supply missing signal readings. Live adverts now need one
+      database lookup for both observer and poller roles.
+
+      - Updated Go to 1.26.12 and the network module to address security findings.
+
+
+      ## Upgrading from 2.3.4
+
+
+      No configuration changes are required. Upgrade the server before switching observers to v2
+      signatures.
+
+
+      Back up first and allow time for migrations 098 through 108 before the API and ingest start.
+      On a 52 GB restore with ingest stopped, the first-hop index took about 55 seconds and the
+      trace repair took 11 seconds. Allow for differences in storage and traffic. Large sites can
+      [build the index ahead of
+      time](https://github.com/MeshCore-Beacon/beacon-docs/blob/main/docs/operations.md#pre-building-the-first-hop-index).
+
+
+      [Upgrade
+      guide](https://github.com/MeshCore-Beacon/beacon-docs/blob/main/docs/upgrading.md#upgrading-to-235-from-234)
+      · [Full changelog](https://github.com/MeshCore-Beacon/beacon-server/compare/v2.3.4...v2.3.5)
+
+
+      Thanks to @n30nex for #353, #357 and #366, and @ctrlaltjosh for #367.
   - version: v2.3.4
     name: v2.3.4
     datetime: '2026-11-30T04:58:40Z'
@@ -718,9 +784,3 @@ releases:
     notes: >-
       Most recent release with code changes was
       https://github.com/MeshCore-Beacon/beacon-server/releases/tag/v1.4.0
-  - version: v1.4.0
-    name: v1.4.0
-    datetime: '2026-06-12T18:00:53Z'
-    url: https://github.com/MeshCore-Beacon/beacon-server/releases/tag/v1.4.0
-    prerelease: false
-    notes: "### Features\r\n\r\n- **Background task scheduler** — periodic maintenance tasks now run on independent configurable intervals via a new `internal/background` package. Intervals are set per-task under the `background:` config key; all default to `1h`.\r\n- **Route and neighbor reconfirmation** — a new background task periodically prunes `known_routes` and `node_neighbors` rows that have become stale or ambiguous: routes where any hop has departed `node_short_ids` or whose prefix now resolves to multiple nodes, and neighbors under the same conditions.\r\n\r\n### Fixes\r\n\r\n- **Neighbor recording** — neighbors are now only recorded when the resolved first-hop node is a repeater or room. Previously a prefix collision could cause a companion or other non-infrastructure node to be written as a neighbor. Thanks to @gadgethd  for the contributing fix to IATA seeding that triggered this investigation.\r\n- **IATA seeding** — `UpsertIATADetails` is now a true upsert, correctly updating existing records rather than silently doing nothing on conflict. Contributed by @gadgethd .\r\n- **Graceful shutdown** — added a timeout to the shutdown sequence to prevent possible hangs on exit.\r\n\r\n### Maintenance\r\n\r\n- Switched to dedicated CodeQL action.\r\n- Corrected route list handler cursor documentation.\r\n- Fixed broken README API reference chart.\r\n- Minor code cleanup: renamed `mustEnv` → `getEnv`, fixed view refresh comment, added note on node type helper.\r\n\r\n### Contributors\r\n\r\nWelcome and thank you to @gadgethd  — first contribution to Beacon!"
