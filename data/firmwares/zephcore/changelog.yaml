@@ -1,7 +1,123 @@
 source: github
 repo: liquidraver/ZephCore
-updatedAt: '2026-12-08T04:51:59.375Z'
+updatedAt: '2026-12-16T13:24:39.757Z'
 releases:
+  - version: 1.19.1-zephcore
+    name: Firmware 1.19.1-zephcore
+    datetime: '2026-12-16T10:04:00Z'
+    url: https://github.com/liquidraver/ZephCore/releases/tag/1.19.1-zephcore
+    prerelease: false
+    notes: >-
+      # ZephCore 1.19.1-zephcore
+
+
+      Full contact lists save again on companions without external flash, repeaters and room servers
+      can report a
+
+      Radiacode radiation meter in telemetry, and there is a new sensor role to build yourself.
+
+
+      > [!NOTE]
+
+      > A normal upgrade keeps your identity, settings, contacts and phone pairing. Going back to an
+      older firmware
+
+      > afterwards starts with an empty contact list.
+
+
+      ---
+
+
+      ## Contact changes are kept with a full contact list
+
+
+      On companions without external flash (T1000-E and other nRF52840 boards without QSPI), changes
+      to a list above
+
+      about 320 contacts (a rename, a new path, a deletion) were lost at the next restart. Contacts
+      are now stored in
+
+      small pieces and only changed pieces are written, so a full list saves like a short one and
+      the flash wears less.
+
+      This applies to every companion; the first start converts the existing list.
+
+
+      Thanks to [@xejarque](https://github.com/xejarque) for the report, cause and reproduction:
+
+      [#131](https://github.com/liquidraver/ZephCore/issues/131).
+
+
+      ## Radiacode dose-rate meter on a repeater or room server
+
+
+      A repeater or room server reads a nearby [Radiacode](https://radiacode.com) meter over
+      Bluetooth and reports the dose
+
+      rate in telemetry, as a background-radiation station on the mesh.
+
+
+      - **`set rad on`** turns it on (off by default; off, the node does no Bluetooth). Each read
+      connects, reads and
+        disconnects in 2 to 5 seconds, so the meter stays free for its phone app.
+      - **`set rad duty`** sets the period (default 1 hour; `30m`, `2h` work; `0` reads only when
+      asked). A telemetry
+        request or `get rad` also starts a fresh read, at most one every 30 seconds.
+      - **`get rad`** shows the last read, e.g. `> 0.09 µSv/h, 885 cpm, 26.4C, bat 99%, 226.7 µSv,
+      rssi -61, 12s ago`; a
+        failed read adds `err:` and keeps the last good values.
+      - **Telemetry** (non-guest logins) shows in the MeshCore app as *analog input* = µSv/h,
+      *generic sensor* = cpm,
+        *temperature*, *percentage* = meter battery, and a second *generic sensor* = accumulated dose in µSv. Battery and
+        dose appear a few minutes after the first read.
+      - **`err: disconnected 0x3e`** usually means a 2.4 GHz Wi-Fi device close to the meter (worst
+      on Wi-Fi channels 4
+        to 6); more distance or Wi-Fi channel 11 helps.
+      - **Not in the published firmware:** build with `boards/common/radiacode.conf` after the role,
+      e.g.
+        `-DEXTRA_CONF_FILE="boards/common/repeater.conf;boards/common/radiacode.conf"` (about 94 KB flash and 21 KB RAM on
+        an nRF52840). Made for the RC-110 with firmware 4.15.
+
+      ## Sensor role (build it yourself)
+
+
+      MeshCore's sensor node, as a new role: a headless node that reports its battery, its sensors
+      and a nearby Radiacode
+
+      meter, keeps a history for minimum / maximum / average queries, pushes readings to clients
+      that subscribe, and sends
+
+      alert messages to its admins. Build with `-DEXTRA_CONF_FILE="boards/common/sensor.conf"`; not
+      in the published
+
+      firmware yet.
+
+
+      - **Never a repeater:** a sensor does not forward other nodes' packets, and `set repeat on` is
+      refused.
+
+      - **Alerts you set:** `alert add 1 volt below 3.6 3.7 lo Battery is low` and the like, on any
+      telemetry value
+        (battery, temperature, humidity, the Radiacode's dose rate, ...), each with a level at which it clears again, so a
+        value sitting at the threshold does not alert again on every reading. It starts with MeshCore's two battery alerts.
+      - **History you choose:** `series add` picks which values are kept and how often; it starts
+      with the battery every
+        5 minutes for a day. Minimum / maximum / average answers now count only real readings.
+      - **`sensor.interval`** sets how often it reads (default every minute); `io` reads and writes
+      a board's user pins
+        where the board defines them.
+      - **Radiacode:** every sensor on a board with Bluetooth can read a Radiacode meter (`set rad
+      on`).
+
+      - It floods only where MeshCore's sensor does: no periodic flood advert by default.
+
+
+      ## Repeaters stop relaying requests that never get an answer
+
+
+      Automated tools that poll 
+
+      …
   - version: 1.19.0-zephcore
     name: Firmware 1.19.0-zephcore
     datetime: '2026-12-07T16:26:05Z'
@@ -1516,9 +1632,3 @@ releases:
     url: https://github.com/liquidraver/ZephCore/releases/tag/v20260714.095706
     prerelease: false
     notes: "# ZephCore v1.16.5-zephyr\r\n\r\n(re-release because vContact caused regression in settings import / update)\r\n\r\n> [!IMPORTANT]\r\n> ## Before you upgrade\r\n>\r\n> **ESP32-S3 / ESP32-C boards — one-time serial reflash required; WiFi-OTA cannot bridge this update.**\r\n> This release moves the application to a new flash location (`0x10000`). A board on the old layout can't\r\n> update to this build over WiFi-OTA or the browser flasher — **flash the `-merged.bin` once over USB/serial.**\r\n> Affected boards: *Heltec V3 / V4 / V4.3, Station G2, Wireless Tracker / V2, XIAO ESP32-S3 / C3 / C6, LilyGo T-Lora C6.*\r\n> Your identity, contacts, channels, prefs, and BLE bonds are preserved. After this reflash, OTA and\r\n> app-updates work again.\r\n>\r\n> **nRF52, classic ESP32 (T-Beam / PICO-D4 / TTGO LoRa32), STM32WL, and native Linux are unaffected** — upgrade as usual.\r\n>\r\n> **From v1.16.2 / v1.16.3 / v1.16.4** — clean flash, no re-bond, bonds and data survive.\r\n>\r\n> **From v1.16.1 or older** — flash it; on first boot it clears BLE bonds automatically (identity, contacts, channels, prefs preserved). Re-bond your phone/desktop once.\r\n>\r\n> **Coming from Arduino MeshCore** — flash it; auto-formats on first boot (new identity, clean storage).\r\n>\r\n> Take this with a grain of salt — try the formatters if anything anomalous happens with your node.\r\n\r\n---\r\n\r\nThe headline of this release:\r\n\r\n### New: flash ZephCore from your browser — Mesh America configurator\r\nZephCore is now a listed provider in the **[Mesh America Device Configurator](https://apps.meshamerica.com)**.\r\nPick your board and flash directly — companion (BLE and USB) or repeater — no toolchain, no drag-and-drop.\r\n\r\n**Adaptive CAD**, a self-tuning listen-before-talk that calibrates itself to each site;\r\n\r\n**V-Contact**, an in-app admin \"channel\" for companions; and a batch of LoRa-driver reliability fixes.\r\n\r\n## Highlights\r\n\r\n### Fixed: ESP32 WiFi-OTA silently reverted — upload hit 100%, then booted the *old* firmware\r\nOn ESP32-S3 / ESP32-C boards, the app and MCUboot bootloader were using different flash partition tables,\r\nso each OTA update landed at an address the bootloader never checked. Every upload \"succeeded\" and then\r\nquietly did nothing. Both images now share one partition map, and OTA works correctly. (The XIAO C3/C6 and\r\nT-Lora C6 used the stock layout and were never affected.)\r\n\r\n### ESP32 app slot moved to `0x10000`\r\nThe ESP32 app slot moved from `0x20000` to `0x10000` — matching the Arduino / ESP-IDF offset. This is the\r\nchange that fixes OTA above, and it also enables the configurator's fast **app-only update** (rewrites just\r\nthe app, keeps your settings). Requires the one-time serial reflash (see *Before you upgrade*).\r\n\r\n### New: Adaptive CAD — listen-before-talk that tunes itself to your site\r\nEvery transmission is preceded by a Channel Activity Detection (CAD) check that listens for other LoRa\r\ntraffic and holds off if the channel is busy. How sensitive that check is has always been a single\r\nhardcoded number — but the right value depends on where the node lives. A quiet valley node and a\r\n50-network hilltop need very different thresholds: too sensitive and the node keeps deferring for phantom\r\ntraffic (wasted airtime, latency); not sensitive enough and it transmits over real packets (collisions).\r\n\r\nNodes now **measure their own RF environment and adjust automatically**. In the background, between\r\ntransmissions, the radio runs short calibration probes, tracks how often each sensitivity level produces a\r\nfalse \"busy\", and settles on the lowest false-positive threshold for *that* site — responding to a\r\nchanging environment within an hour or two. It runs on repeaters and companions, and it is **on by\r\ndefault**; there is nothing to configure.\r\n\r\n- `get cad` — watch what it's doing: the current threshold and per-level false-positive statistics.\r\n- `set cad.auto off` — turn off the auto-adjust to observe or hand-tune with `set cad.offset`.\r\n\r\nQuiet sites end up *more* sensitive tha\n…"
-  - version: v20260704.220543
-    name: Firmware v20260704.220543
-    datetime: '2026-07-04T22:06:03Z'
-    url: https://github.com/liquidraver/ZephCore/releases/tag/v20260704.220543
-    prerelease: false
-    notes: "# ZephCore v1.16.4-zephyr\r\n\r\n> [!IMPORTANT]\r\n> ## Before you upgrade\r\n>\r\n> **Updating from v1.16.2 or v1.16.3** — clean flash, no re-bond required, bonds and data survive.\r\n>\r\n> **Updating from v1.16.1 or older** — flash the firmware; on first boot it detects the old installation and clears the BLE bond storage automatically. Your identity, contacts, channels, and prefs are preserved. You will need to **re-bond** your phone/desktop once.\r\n>\r\n> **Coming from Arduino MeshCore** — flash the firmware; it detects the incompatible filesystem on first boot and formats automatically (new identity, clean storage). No formatter tool required.\r\n>\r\n> Take this with a grain of salt though — try the formatters if anything anomalous happens with your node.\r\n\r\n---\r\n\r\n(re-release because meshtimesync command's reply needed a facelift, UI lost uptime and had some offset quirk, nothing more)\r\n\r\nThe headline of this release is **Mesh Time Sync**: an optional, off-by-default feature that lets a node fix its own clock from the mesh — no GPS, no phone. Alongside it: two new board ports, a color-TFT UI pass, a flash-wear fix on GPS nodes, and a batch of multi-byte-path-hash bug fixes.\r\n\r\n## Highlights\r\n\r\n### New: Mesh Time Sync — self-correcting clocks from the mesh (simulated from EmpireMesh live data)\r\nYour node can now listen to the timestamps inside other nodes' signed adverts and, if its own clock is clearly wrong, gently correct itself. No GPS and no phone required. It works on every role (repeater, room server, observer, companion).\r\n\r\nWhy it matters: a node with a wrong clock shows garbage \"last heard\" times, and after a reboot without a time sync its own adverts can be silently ignored by every node that already knows it. On the live mesh today, almost half of all repeaters are more than an hour off — this fixes that whole class of problem automatically.\r\n\r\n**It is OFF by default. Nothing changes unless you enable it.**\r\n\r\n- `set meshtimesync on` — enable (USB serial CLI or remote admin on repeaters/room servers/observers; on companions toggle the `meshtimesync` custom variable from the app, or use the same command over the USB text CLI).\r\n- `get meshtimesync` — live view, even while the feature is off: how many trustworthy senders it sees, how many agree, and what correction it *would* make. Worth watching this dry-run for a day before (and after) you enable.\r\n\r\nGuardrails, in short: any clock set protects the node for 7 days — a GPS fix and a manual `time`/`clock sync` use the exact same 7-day suppression window, so a GPS-synced node is left alone just like a manually-set one (a live GPS re-arms it on every fix); it steps at most ±1 h at a time and at most once per 6 h; it does nothing without a quorum (default 6) of tenured, agreeing senders; and room servers/companions never step backward.\r\n\r\nFull documentation — how to switch it on, the honest limitations, and the recovery recipe — is in **[MESHTIMESYNC.md](https://github.com/liquidraver/ZephCore/blob/master/MESHTIMESYNC.md)**. Design details (consensus algorithm, security model, why the limits are what they are) are in ARCHITECTURE.md §4.9.\r\n\r\n### New boards\r\n- **Heltec Mesh Node T096** (nRF52840) — SX1262 + KCT8103L PA/FEM, UC6580 GNSS, ST7735S 160×80 color TFT, button, LED, battery ADC.\r\n- **Seeed LoRa-E5 mini** (STM32WLE5JC) — integrated sub-GHz radio (SX1262-class). No BLE/USB: runs as a companion + CLI over USART1 (serial companion transport).\r\n- **TTGO LoRa32** (ESP32 PICO-D4, **SX1276**) — added as the SX127x reference board (loramac-node backend), USB-UART CLI.\r\n- **LilyGo T-Impulse Plus** (nRF52840) — LoRa wristband: SX1262 (S62F module, embedded 32 MHz TCXO, GPIO antenna switch), u-blox MIA-M10Q GNSS, SSD1315 128×64 OLED, TTP223 touch button, haptic vibration motor, ZD25WQ32C 4 MB QSPI flash, battery ADC. Companion + repeater. Ported from LilyGo's official sources and builds clean; on-device bring-up pending (see the board README for the hardware-verify checklist).\r\n- **Helte\n…"
