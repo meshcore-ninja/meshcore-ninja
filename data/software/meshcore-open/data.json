@@ -6,14 +6,14 @@
     "githubWatchers": 17,
     "githubOpenIssues": 127,
     "githubContributors": 60,
-    "releaseDownloads": 72475,
-    "latestReleaseDownloads": 2354,
-    "lastChecked": "2026-12-16"
+    "releaseDownloads": 72634,
+    "latestReleaseDownloads": 2510,
+    "lastChecked": "2026-12-17"
   },
   "verification": {
     "sourceAvailable": true,
     "releasesAvailable": true,
     "ciBuilds": true,
-    "lastChecked": "2026-12-16"
+    "lastChecked": "2026-12-17"
   }
 }
