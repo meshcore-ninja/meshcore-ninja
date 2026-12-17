@@ -1,7 +1,21 @@
 source: github
 repo: rgregg/meshcore-proxy
-updatedAt: '2026-12-15T04:39:29.100Z'
+updatedAt: '2026-12-17T12:36:28.897Z'
 releases:
+  - version: v0.7.0
+    name: v0.7.0
+    datetime: '2026-12-17T05:53:55Z'
+    url: https://github.com/rgregg/meshcore-proxy/releases/tag/v0.7.0
+    prerelease: false
+    notes: >-
+      ## What's Changed
+
+      * feat: TCP radio backend for WiFi companion firmware by @rgregg in
+      https://github.com/rgregg/meshcore-proxy/pull/27
+
+
+
+      **Full Changelog**: https://github.com/rgregg/meshcore-proxy/compare/v0.6.0...v0.7.0
   - version: v0.6.0
     name: v0.6.0
     datetime: '2026-12-14T16:12:57Z'
