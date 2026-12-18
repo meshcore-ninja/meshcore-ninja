@@ -1,7 +1,143 @@
 source: github
 repo: Yeraze/meshmonitor
-updatedAt: '2026-12-16T22:06:22.694Z'
+updatedAt: '2026-12-18T18:41:47.527Z'
 releases:
+  - version: v4.18.3
+    name: v4.18.3
+    datetime: '2026-12-18T16:10:48Z'
+    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.3
+    prerelease: false
+    notes: >-
+      # MeshMonitor v4.18.3
+
+
+      MeshMonitor 4.18.3 adds the **Workspace**, a second layout you can opt into: devices sit in a
+      strip down the left, channels and DMs share one sidebar, and phones get a real tab bar.
+      **Lookup-only MQTT bridges** subscribe to a wide feed only to learn NodeInfo. They stay hidden
+      from your views and act as donors for Copy NodeInfo and Enrichment. Real sources rank first, a
+      key is copied only when every lookup-only source agrees, and a bridge can follow up to three
+      extra brokers. Telemetry can now be kept for up to 3650 days, graphs take a custom date range,
+      and Unified Telemetry panels can be reordered. MeshCore learns path segments passively from
+      relay paths it already receives, and gains path-hash collision triggers. Reticulum gains
+      destination filtering, blocking, LXMF conversations and Meshtastic ↔ LXMF forwarding. MeshCore
+      Auto-Pathfinding is **removed**, and Auto Traceroute is **switched off on upgrade**; read the
+      upgrade notes below.
+
+
+      📝 Release post: https://meshmonitor.org/blog/2026-12-18-v4.18.3-release
+
+      📖 Workspace guide: https://meshmonitor.org/features/workspace-layout
+
+
+      ## ⚠️ Before you upgrade
+
+
+      - **MeshCore Auto-Pathfinding is removed, and Meshtastic Auto Traceroute is switched off** on
+      every source (migration 262). Turning Auto Traceroute back on asks you to confirm its mesh
+      impact. See https://meshmonitor.org/blog/2026-12-07-auto-pathfinding-removed
+
+      - **Announce on Start** fires 30 s after each connect, with its 1 h guard, and never on a
+      settings save.
+
+      - **Distance delete** waits one full interval after a save or after you first turn it on.
+
+      - **Waypoint changes** share the device rate limit (10 per minute).
+
+      - **Public-instance mode** always hides operator node notes from anonymous viewers.
+
+      - **MQTT packet monitor** gateway selection is now per source, so it resets once.
+
+      - The upgrade runs 11 database migrations (258–268). Back up first.
+
+
+      ## ✨ Features
+
+
+      **Workspace layout (#6365)**
+
+      - Opt-in Workspace layout #6683
+
+      - Anonymous-viewer privacy and no-transmit follow-ups #6784
+
+      - Classic features that send on the mesh, and the public-view notice #6792
+
+      - Search node pickers in built-in automations #6808
+
+
+      **MQTT**
+
+      - Lookup-only MQTT bridge sources (#6800 phase 1) #6802
+
+      - Lookup-only donor ranking, key agreement, provenance (#6800 phase 2A) #6861
+
+      - Several brokers per lookup-only source, per-broker keys, dedupe (#6800 phase 2B) #6862
+
+      - Ingest MAP_REPORT_APP from MQTT sources #6801
+
+      - Overlap and loop warnings for MQTT sources and bridges #6708
+
+      - Dismissable overlap warnings and clearer multiple_downlinks text #6763
+
+
+      **Telemetry and settings**
+
+      - Configurable non-favorite telemetry retention #6830
+
+      - Favorite retention up to 3650 days and a custom graph date range #6836
+
+      - Reorder Unified Telemetry panels and sections, saved per user #6838
+
+      - Separate Node Details time window from the Map window #6791 (thanks @kgaries-hue)
+
+      - Dismissable Transmit Disabled banner #6851
+
+      - Remember recently used custom tapback emojis #6859
+
+
+      **MeshCore**
+
+      - Learn path segments passively from received relay paths #6770
+
+      - Path-hash collision detected / cleared automation triggers #6807
+
+      - Remove Auto-Pathfinding #6766 (and the interim restriction and warning work: #6750, #6762)
+
+      - Auto Welcome flood advert, and channel tick boxes by name #6742
+
+      - Automations section order matches Meshtastic #6703
+
+
+      **Automation**
+
+      - Force Auto-Pathfinding and Auto Traceroute off; confirm mesh impact on enable #6765
+
+      - Event-driven Auto Traceroute #6745
+
+      - Mesh-etiquette warning on the source Automation pages #6764
+
+      - Meshtastic channel ↔ LXMF forward templates and recipe #6783
+
+      - Auto Welcome byte counter and wider message field #6704
+
+
+      **Reticulum**
+
+      - Filter destinations by type and start LXMF conversations #6712
+
+      - Remove or delete conversations in Messages #6744
+
+      - Block a destination #6751
+
+      - Bridge upgraded to RNS 1.6.1 and LXMF 1.3.1 #6713
+
+
+      **Other**
+
+      - Announce Meshtastic Virtual Nodes over mDNS #6737
+
+      - Preview im3/im4/SPIP pictures in the composer, with E
+
+      …
   - version: v4.18.3-rc8
     name: v4.18.3-rc8
     datetime: '2026-12-16T17:58:40Z'
@@ -2294,97 +2430,6 @@ releases:
         -p 8080:3001 \
         -v meshmonitor-data:/data \
         ghcr.io/Yeraze/meshmonitor:4.18.1-rc4
-      ```
-
-
-      ### 🧪 Testing
-
-      ✅ All tests passed
-
-      ✅ TypeScript checks passed
-
-      ✅ Docker images built for linux/amd64, linux/arm64, linux/arm/v7
-
-
-      ### 📋 Changes
-
-      See commit history for detailed changes.
-  - version: v4.18.1-rc3
-    name: v4.18.1-rc3
-    datetime: '2026-11-20T00:48:17Z'
-    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.1-rc3
-    prerelease: true
-    notes: >-
-      # MeshMonitor v4.18.1-rc3
-
-
-      > ⚠️ **Pre-release.** This is a release candidate for testing. Don't run it in production
-      unless you're willing to report issues.
-
-
-      ## Summary
-
-
-      MQTT source cards now show an icon for the direction traffic flows: monitor only, uplink,
-      downlink, both ways, local only, or a node's client proxy. Hover the icon for a plain-language
-      explanation. The source unread badge can optionally count channel replies and tapbacks.
-      MeshMonitor now refuses to save an `mqtt_broker` source with a missing port, credentials or
-      gateway identity, because the broker would crash on start with that config. On SQLite, read
-      state is stored per user again, so one user reading a message no longer stops other users from
-      marking it read. The LXC `meshmonitor-update` script no longer leaves the app down when an
-      update fails, and its build now checks available memory.
-
-
-      ## Features
-
-      - MQTT source cards show a traffic-direction icon (#5794 Phase 2) #6510
-
-      - Unread indicator can count channel replies and tapbacks (#5254) #6504
-
-
-      ## Bug Fixes
-
-      - Refuse an `mqtt_broker` config the broker can't start with #6511
-
-      - SQLite read rows are per user, so one user's read no longer blocks others (#6505) #6508
-
-      - LXC: `meshmonitor-update` never leaves the app down; the build checks available memory #6503
-      (thanks @BeerMan81)
-
-
-      ## Documentation
-
-      - Add MeshRadio Online to the Site Gallery (#6506) #6507 #6509
-
-
-      ## Issues Resolved
-
-      - #6505 SQLite read_messages keyed by message_id alone: one user's read blocks every other
-      user's mark-read
-
-      - #5254 Unread indicator: optionally count channel replies and tapbacks
-
-      - #6506 Site Gallery Submission
-
-
-      **Full Changelog**: https://github.com/Yeraze/meshmonitor/compare/v4.18.1-rc2...v4.18.1-rc3
-
-
-      ## 🚀 MeshMonitor v4.18.1-rc3
-
-
-      ### 📦 Installation
-
-
-      **Docker (recommended):**
-
-      ```bash
-
-      docker run -d \
-        --name meshmonitor \
-        -p 8080:3001 \
-        -v meshmonitor-data:/data \
-        ghcr.io/Yeraze/meshmonitor:4.18.1-rc3
       ```
 
 
