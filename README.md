@@ -2,7 +2,8 @@
 
 An open catalog of the [MeshCore](https://meshcore.io) ecosystem — the regional and national **networks** people run, the LoRa **devices** that join them, the **firmwares** that power them, and the **vendors** who make the hardware. Each entry carries detailed specs, with a compatibility matrix and comparison tools across all collections.
 
-> ⚠️ **Work in progress.** This site is brand new and data is still being ingested, so entries may be incomplete or incorrect. We'd appreciate any corrections — please open an [issue](https://github.com/meshcore-cz/meshcore-index/issues) or [pull request](https://github.com/meshcore-cz/meshcore-index/pulls).
+> **MeshCore Ninja is looking for a new maintainer.**
+> I no longer have time to maintain it. If you’re interested in taking over the entire project, including the live services, please [open a GitHub issue](https://github.com/meshcore-ninja/meshcore-ninja/issues/new) and tag me (@burningtree).
 
 It's a static [SvelteKit](https://kit.svelte.dev) site built from human-readable YAML files under [`data/`](data/). The YAML is validated against JSON Schema and compiled into a single `data.json` that the app consumes.
 
