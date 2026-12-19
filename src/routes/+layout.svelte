@@ -274,6 +274,18 @@
     {/if}
   </header>
 
+  <aside class="w-full border-b border-warn/40 bg-warn/10" aria-label={m.home_handoff_title()}>
+    <div class="mx-auto flex w-full max-w-[1100px] items-start gap-3 px-[clamp(1rem,4vw,2rem)] py-3 text-sm text-ink">
+      <svg class="mt-0.5 h-5 w-5 shrink-0 text-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <p class="leading-relaxed">
+        <strong class="mr-1">{m.home_handoff_title()}</strong>
+        {@html m.home_handoff_body({ contact: `<a class="font-medium text-accent2 underline underline-offset-2" href="https://github.com/meshcore-ninja/meshcore-ninja/issues/new">${m.home_handoff_contact()}</a>` })}
+      </p>
+    </div>
+  </aside>
+
   <LocaleBanner />
 
   <CommandPalette bind:open={$searchOpen} />
