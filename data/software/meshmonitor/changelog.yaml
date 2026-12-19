@@ -1,7 +1,115 @@
 source: github
 repo: Yeraze/meshmonitor
-updatedAt: '2026-12-18T18:41:47.527Z'
+updatedAt: '2026-12-19T20:59:31.519Z'
 releases:
+  - version: v4.18.4-rc1
+    name: v4.18.4-rc1
+    datetime: '2026-12-19T17:24:29Z'
+    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.4-rc1
+    prerelease: true
+    notes: >-
+      # MeshMonitor v4.18.4-rc1
+
+
+      > [!WARNING]
+
+      > This is a **pre-release** for testing. Don't run it on a production instance you can't roll
+      back.
+
+
+      ## Summary
+
+
+      The main new feature: a MeshCore Virtual Node can replay the messages its app missed while it
+      was away. Turn it on per source with the new "Replay missed messages" switch, which is off by
+      default. MeshMonitor keeps a separate place marker for each connected device, so a phone, a
+      tablet and a desktop each catch up on their own. Replay goes over TCP only and sends nothing
+      over the radio. Admins can now raise the MeshCore device API cap with the
+      `RATE_LIMIT_MESHCORE_DEVICE` env var. MeshCore sources gain an Activity feed in the Workspace
+      layout. Fixes cover beacon preset messages that gave the wrong reason, mark-read on
+      PostgreSQL/MySQL, virtual waypoints hitting the device limiter, and several small UI issues.
+
+
+      ## Features
+
+      - MeshCore Virtual Node: replay missed messages to a reconnecting app, with a per-source
+      switch that is off by default (#6878)
+
+      - Configurable MeshCore device rate limit via `RATE_LIMIT_MESHCORE_DEVICE` (#6877)
+
+      - Workspace: Activity feed for MeshCore sources (#6875)
+
+
+      ## Bug Fixes
+
+      - Beacons: give the real reason a preset is illegal for a region (#6874)
+
+      - Messages: wait for the PostgreSQL/MySQL mark-read write (#6871)
+
+      - UI: emoji picker 8th column, Announce on Start copy, distance-delete hint, target picker
+      drafts (#6870)
+
+      - Server: virtual waypoints skip the device limiter, all-DMs mark-read per source, scanner
+      back-fill (#6869)
+
+
+      ## Tests
+
+      - Workspace: give the settings-search jump test room on a loaded runner (#6880)
+
+
+      ## Documentation
+
+      - Blog: list the 4.18.3 features that shipped in early RCs (#6867)
+
+
+      ## Issues Resolved
+
+      - #6868 MeshCore Virtual Node: replay missed messages when the app reconnects
+
+      - #6873 Beacon preset note says 'bandwidth exceeds span' when the real reason is the region
+      preset list
+
+
+      ## Upgrade Notes
+
+      No breaking changes. Replay is opt-in: enable it under the MeshCore source's Virtual Node
+      settings. A device's first connection replays nothing; replay starts from its next reconnect.
+
+
+      **Full Changelog**: https://github.com/Yeraze/meshmonitor/compare/v4.18.3...v4.18.4-rc1
+
+
+      ## 🚀 MeshMonitor v4.18.4-rc1
+
+
+      ### 📦 Installation
+
+
+      **Docker (recommended):**
+
+      ```bash
+
+      docker run -d \
+        --name meshmonitor \
+        -p 8080:3001 \
+        -v meshmonitor-data:/data \
+        ghcr.io/Yeraze/meshmonitor:4.18.4-rc1
+      ```
+
+
+      ### 🧪 Testing
+
+      ✅ All tests passed
+
+      ✅ TypeScript checks passed
+
+      ✅ Docker images built for linux/amd64, linux/arm64, linux/arm/v7
+
+
+      ### 📋 Changes
+
+      See commit history for detailed changes.
   - version: v4.18.3
     name: v4.18.3
     datetime: '2026-12-18T16:10:48Z'
@@ -2329,107 +2437,6 @@ releases:
         -p 8080:3001 \
         -v meshmonitor-data:/data \
         ghcr.io/Yeraze/meshmonitor:4.18.1-rc5
-      ```
-
-
-      ### 🧪 Testing
-
-      ✅ All tests passed
-
-      ✅ TypeScript checks passed
-
-      ✅ Docker images built for linux/amd64, linux/arm64, linux/arm/v7
-
-
-      ### 📋 Changes
-
-      See commit history for detailed changes.
-  - version: v4.18.1-rc4
-    name: v4.18.1-rc4
-    datetime: '2026-11-21T00:51:25Z'
-    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.1-rc4
-    prerelease: true
-    notes: >-
-      # MeshMonitor v4.18.1-rc4
-
-
-      > ⚠️ **Pre-release.** This is a release candidate for testing. Don't run it in production
-      unless you're ready to report problems.
-
-
-      This release candidate adds firmware tracking (#4943). Each source now has its own release
-      channel and custom URL. MeshCore sources may use stable or alpha only. A new admin-only
-      **Firmware Status** report under Analysis & Reports compares each radio's firmware with the
-      newest release, including MeshCore companion, repeater and room-server releases. MeshCore
-      repeaters and room servers get a guided **Start OTA mode** button in remote admin. It sends
-      `start ota` only after the typed-name confirmation, then explains the next steps for ESP32
-      (WiFi upload) or nRF52 (BLE DFU) boards. An MQTT bridge can now hold several topic rewrite
-      rules per direction. Muted conversations sort last and show grey names, and MeshCore room
-      servers use a door icon. MeshMonitor now picks up a MeshCore contact's new name after a rename
-      advert. Settings controls no longer hide behind the save bar.
-
-
-      ## Features
-
-      - feat(meshcore): guided 'start ota' for repeaters and room servers (#4943) #6529
-
-      - feat(firmware): read-only Firmware Status report with MeshCore release check (#4943) #6526
-
-      - feat(firmware): per-source release channel and custom URL (#4943) #6522
-
-      - feat(ui): muted conversations sort last and read grey (#6418) #6521
-
-      - feat(meshcore): door icon for the Room Server role (#6518) #6520
-
-      - feat(mqtt): several topic rewrite rules per direction on one bridge (#6516) #6517
-
-
-      ## Bug Fixes
-
-      - fix(meshcore): 'start ota' needs the danger confirmation #6528
-
-      - fix(ui): keep controls clear of the save bar; share stripTrailingSlashes #6519
-
-      - fix(meshcore): pick up a contact's new name after a rename advert (#6512) #6514
-
-
-      ## Issues Resolved
-
-      - #6518 MeshCore Room Server icon: door instead of house
-
-      - #6516 Support multiple topic rewrite rules per direction on a single MQTT bridge
-
-      - #6515 Question on mqtt_bridge: multiple topics in Upstream topics and Topic rewrites
-
-      - #6512 MeshCore: contact/room server name does not update after rename advert
-
-      - #6418 MeshCore Channels: sort muted channels last + grey out muted channel names
-
-
-      ## Upgrade notes
-
-      No breaking changes. Existing firmware channel settings still apply as the default for every
-      source until you pick a channel per source.
-
-
-      **Full Changelog**: https://github.com/Yeraze/meshmonitor/compare/v4.18.1-rc3...v4.18.1-rc4
-
-
-      ## 🚀 MeshMonitor v4.18.1-rc4
-
-
-      ### 📦 Installation
-
-
-      **Docker (recommended):**
-
-      ```bash
-
-      docker run -d \
-        --name meshmonitor \
-        -p 8080:3001 \
-        -v meshmonitor-data:/data \
-        ghcr.io/Yeraze/meshmonitor:4.18.1-rc4
       ```
 
 
