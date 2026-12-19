@@ -3,7 +3,7 @@
 An open catalog of the [MeshCore](https://meshcore.io) ecosystem — the regional and national **networks** people run, the LoRa **devices** that join them, the **firmwares** that power them, and the **vendors** who make the hardware. Each entry carries detailed specs, with a compatibility matrix and comparison tools across all collections.
 
 > **MeshCore Ninja is looking for a new maintainer.**
-> The catalog is winding down and is no longer being updated. I’m offering the whole project, including the `meshcore.ninja` domain, at no charge to someone who wants to keep it going. If you’re interested, [comment on the handoff issue](https://github.com/meshcore-ninja/meshcore-ninja/issues/27) and tag @burningtree.
+> The catalog is winding down and is no longer being updated. I’m offering the main catalog and the `meshcore.ninja` domain at no charge to someone who will keep the catalog online. The other services are optional. If you’re interested, [comment on the handoff issue](https://github.com/meshcore-ninja/meshcore-ninja/issues/27) and tag @burningtree.
 
 It's a static [SvelteKit](https://kit.svelte.dev) site built from human-readable YAML files under [`data/`](data/). The YAML is validated against JSON Schema and compiled into a single `data.json` that the app consumes.
 
