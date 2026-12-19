@@ -34,7 +34,7 @@
   "home_search_placeholder": "Hledat sítě, software, zařízení, firmwary…",
   "home_handoff_title": "MeshCore Ninja končí.",
   "home_handoff_body": "Katalog už neaktualizujeme. Pokud máte zájem převzít celý projekt včetně provozovaných služeb, {contact} a označte @burningtree.",
-  "home_handoff_contact": "založte issue na GitHubu",
+  "home_handoff_contact": "napište komentář do issue k předání",
   "home_tools": "Nástroje",
   "home_contributors": "Přispěvatelé",
   "home_contributors_note": "{count}, kteří vytvořili tento katalog",

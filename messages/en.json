@@ -34,7 +34,7 @@
   "home_search_placeholder": "Search networks, software, devices, firmwares…",
   "home_handoff_title": "MeshCore Ninja is winding down.",
   "home_handoff_body": "The catalog is no longer being updated. If you’re interested in taking over the whole project, including the live services, {contact} and tag @burningtree.",
-  "home_handoff_contact": "open a GitHub issue",
+  "home_handoff_contact": "comment on the handoff issue",
   "home_tools": "Tools",
   "home_contributors": "Contributors",
   "home_contributors_note": "{count} who built this catalog",

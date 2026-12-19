@@ -34,7 +34,7 @@
   "home_search_placeholder": "Pesquisar redes, software, dispositivos, firmwares…",
   "home_handoff_title": "O MeshCore Ninja está a encerrar.",
   "home_handoff_body": "O catálogo já não é atualizado. Se quiser assumir o projeto inteiro, incluindo os serviços em funcionamento, {contact} e identifique @burningtree.",
-  "home_handoff_contact": "abra uma issue no GitHub",
+  "home_handoff_contact": "comente na issue sobre a transferência",
   "home_tools": "Ferramentas",
   "home_contributors": "Contribuidores",
   "home_contributors_note": "{count} que construíram este catálogo",
