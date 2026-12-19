@@ -709,7 +709,13 @@ export async function buildData(root = defaultRoot) {
   if (existsSync(contributorsPath)) {
     try {
       const contributorsFile = JSON.parse(readFileSync(contributorsPath, 'utf8'));
-      contributors = contributorsFile.contributors ?? [];
+      // The refresh job can publish metadata before mirrored avatars are committed.
+      // Let the homepage use the upstream avatar when a local mirror is missing.
+      contributors = (contributorsFile.contributors ?? []).map((contributor) =>
+        contributor.avatar && !existsSync(join(root, 'static', contributor.avatar))
+          ? { ...contributor, avatar: undefined }
+          : contributor
+      );
       repoGithubStars = contributorsFile.githubStars ?? null;
     } catch {
       contributors = [];
