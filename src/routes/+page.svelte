@@ -13,7 +13,7 @@
   import { HOME_TOOL_IDS, TOOLS, toolHomeLabel } from '$lib/tools.js';
   let { data } = $props();
 
-  // The intro sentence and the "work in progress" note embed links, so we pass
+  // The intro sentence and the maintainer handoff note embed links, so we pass
   // pre-built anchor HTML into the message placeholders and render with {@html}.
   // Message text is authored by us (trusted); only our own markup is injected.
   const link = (url, label, external = false) =>
@@ -24,9 +24,8 @@
     firmwares: link(href('/firmwares/'), m.home_intro_firmwares()),
     software: link(href('/software/'), m.home_intro_software())
   });
-  let wipLinks = $derived({
-    issue: link(`${REPO_URL}/issues`, m.home_wip_issue(), true),
-    pull_request: link(`${REPO_URL}/pulls`, m.home_wip_pull_request(), true)
+  let handoffLinks = $derived({
+    contact: link('https://github.com/meshcore-ninja/meshcore-ninja/issues/new', m.home_handoff_contact(), true)
   });
 
   let homeJsonLd = $derived({
@@ -87,6 +86,16 @@
   </Button>
 </section>
 
+<div class="mb-8 flex items-start gap-3 rounded-xl border border-warn/40 bg-warn/10 p-4">
+  <svg class="mt-0.5 h-5 w-5 shrink-0 text-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  <div class="text-[0.9rem]">
+    <p class="font-semibold text-ink">{m.home_handoff_title()}</p>
+    <p class="mt-1 text-dim">{@html m.home_handoff_body(handoffLinks)}</p>
+  </div>
+</div>
+
 <section class="mb-8 grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(230px,1fr))]">
   {#each sections as s}
     <Card href={href(s.href)} class="flex flex-col gap-2 p-5">
@@ -99,16 +108,6 @@
     </Card>
   {/each}
 </section>
-
-<div class="mb-10 flex items-start gap-3 rounded-xl border border-warn/40 bg-warn/10 p-4">
-  <svg class="mt-0.5 h-5 w-5 shrink-0 text-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-    <path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke-linecap="round" stroke-linejoin="round" />
-  </svg>
-  <div class="text-[0.9rem]">
-    <p class="font-semibold text-ink">{m.home_wip_title()}</p>
-    <p class="mt-1 text-dim">{@html m.home_wip_body(wipLinks)}</p>
-  </div>
-</div>
 
 <section>
   <h2 class="mb-3 text-[1.1rem] font-semibold">{m.home_tools()}</h2>
