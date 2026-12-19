@@ -281,7 +281,7 @@
       </svg>
       <p class="leading-relaxed">
         <strong class="mr-1">{m.home_handoff_title()}</strong>
-        {@html m.home_handoff_body({ contact: `<a class="font-medium text-accent2 underline underline-offset-2" href="https://github.com/meshcore-ninja/meshcore-ninja/issues/new">${m.home_handoff_contact()}</a>` })}
+        {@html m.home_handoff_body({ contact: `<a class="font-medium text-accent2 underline underline-offset-2" href="https://github.com/meshcore-ninja/meshcore-ninja/issues/27">${m.home_handoff_contact()}</a>` })}
       </p>
     </div>
   </aside>
