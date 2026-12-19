@@ -34,7 +34,7 @@
   "home_search_placeholder": "Шукати мережі, програми, пристрої, прошивки…",
   "home_handoff_title": "MeshCore Ninja згортає роботу.",
   "home_handoff_body": "Каталог більше не оновлюється. Якщо хочете взяти на себе весь проєкт разом із сервісами, що зараз працюють, {contact} і згадайте @burningtree.",
-  "home_handoff_contact": "створіть issue на GitHub",
+  "home_handoff_contact": "залиште коментар у темі про передачу проєкту",
   "home_tools": "Інструменти",
   "home_contributors": "Учасники",
   "home_contributors_note": "{count}, які створили цей каталог",

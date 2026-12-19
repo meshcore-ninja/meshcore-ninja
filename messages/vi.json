@@ -34,7 +34,7 @@
   "home_search_placeholder": "Tìm mạng, phần mềm, thiết bị, firmware…",
   "home_handoff_title": "MeshCore Ninja đang dần ngừng hoạt động.",
   "home_handoff_body": "Danh mục không còn được cập nhật. Nếu bạn muốn tiếp quản toàn bộ dự án, kể cả các dịch vụ đang chạy, hãy {contact} và gắn thẻ @burningtree.",
-  "home_handoff_contact": "tạo một issue trên GitHub",
+  "home_handoff_contact": "bình luận trong issue bàn giao",
   "home_tools": "Công cụ",
   "home_contributors": "Người đóng góp",
   "home_contributors_note": "{count} đã xây dựng danh mục này",

@@ -29,7 +29,7 @@
   "home_search_placeholder": "Iskati sěti, softver, ustrojstva, firmvery…",
   "home_handoff_title": "MeshCore Ninja postupno zakončuje rabotu.",
   "home_handoff_body": "Katalog se uže ne obnovja. Ako hočete prevzeti cěly projekt, vključno s aktivnymi službami, {contact} i označite @burningtree.",
-  "home_handoff_contact": "otvorite problem na GitHubu",
+  "home_handoff_contact": "ostavite komentar v problemu o predavanju",
   "home_tools": "Oruđa",
   "home_contributors": "Prinositelji",
   "home_contributors_note": "{count}, ktori izgradili tut katalog",
