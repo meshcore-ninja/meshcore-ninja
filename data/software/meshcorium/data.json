@@ -8,12 +8,12 @@
     "githubContributors": 2,
     "releaseDownloads": 20,
     "latestReleaseDownloads": 12,
-    "lastChecked": "2026-12-20"
+    "lastChecked": "2026-12-21"
   },
   "verification": {
     "sourceAvailable": true,
     "releasesAvailable": true,
     "ciBuilds": false,
-    "lastChecked": "2026-12-20"
+    "lastChecked": "2026-12-21"
   }
 }
