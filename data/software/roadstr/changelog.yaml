@@ -1,7 +1,24 @@
 source: github
 repo: jooray/roadstr
-updatedAt: '2026-11-21T20:24:36.432Z'
+updatedAt: '2026-12-21T04:37:07.873Z'
 releases:
+  - version: v0.7.0
+    name: Roadbeacon 0.7.0
+    datetime: '2026-12-21T00:58:01Z'
+    url: https://github.com/jooray/roadbeacon/releases/tag/v0.7.0
+    prerelease: false
+    notes: >-
+      - A short note now and then asks whether you want to support Roadbeacon, which is free and
+      open source; supporting it comes with an e-book. It appears only on Roadbeacon's own main
+      screen, right after you report an event or vote on one, and never while your phone is moving.
+      It shows at most three times, and "Don't ask again" ends it for good. The app makes no network
+      request for this: "Support" opens the checkout page in your browser.
+
+      - "Support the project" is always in the main menu.
+
+
+      APK signing certificate SHA-256:
+      `79750fb49349ec3729be5a3e825507a15e47c6d987e854ae91d5d50a20b3a24d`
   - version: v0.6.0
     name: Roadbeacon 0.6.0
     datetime: '2026-11-21T15:17:44Z'
