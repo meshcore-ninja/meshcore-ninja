@@ -1,7 +1,24 @@
 source: github
 repo: laserir/MCLite
-updatedAt: '2026-12-04T18:48:15.270Z'
+updatedAt: '2026-12-22T13:40:09.545Z'
 releases:
+  - version: v0.4.7
+    name: v0.4.7 — larger T-Watch keys, themed keyboards, WiFi fix
+    datetime: '2026-12-22T11:33:49Z'
+    url: https://github.com/laserir/MCLite/releases/tag/v0.4.7
+    prerelease: false
+    notes: >-
+      ## What's Changed
+
+      * wifi: point to the network list when the switch has nothing saved (#66) by @laserir in
+      https://github.com/laserir/MCLite/pull/67
+
+      * twatch: larger chat keys, full-screen typing, themed keyboards (#65) by @laserir in
+      https://github.com/laserir/MCLite/pull/68
+
+
+
+      **Full Changelog**: https://github.com/laserir/MCLite/compare/v0.4.6...v0.4.7
   - version: v0.4.6
     name: v0.4.6 — Cyrillic text, more SD cards, companion fixes
     datetime: '2026-12-04T17:14:53Z'
@@ -665,100 +682,3 @@ releases:
     url: https://github.com/laserir/MCLite/releases/tag/v0.2.0
     prerelease: false
     notes: '**Full Changelog**: https://github.com/laserir/MCLite/compare/v0.1.8...v0.2.0'
-  - version: v0.1.8
-    name: v0.1.8 — Heard Adverts
-    datetime: '2026-05-05T12:01:26Z'
-    url: https://github.com/laserir/MCLite/releases/tag/v0.1.8
-    prerelease: false
-    notes: >-
-      ## Highlights
-
-
-      **Heard Adverts** — every advert MeshCore decodes goes into a 64-entry LRU buffer (RAM,
-      evaporates on reboot). New screen reachable from the admin menu lists them with type icons,
-      last-heard age, alias-when-known, and a queued badge for entries you've saved this session.
-      Detail modal shows fingerprint-style pubkey + per-hop path direction.
-
-
-      - **Live updates** while the screen is visible: 1 Hz rate-limited rebuild, focus preserved by
-      pubkey, skipped while a modal is open.
-
-      - **Save discovered chat contacts** — Save button on the detail modal appends a
-      `from_discovery: true` entry to `config.json` with conservative defaults (all permissions off,
-      no SOS in/out). Activates on next boot via the existing ContactStore + MCLiteMesh registration
-      path. CHAT-only — repeaters/rooms/sensors stay infrastructure. After save: `[Reboot now, OK]`
-      confirmation.
-
-      - **Manual advert** button in the header — sends a local advert immediately and re-anchors the
-      periodic 9-min schedule. Toast confirms.
-
-      - **Clear button** wipes the in-memory buffer.
-
-
-      ## Config persistence hardening
-
-
-      - `ConfigManager::save()` now uses **atomic writes**: stage to `.tmp`, retain previous file as
-      `.bak` during the rename, drop `.bak` on successful completion. Steady state is just
-      `config.json`.
-
-      - **Boot fallback** to `config.json.bak` if the live file is missing or corrupt (mid-save
-      power loss). Successful recovery promotes the loaded content back to main and removes `.bak`.
-
-      - Required because `config.json` holds the device identity keys — a torn truncate-write would
-      brick the unit.
-
-
-      ## Other changes
-
-
-      - **Boot screen** — MCLite mark glyph above the title, drawn programmatically (no raster
-      asset).
-
-      - **Default `dim_brightness` 20 → 0** — auto-dim now goes fully dark, prevents long-term
-      burn-in on the always-on status bar.
-
-      - **Long-standing log fix**: `[MCLiteMesh] Discovered contact` was printing the raw packed
-      `path_len` byte (low 6 bits = hops, upper 2 = hash size). Values like `70` actually meant 6
-      hops with 2-byte hashes. Now masked correctly.
-
-      - **Config tool**: amber 'Added via device — review me' badge on `from_discovery` contacts,
-      with an inline ✕ to mark reviewed. Round-trip preserves the flag on both load paths and the
-      export builder.
-
-      - **i18n**: 19 new keys covering type names, field labels, hops format,
-      save/reboot/queue/error states, advert-sent toast — across en/de/fr/it and the embedded
-      LANG_FILES.
-
-
-      ## Tests
-
-
-      - 185 native test cases (was 172). New coverage in `test_heard_advert_cache` (14) and
-      `test_config` (atomic writes, `.bak` fallback, recovery cleanup, `from_discovery` round-trip,
-      append-discovered-contact success/duplicate/cap).
-
-
-      ## Compatibility
-
-
-      - Backward-compatible config: missing `from_discovery` parses as `false`. Old firmware ignores
-      the field.
-
-      - ConfigManager now writes through the atomic path even for the existing offgrid-toggle save —
-      no caller change needed.
-
-      - To force first-boot regen, delete **both** `config.json` and `config.json.bak`.
-
-
-      ## Install
-
-
-      - **Web flasher:**
-      [laserir.github.io/MCLite/tools/web-flasher](https://laserir.github.io/MCLite/tools/web-flasher/)
-      — pick v0.1.8
-
-      - **Manual:** \`esptool.py write_flash 0x0 mclite-v0.1.8.bin\`
-
-
-      🤖 Generated with [Claude Code](https://claude.com/claude-code)
