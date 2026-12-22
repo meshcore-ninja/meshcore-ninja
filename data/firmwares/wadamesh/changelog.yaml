@@ -1,7 +1,105 @@
 source: github
 repo: ALLFATHER-BV/wadamesh
-updatedAt: '2026-12-15T04:39:13.987Z'
+updatedAt: '2026-12-22T20:16:31.082Z'
 releases:
+  - version: beta_114
+    name: wadamesh beta_114
+    datetime: '2026-12-22T17:45:33Z'
+    url: https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_114
+    prerelease: true
+    notes: >-
+      Test build, on top of beta_112, which is also the **stable** build.
+
+
+      Flash it at **[wadamesh.com](https://wadamesh.com/#install)** (switch the toggle to Beta), or
+      update on the device if you have "Get test builds (beta)" turned on.
+
+
+      Community work in this one: **@PaulTimmins** tracked down the SD cards that lost contacts and
+      wrote the fix, **@oumike** sent Store categories, Set path, Lock at startup, internet radio
+      and music on the Wio Tracker L2, **@Ender436** made a switched-off T-Deck Max draw a seventh
+      of what it did, **@feraudet** added the Discovered filter, and **@Wey2shop**, **@thepacket**,
+      **@hamm-spec** and **@JackCortines** sent eleven new and updated apps.
+
+
+      ### Fixes
+
+
+      - **SD cards that lost contacts.** On cards that cannot read several sectors at once, every
+      file of 1 KB or more read back empty: a restore said the backup was corrupt, the contact list
+      came up empty and a later save wrote it over with only the nodes heard since. Such a card is
+      now read one sector at a time, and a contact list that could not be read in full is not saved
+      over until a restart reads it. Found and fixed by @PaulTimmins (#822).
+
+      - **Repeater admin:** the clock card shows both clocks in your own time zone, as the status
+      bar does (#1002 by @oumike, reported by @Buko84 in #999 and by martin_hb3ydm).
+
+      - **T-Deck Max:** power off also switches off the radio, GPS, speaker, e-paper and keyboard
+      light, about 6 mA instead of 40 (#1016 by @Ender436).
+
+
+      ### New
+
+
+      - **Set path:** route a contact through repeaters you pick, written as their hashes
+      (`a1,3f,7c`), next to Reset path in the contact's options and in the chat's settings (#1003 by
+      @oumike, asked for by @Wolfgang52 in #1000 and @dreimal8 in #170).
+
+      - **Store categories:** Mesh, Network, Radio, Outdoor, Comms, Utilities and Games, each with
+      its own subjects, picked with the button next to search. The website's app list follows the
+      same groups (#1009 by @oumike, categories by @hamm-spec in #1006 and #977).
+
+      - **Lock at startup** in Settings > Lock screen, so a reset pressed in a pocket does not leave
+      the device open (#1012 by @oumike, asked for by @Jamesp141 in #1010).
+
+      - **Discovered:** a filter shows only repeaters, rooms, peers or sensors (#998 by @feraudet,
+      #59).
+
+      - **Heltec V4.3 and V4-R8: Automatic high-gain receiver.** Every few minutes it reads the
+      noise floor with the FEM's amplifier on and off, and keeps the amplifier on only where the
+      floor rises less than its gain, which is where it adds gain to signals instead of to outside
+      noise. Settings > Radio & Mesh shows what it measured (asked for by jedrasiu).
+
+      - **Screen flash** in Settings > Display > New messages: the screen flashes once, twice or
+      three times when a message arrives, in a colour, speed and brightness of your choice, also on
+      a dark or locked screen. For a device kept silent (asked for by oversight8488).
+
+      - **Map options > Traffic animations** turns the map pulses off (asked for by marshalserna).
+
+      - **ThinkNode M9:** in map pan mode I or + zooms in and O or - zooms out (reported by
+      leetnightshade).
+
+      - **Wio Tracker L2:** plays music and sounds from apps through its speaker (#1015 by @oumike,
+      #1014).
+
+
+      ### Apps
+
+
+      - **Music 1.1 plays internet radio** over Wi-Fi: four stations to start with, your own http://
+      addresses, and the song title as it plays. On the T-Deck, T-Deck Max, T-LoRa Pagers, T-Display
+      P4 and Wio Tracker L2 (#1013 by @oumike, #823).
+
+      - **Calendar, Shared Calendar, Period tracker, Maidenhead Map, Mesh Turf and Mesh Pet** are
+      new (#1007 by @Wey2shop).
+
+      - **SNR Dist, RF Scatter and SNR Histo** are new: SNR against distance, SNR against RSSI, and
+      how often each SNR occurs (#1001 by @thepacket).
+
+      - **Editor+** is new: a text editor with search and Lua colouring (#1011 by @hamm-spec).
+
+      - **Pong** is new (#1005 by @JackCortines).
+
+      - **Calc+ 1.2** adds variables and stored formulas, and keeps the D-pad control of 1.1 (#1008
+      by @hamm-spec).
+
+
+      ### For app makers
+
+
+      - `wada.audio.play()` takes http:// MP3 streams, from Icecast and Shoutcast and
+
+      …
   - version: beta_113
     name: wadamesh beta_113
     datetime: '2026-12-14T18:20:53Z'
@@ -1530,105 +1628,5 @@ releases:
 
       Checked on a LilyGo T-Deck (MeshCore 1.18: app sync, the app's Command Line, sending and
       receiving), and the Music app on a T-Display P4. Every other 
-
-      …
-  - version: beta_94
-    name: wadamesh beta_94
-    datetime: '2026-10-14T09:09:39Z'
-    url: https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_94
-    prerelease: true
-    notes: >-
-      Test build, on top of beta_93. Stable stays **beta_85**.
-
-
-      Flash it at **[flasher.wadamesh.com](https://flasher.wadamesh.com)** (switch the toggle to
-      Beta), or update on the device if you have "Get test builds (beta)" turned on.
-
-
-      ## ThinkNode M9
-
-
-      - **Newer M9s work** (#662 by @Bfindlay, reported in #644 by @thejiraguy and on Discord). On
-      the Meshtastic edition the keyboard controller answers at a different address, so on beta_93
-      and earlier no key did anything and the first setup screen could not be passed. Both addresses
-      are found now.
-
-      - **Their GPS gets a fix** (#661 and #663 by @Thatindianbruh, measured on two units): the GPS
-      on those units is switched on the other way round, and the firmware now picks it from the
-      keyboard's address.
-
-      - **Keys no longer type twice** (#625) and the **chat header fits its text** (#627), both in
-      @oumike's #628.
-
-
-      ## New
-
-
-      - **Record your route.** Map options > Record track saves where you go as a GPX file on the SD
-      card (/meshcomod/tracks), the standard format other mapping software opens, with elevation and
-      time. It keeps recording with the screen off, the map shows the route as a red line, and the
-      corner shows the distance and climb while it records.
-
-      - **The Reader is a library.** Big text and markdown files on the SD card page through, 16 KB
-      at a time, and Files opens web pages and long texts on the card in the Reader. A new desktop
-      tool, `scripts/sdpack.py`, turns EPUB books and text files into pages on the card with a
-      library home page.
-
-      - **A failed SD card no longer costs your node its key.** The device keeps a copy of the key
-      in its own memory. A device that keeps its data on the card and starts without it says so and
-      offers to try the card again, instead of opening first-time setup.
-
-      - **Hashtags are links** (#580 by @TerryTel93): tap #mesh, or select the message with keys, to
-      open that channel or join it. The message menu gains Map, Web and Channel entries for the
-      coordinates, web addresses and hashtags in a message.
-
-      - **New board: Elecrow CrowPanel Advance 5.0** (#655 by @oumike, #651).
-
-      - **Map options > Favorites only** shows just your favourite contacts on the map, link lines
-      included.
-
-      - **Temperature in Fahrenheit** (Settings > Display). What is stored and sent stays in °C.
-
-      - **Contacts show their chat icon**, the one you picked or the first emoji in the name (#649
-      by @oumike, asked for in #646 by @Jess-39).
-
-      - **T-Deck Pro and Max text sizes**: Normal, Large and Huge, as on the T-Deck (#645 by
-      @oumike, asked for in #639 by @Jess-39).
-
-      - **Pick your advert position on the map** (#635 by @Confituurke).
-
-      - **T-LoRa Pager:** hold Fn and press Enter to paste the clipboard (#624 by @jcyrio).
-
-      - **Web app:** Reply on a channel message (#650 by @oumike, asked for in #642 by @Danie10).
-
-      - **New in the Store: MECP**, for emergency messages in the Mesh Emergency Communication
-      Protocol. Pick a severity and the codes, add the number of people and your position, and post
-      it to a channel; MECP messages you receive are shown in plain words. MECP and its code table
-      are by xiang-dev-1.
-
-      - **For app makers:** a Store app can ship its own files, such as sounds, by listing them in
-      its manifest ([SDK guide](https://wadamesh.com/sdk.html#format)). That is also the way to play
-      sounds on the T-Display P4.
-
-
-      ## Fixes
-
-
-      - **Radar widget:** a tap opens the radar screensaver until you touch the screen, instead of
-      flickering it. It also fits a two-cell space, and a full Home tells you how to make room.
-
-      - **Advert widget** readable again, laid out like the app tiles (#637, reported by
-      @Flyflinger).
-
-      - **Radio widget:** no more line through its text.
-
-      - **Chat icons:** a text symbol (a star, a heart) shows as the icon (#647, reported by
-      @Jess-39).
-
-      - **Day mode:** unread badge numbers are readable (#658 by @oumike). **Keyboard:** control
-      keys have readable labels (#656 by @oumike).
-
-      - **T-Display P4 Bluetooth** can be switched on again when it was off at start-up (#612).
-      Since beta_88 that failed every time, with a "not enough 
 
       …
