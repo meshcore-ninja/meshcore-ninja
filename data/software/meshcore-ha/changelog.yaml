@@ -1,7 +1,54 @@
 source: github
 repo: meshcore-dev/meshcore-ha
-updatedAt: '2026-12-13T15:41:38.375Z'
+updatedAt: '2026-12-23T08:40:50.899Z'
 releases:
+  - version: v3.0.8
+    name: v3.0.8
+    datetime: '2026-12-23T07:10:56Z'
+    url: https://github.com/meshcore-dev/meshcore-ha/releases/tag/v3.0.8
+    prerelease: false
+    notes: >-
+      ## Fixes
+
+
+      - **Contacts saved on your radio keep their entities when their discovered record is
+      removed.** `remove_discovered_contact`, list eviction and the cleanups now check the radio's
+      own contact list first. A contact you added and later removed from the radio no longer stays
+      in the discovered list for good, and `remove_discovered_contact` also removes the node's
+      telemetry sensors and GPS tracker unless you track that node. Thanks @mwolter805. (#448)
+
+      - **A node heard again after a cleanup gets its contact sensor back** without a reload. Thanks
+      @mwolter805. (#447)
+
+      - **Removing a neighbor's sensors also clears their long-term statistics**, so they no longer
+      show up as orphaned statistics. Thanks @mwolter805. (#446)
+
+      - **The repeater "Full Events" sensor is now "Error Flags".** The value has been a set of
+      error flags since MeshCore firmware 1.6.1 (1 = no free packet buffer, 2 = channel busy
+      timeout, 4 = receive restart timeout), so it is no longer recorded as a running total. The
+      entity ID stays the same. Thanks @bycorekci and @kohkohwastaken. (#445, #440)
+
+      - **Deleting an entry no longer leaves a traffic file behind**, and switching the traffic
+      policy no longer overwrites the saved Governed budget. Thanks @mwolter805. (#450)
+
+
+      ## Behavior changes
+
+
+      - **`remove_discovered_contact` now fails with an error when it can't remove a contact**: no
+      match, more than one match, or nothing selected. It used to log the problem and carry on. An
+      automation that hits this stops at that step unless you set `continue_on_error: true`. Thanks
+      @mwolter805. (#449)
+
+      - **`remove_discovered_contact`, `cleanup_unavailable_contacts` and
+      `clear_discovered_contacts` are now admin-only.** Dashboard buttons and scripts started by a
+      non-admin user are refused. Automations are not affected. Thanks @mwolter805. (#451)
+
+      - Turning off neighbor tracking for a repeater, or auto-removing a stale neighbor, now deletes
+      the long-term statistics of those neighbor sensors. (#446)
+
+
+      **Full changelog:** https://github.com/meshcore-dev/meshcore-ha/compare/v3.0.7...v3.0.8
   - version: v3.0.7
     name: v3.0.7
     datetime: '2026-12-13T03:27:59Z'
@@ -824,11 +871,3 @@ releases:
     url: https://github.com/meshcore-dev/meshcore-ha/releases/tag/v2.2.4
     prerelease: false
     notes: Fix issue with broken contact select options
-  - version: v2.2.3
-    name: v2.2.3
-    datetime: '2025-11-28T06:03:49Z'
-    url: https://github.com/meshcore-dev/meshcore-ha/releases/tag/v2.2.3
-    prerelease: false
-    notes: >-
-      Fixes minor issue with sensors reverting to discovered after being added to the connected
-      client.
