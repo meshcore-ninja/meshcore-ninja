@@ -1,7 +1,111 @@
 source: github
 repo: MarekZegare4/MeshCore-Solo
-updatedAt: '2026-12-19T11:39:03.253Z'
+updatedAt: '2026-12-23T17:04:39.485Z'
 releases:
+  - version: v2.5.2
+    name: Solo v2.5.2
+    datetime: '2026-12-23T17:03:00Z'
+    url: https://github.com/MarekZegare4/MeshCore-Solo/releases/tag/v2.5.2
+    prerelease: false
+    notes: >-
+      > [!NOTE]
+
+      > You can update straight from any Solo 2.x, no need to erase the device or install the
+      versions in between.
+
+
+      > [!WARNING]
+
+      > **Going back to an older version loses data.** 2.5.0 can't read the contacts any more, and
+      on the nRF52 boards (e.g. the L1) 2.4.1 and older erase contacts, channels and settings. If
+      you might go back, make a full backup in the configurator first.
+
+
+      **Fixes**
+
+      - **The device restarted every 30 s after an erase with the MeshCore flasher** (L1, L1 e-ink,
+      T-Echo, Watch13, Muzi Base): 2.5.0 and 2.5.1 got stuck on the empty filesystem the flasher's
+      erase leaves. If your device is in this state, install 2.5.2 over it; nothing else is needed.
+      (#85)
+
+      - **Random restarts on ESP32 boards** (L2, Heltec V4, Cardputer ADV): after a long job such as
+      a save, the radio could be reset without need, and that reset could hang the device.
+
+      - **Brightness and Flashlight now work** on the Heltec V3/V4, T1, GAT562 boards, ProMicro and
+      Cardputer ADV. Before, the setting did nothing there.
+
+      - **A deleted channel's messages showed up in the next channel put in its place** until a
+      restart.
+
+      - **A channel on Home keeps its own name**: only hashtag channels show `#`, the others get a
+      group icon.
+
+      - **L2: a long conversation scrolls as one list**, without the Older / Newer buttons, and the
+      scrollbar shows the place in the whole conversation.
+
+      - **L2: changing the brightness with the screen off** no longer lights up a black screen, and
+      a theme set from the configurator is applied at once, also with the screen off.
+
+      - **Cardputer ADV**: the battery level is read correctly, and sensors on the Grove port are
+      found.
+
+      - **Heltec V3 with a joystick**: GPS detection no longer takes over the joystick's left /
+      right pins.
+
+
+      **New**
+
+      - **L2: full backup to the SD card** (Settings > System > Backup), and back from it. It is the
+      configurator's own file, so a backup made in one opens in the other. With a password the file
+      is encrypted and also holds the identity key and the WiFi passwords. When restoring, you
+      choose which parts to put back. The 5 newest backups are kept.
+
+      - **Add a node you didn't add earlier**: nodes heard but not in your contacts (auto-add off,
+      too many hops, contacts full) are now listed in Nodes with their type and distance, and can be
+      added from there. The list is kept until a restart. A node's details also show how many hops
+      its last advert took.
+
+      - **Cardputer ADV**: sound through the built-in speaker, and its own keyboard handling: Enter
+      sends, the arrows move the cursor, and Alt + a letter types your language's letters (Settings
+      > Keyboard > Alt letters, twelve languages).
+
+      - **Heltec T1**: the function key is Back.
+
+      - **Watch13**: the vibration motor works.
+
+      - **Tools > Satellites** on the Cardputer ADV, T1, Heltec V3 (button build), V4, Tracker Pro
+      and ProMicro.
+
+      - **What each board supports** is now listed in the
+      [docs](https://github.com/MarekZegare4/MeshCore-Solo/blob/main/docs/solo/hardware.md).
+
+
+      **Notes**
+
+      - No settings are reset. On the Cardputer ADV and T1 the screen is dimmer than before:
+      Brightness now works there, and its default is the middle level.
+
+      - Tested on hardware: Wio Tracker L1 (OLED) and L2. The changes for the other boards weren't
+      tested on hardware by me; they are listed below.
+
+      - L2 updates over WiFi from Settings > Firmware update once this release is published.
+
+
+      ## Untested on hardware
+
+
+      Changed since v2.5.1 for these boards; worth a check on the device before relying on it:
+
+
+      - **GAT562 Mesh Tracker Pro** (never tried: display, input.joystick, input.sos, gps, sensors,
+      battery, wireless, power)
+        - 79323c56 feat(solo): Tools > Satellites on the ADV, T1, V4, Tracker Pro and ProMicro
+      - **GAT562 Mesh Watch13** (never tried: display, input.main, input.back, vibration, battery,
+      storage.flash, wireless)
+        - a425233c fix(watch13): the vibration motor on; no GPS flags for a watch without one
+      - **Heltec Mesh Node T1** (in use by others; only these changes are untried)
+        - 3255820d fix(ui): Brightness works on the SS
+      …
   - version: v2.5.1
     name: Solo v2.5.1
     datetime: '2026-12-19T08:39:35Z'
@@ -388,9 +492,3 @@ releases:
     url: https://github.com/MarekZegare4/MeshCore-Solo/releases/tag/v1.24
     prerelease: false
     notes: "## MeshCore Solo Companion Firmware v1.24\r\n\r\n### What's new\r\n\r\n- **Auto-Reply Bot is renamed to Remote Bot.** It's grown beyond auto-replies into remote device control (Actions, below), so the Tools screen entry and docs now say \"Remote Bot\" — same screen, same settings, nothing to reconfigure.\r\n- **Remote Bot gains Actions: `!buzz`, `!gps`, `!advert`.** A new **Actions** toggle (per target — Direct/Channel/Room, nested under each target's existing **Commands** toggle) enables three commands that change the device's own behaviour instead of just reporting on it: `!buzz [seconds]` sounds the buzzer as a find-me signal (default 5s, capped at 30s, sounds even if the buzzer is muted), `!gps on`/`!gps off` toggles GPS, and `!advert` sends an immediate advert (0 hop). Off by default; combines with the existing query commands in one message the same way (`!batt !gps on` → `4.10V | GPS: on`).\r\n- **`!gps fix [seconds]` — single-shot GPS location, no need to leave GPS running.** Turns GPS on (if it wasn't already), waits for a stabilised fix (HDOP ≤ 2.0 — falls back to ≥8 satellites on GPS hardware that doesn't report HDOP — then averages for 10s), sends the position, and restores GPS to whatever state it was in before — up to a 90s timeout by default (override with an optional argument, clamped to 15-300s, for a poor sky view where 90s isn't always enough), after which it reports a partial fix (if it got at least some samples) or failure. Replies in two parts: an immediate \"acquiring fix...\" ack, then the actual position as a follow-up message once ready. Only one fix request can be in flight at a time (a second one gets \"fix already pending\"); same Actions toggle as `!buzz`/`!gps`/`!advert`.\r\n- **Bot Trigger fields accept multiple phrases.** Pack several trigger words into one Trigger field, comma-separated (`hi,hello there,yo`) — matching any one of them fires the reply, same as before for a single phrase.\r\n- **Remote Bot Actions gain `!gpio1`..`!gpio4`** (Wio Tracker L1 only — 4 otherwise-unused pins). Each pin is independently set to Off/Input/Output (GPIO1/GPIO2 also offer Analog) from a new **Tools › GPIO** screen; `!gpio1 on`/`!gpio1 off` drives an Output pin remotely, a bare `!gpio1` reports the current mode and reading (including a millivolt value in Analog mode). Gated by the same per-target Actions toggle as `!buzz`/`!gps`/`!advert`.\r\n- **GAT562 30S solo builds now use the same OLED font as the Wio Tracker L1.** The misc-fixed 6x9 font (full Latin, Greek and Cyrillic) had only ever reached the SH1106 and e-ink drivers, so on this board every keyboard alphabet beyond ASCII, and every accented contact name, was still being transliterated (`Łódź` → `Lodz`) or drawn as a filled block. Solo builds only — the font costs ~14 KB of flash and the repeater/companion builds have no keyboard to type those alphabets on; they keep the built-in font and are byte-for-byte unchanged.\r\n\r\n _Work in progress territory_ \r\n- **Optional CardKB support (Wio Tracker L1, Grove I2C) — full keyboard-only navigation.** Plug an M5Stack CardKB into the Grove connector and it's auto-detected at boot — no setting to flip. Typing goes straight into the message/name field instead of navigating the on-screen keyboard grid, always as plain Latin text regardless of the Settings › Keyboard language/type — arrows and Esc work as expected everywhere else too (including inside the placeholder and accent popups). Enter acts like the physical centre button (advances the on-screen grid selection) rather than submitting, so **Fn+Enter** sends the message/confirms the field from anywhere, and **Fn+`<letter>`** opens that letter's accent popup directly (no arrow-hunting needed — handy for Polish/Czech/etc. diacritics — and works no matter what language/keyboard type is configured, since CardKB always types Latin either way). **Tab** is the Hold-Enter equivalent everywhere, including message reply/navigate and the Bot/Admin/Repeater menus — same single shortcut whether or \n…"
-  - version: v1.23.1
-    name: Solo v1.23.1
-    datetime: '2026-07-24T19:41:29Z'
-    url: https://github.com/MarekZegare4/MeshCore-Solo/releases/tag/v1.23.1
-    prerelease: false
-    notes: "## MeshCore Solo Companion Firmware v1.23.1\r\n\r\n### Fixes\r\n\r\n- **Tools › Admin login could get stuck on \"Logging in...\" forever** if the remote node never sent back a reply — most commonly after its admin/room password was changed, since the on-device UI auto-retries the old saved password with no timeout to fall back on. It now gives up after the same estimated-timeout window the rest of Admin's commands use, forgets the stale saved password, and returns you to the picker to try again with the new one.\r\n- **Changing a remote's admin password from Tools › Admin › System didn't update this device's own saved copy** — the very next login attempt to that node retried the password you'd just replaced, hitting the \"stuck on Logging in…\" case above. The confirmation the remote echoes back is now saved as the new on-device password to match.\r\n- **A slow-to-arrive Admin login reply, after you'd already given up on it (Cancel or the new timeout above), could get delivered to whatever screen you'd since moved to and silently overwrite your saved password for that node with unrelated data.** Giving up on a login now also stops tracking it mesh-side, so a late reply is simply dropped instead of misrouted.\r\n- **Opening Admin on a second, password-less node while an earlier room/repeater login elsewhere was still in flight could wrongly show you as logged in as admin on the new node** — a reply meant for the earlier login was accepted as this node's own since both merely looked like \"a login is pending,\" without checking it actually named this node. Now checked."
