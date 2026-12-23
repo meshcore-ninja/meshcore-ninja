@@ -1,7 +1,130 @@
 source: github
 repo: Yeraze/meshmonitor
-updatedAt: '2026-12-21T22:52:45.835Z'
+updatedAt: '2026-12-23T22:40:42.199Z'
 releases:
+  - version: v4.18.4-rc3
+    name: v4.18.4-rc3
+    datetime: '2026-12-23T18:16:58Z'
+    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.4-rc3
+    prerelease: true
+    notes: >-
+      # MeshMonitor v4.18.4-rc3
+
+
+      > [!WARNING]
+
+      > This is a **pre-release** for testing. Docker images are tagged `4.18.4-rc3` only; `latest`
+      is unchanged.
+
+
+      The Traceroute Explorer gains a Paths view: pick two nodes and see every route recorded
+      between them, or pick "Any node" to see all routes into one node. MeshMonitor also stops
+      drawing traceroute links that no radio reported. MeshBeacon now follows the firmware 2.8.2
+      size limits, so a save no longer vanishes without a word. A phone on the Meshtastic Virtual
+      Node gets its full backlog even when an MQTT proxy stays connected. A large set of Workspace
+      follow-ups paces NodeInfo sends better and closes several privacy and data-loss gaps.
+
+
+      ## Features
+
+      - Traceroute Explorer: A to B path graph (#6918)
+
+      - Traceroute Explorer: flow view of every route into one node, and Paths on the phone (#6924)
+
+      - Unified Messages: list MeshCore channels from the Channel Database in the channel picker
+      (#6909)
+
+
+      ## Bug Fixes
+
+      - Security: a node flagged for a shared key no longer shows empty Issue Details (#6926)
+
+      - Traceroutes: stop drawing links no traceroute recorded (#6917), including across hidden
+      relays and past the end of an unfinished reply (#6923)
+
+      - Route statistics: no false edge from the last relay to the requester (#6919)
+
+      - Paths view: tell apart nodes that share a short name (#6921)
+
+      - MeshBeacon: firmware 2.8.2 size limits and frequency slots (#6914)
+
+      - Virtual Node: track Meshtastic replay marks per client IP (#6913)
+
+      - Channels: offer delete on Channel Database channels to those who may (#6915)
+
+      - Workspace follow-ups for pacing, privacy, shared hooks and both layouts (#6872)
+
+
+      ## Dependencies
+
+      - hono 4.13.23 → 4.13.28 (#6920)
+
+      - Version bump (#6927)
+
+
+      ## Issues Resolved
+
+      - #6813 A to B path graph from traceroutes
+
+      - #6908 MeshCore Channel Database channels in Unified Messages
+
+      - #6910 MeshBeacon frequency slots
+
+      - #6911 MeshBeacon save dropped on firmware 2.8.2+
+
+      - #6912 Virtual Node replay held back by the MQTT Proxy sidecar
+
+      - #6922 "Security risk" banner with empty Issue Details
+
+
+      ## Upgrade notes
+
+      - **MeshBeacon:** the 60-byte message limit applies to every firmware version. Shorten a
+      longer message before you save the page.
+
+      - **Virtual Node:** each client IP's first connection after the upgrade gets the last 24 hours
+      of messages. A phone that was offline longer misses the older ones.
+
+      - **Shared-key warnings:** a node whose details are already blank says its key matches another
+      node's key. The next security scan fills in the names.
+
+
+      Thanks to @giannoug for #6872 and @AlfonsoES-ui for suggesting #6908.
+
+
+      **Full Changelog**: https://github.com/Yeraze/meshmonitor/compare/v4.18.4-rc2...v4.18.4-rc3
+
+
+      ## 🚀 MeshMonitor v4.18.4-rc3
+
+
+      ### 📦 Installation
+
+
+      **Docker (recommended):**
+
+      ```bash
+
+      docker run -d \
+        --name meshmonitor \
+        -p 8080:3001 \
+        -v meshmonitor-data:/data \
+        ghcr.io/Yeraze/meshmonitor:4.18.4-rc3
+      ```
+
+
+      ### 🧪 Testing
+
+      ✅ All tests passed
+
+      ✅ TypeScript checks passed
+
+      ✅ Docker images built for linux/amd64, linux/arm64, linux/arm/v7
+
+
+      ### 📋 Changes
+
+      See commit history for detailed changes.
   - version: v4.18.4-rc2
     name: v4.18.4-rc2
     datetime: '2026-12-21T14:56:59Z'
@@ -2248,149 +2371,3 @@ releases:
       ### 📋 Changes
 
       See commit history for detailed changes.
-  - version: v4.18.1-rc7
-    name: v4.18.1-rc7
-    datetime: '2026-11-24T18:34:18Z'
-    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.1-rc7
-    prerelease: true
-    notes: >-
-      # MeshMonitor v4.18.1-rc7
-
-
-      > [!WARNING]
-
-      > This is a pre-release for testing. It may contain bugs; don't run it on a production
-      instance you can't roll back.
-
-
-      ## Summary
-
-
-      This RC rebuilds Solar Monitoring (#6523). Each node now gets its own sunlight curve:
-      MeshMonitor fetches hourly shortwave radiation and cloud cover from Open-Meteo for every
-      active node's grid cell and draws it behind that node's telemetry, on the Dashboard and in the
-      Analysis report, whose forecast now runs per node. forecast.solar and its single-location
-      settings are gone. An admin picks a grid cell size and a refresh interval, and the settings
-      page estimates calls per day for the mesh; without an API key MeshMonitor stays under 9,000
-      calls a day, counted in the database so restarts don't reset it. Only cell centres are sent,
-      never exact or private positions. Telemetry charts now show times in the node's own time zone,
-      looked up on the server from its position, with a per-node override and a caption naming the
-      zone. MeshCore's Message Route modal shows last-hop SNR/RSSI. The rest is dependency updates.
-
-
-      ## Features
-
-      - feat(solar): per-node Open-Meteo sunlight + cloud cover backend (#6554)
-
-      - feat(solar): Open-Meteo settings, per-node chart overlay and Analysis report; remove
-      forecast.solar (#6555)
-
-      - feat(timezone): per-node time zone for telemetry charts (#6556)
-
-      - feat(timezone): node zone on Unified Telemetry, packet-rate, transport and trace SNR charts
-      (#6560)
-
-      - feat(meshcore): show last-hop SNR/RSSI in the Message Route modal (#6552)
-
-
-      ## Bug Fixes
-
-      - fix(solar): request forecast.solar timestamps in UTC (#6553)
-
-
-      ## Documentation
-
-      - docs(blog): solar monitoring rebuilt per node, with upgrade notes (#6561)
-
-
-      ## Chores
-
-      - chore: bump version to 4.18.1-rc7 (#6562)
-
-
-      ## Dependencies
-
-      - bump the production-dependencies group (10 updates) (#6543)
-
-      - bump @simplewebauthn/server 14.0.3 → 14.1.0 (#6544)
-
-      - bump openid-client 6.8.9 → 6.9.0 (#6545)
-
-      - bump @typescript-eslint/eslint-plugin (#6546)
-
-      - bump lucide-react 1.65.0 → 1.77.0 (#6547)
-
-      - bump i18next 27.0.0 → 27.2.2 (#6548)
-
-      - bump @testing-library/jest-dom 7.0.1 → 8.0.0 (#6549)
-
-      - bump i18next-http-backend 4.0.10 → 4.1.0 (#6550)
-
-      - bump the development-dependencies group (3 updates) (#6542)
-
-      - bump the vitest group (3 updates) (#6541)
-
-
-      ## Issues Resolved
-
-      - #6523 Per-node solar estimates from node GPS + fix forecast.solar timezone parsing
-
-      - #6551 MeshCore: show last-hop SNR/RSSI in Message Route modal
-
-
-      ## Upgrade notes
-
-      See the [Solar Monitoring blog
-      post](https://meshmonitor.org/blog/2026-11-24-solar-monitoring-per-node) for the full
-      checklist.
-
-      - **Solar settings replaced.** Latitude, longitude, azimuth and declination are removed. The
-      on/off toggle carries over: if Solar Monitoring was on, MeshMonitor starts calling Open-Meteo
-      within the hour. Review grid size and refresh interval in Global Settings → Solar Monitoring
-      first.
-
-      - **Open-Meteo free tier is non-commercial.** Leave the API key blank for the free tier;
-      commercial use needs a paid key.
-
-      - **Old solar data deleted.** Migrations 244/246 purge and drop `solar_estimates`; per-node
-      history builds up after the first pass.
-
-      - **Outbound access:** allow HTTPS to `api.open-meteo.com` (`customer-api.open-meteo.com` with
-      a key).
-
-      - **Time zones:** nodes with no position use the container's `TZ`.
-
-      - **Breaking API changes:** `/api/v1/solar` and `/api/v1/solar/range` →
-      `/api/v1/sources/:sourceId/solar`; `/api/solar/estimates*` → `/api/solar/irradiance`; `POST
-      /api/solar/trigger` → `POST /api/solar/refresh`; `/api/analysis/solar-forecast` response is
-      now per node.
-
-      - New migrations: 244–247 (247 adds `timezoneOverride` to `nodes` and `meshcore_nodes`).
-
-
-      **Full Changelog**: https://github.com/Yeraze/meshmonitor/compare/v4.18.1-rc5...v4.18.1-rc7
-
-
-      ## 🚀 MeshMonitor v4.18.1-rc7
-
-
-      ### 📦 Installation
-
-
-      **Docker (recommended):**
-
-      ```bash
-
-      docker run -d \
-        --name meshmonitor \
-        -p 8080:3001 \
-        -v meshmonitor-data:/data \
-        ghcr.io/Yeraze/meshmonitor:4.18.1-rc7
-      ```
-
-
-      ### 🧪 Testing
-
-      ✅ All tests pa
-
-      …
