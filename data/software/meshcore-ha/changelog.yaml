@@ -1,7 +1,44 @@
 source: github
 repo: meshcore-dev/meshcore-ha
-updatedAt: '2026-12-23T08:40:50.899Z'
+updatedAt: '2026-12-24T05:20:23.279Z'
 releases:
+  - version: v3.0.9
+    name: v3.0.9
+    datetime: '2026-12-24T04:37:26Z'
+    url: https://github.com/meshcore-dev/meshcore-ha/releases/tag/v3.0.9
+    prerelease: false
+    notes: >-
+      ## Fixes
+
+
+      - **A repeater that lost its login gets logged in to again under the Governed policy, even if
+      it keeps advertising.** Adverts used to clear the failure count that triggers a new login, so
+      every poll kept failing. Thanks @mattkab2. (#457, #461)
+
+      - **Sensor nodes now report values.** Their firmware doesn't answer status requests, so the
+      integration asks them for telemetry on the status schedule instead. The repeater-only
+      entities, such as uptime and airtime, are still created for them and stay unavailable. Thanks
+      @bjornh2. (#439, #461)
+
+      - **MQTT packets no longer carry a made-up `score` of 1000 and `duration` of 0.** Both fields
+      are left out when the radio doesn't report them, which for a companion is always. Thanks
+      @dborup. (#453, #461)
+
+
+      ## Behavior changes
+
+
+      - **The Online sensor only follows real answers.** Under Governed, a node that advertises but
+      never answers a request now shows as offline, and its polling stops after 120 hours without an
+      answer until it's heard again. It used to stay online.
+
+      - Under Governed, a successful `req_status_sync` now also ends that node's backoff or
+      auto-disable.
+
+      - If you read `score` or `duration` from the MQTT packets yourself, handle them being absent.
+
+
+      **Full changelog:** https://github.com/meshcore-dev/meshcore-ha/compare/v3.0.8...v3.0.9
   - version: v3.0.8
     name: v3.0.8
     datetime: '2026-12-23T07:10:56Z'
@@ -865,9 +902,3 @@ releases:
     url: https://github.com/meshcore-dev/meshcore-ha/releases/tag/v2.2.5
     prerelease: false
     notes: Fix documentation link
-  - version: v2.2.4
-    name: v2.2.4
-    datetime: '2025-12-27T22:18:30Z'
-    url: https://github.com/meshcore-dev/meshcore-ha/releases/tag/v2.2.4
-    prerelease: false
-    notes: Fix issue with broken contact select options
