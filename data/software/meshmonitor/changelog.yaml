@@ -1,7 +1,136 @@
 source: github
 repo: Yeraze/meshmonitor
-updatedAt: '2026-12-23T22:40:42.199Z'
+updatedAt: '2026-12-25T19:38:31.625Z'
 releases:
+  - version: v4.18.4
+    name: 'v4.18.4: Christmas Edition'
+    datetime: '2026-12-25T13:17:38Z'
+    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.4
+    prerelease: false
+    notes: >-
+      # MeshMonitor v4.18.4: Christmas Edition 🎄
+
+
+      Merry Christmas! MeshMonitor 4.18.4 adds **quick messages**, so a message you send often is
+      one tap away in the compose box. The Traceroute Explorer gains a **Paths** view of every
+      recorded route between two nodes, or of all routes into one node. A MeshCore app that
+      reconnects to the Virtual Node can now get the messages it missed, if you turn that on. The
+      Workspace layout has an Activity feed for MeshCore devices. The embedded Meshtastic MQTT
+      broker now caps each client at 100 subscriptions, which closes a memory-exhaustion hole
+      (GHSA-7rcr-g932-x8pv), so update if you run one. MeshBeacon follows the firmware 2.8.2 size
+      limits, and traceroutes no longer draw links that no radio reported. Map preferences save
+      again on some long-lived SQLite installs. A large set of Workspace follow-ups fixes lost
+      edits, privacy gaps and send pacing.
+
+
+      📝 Release post: https://meshmonitor.org/blog/2026-12-25-v4.18.4-release
+
+
+      ## ⚠️ Before you upgrade
+
+
+      - **MeshBeacon:** the 60-byte message limit applies to every firmware version. Shorten a
+      longer message before you save the page.
+
+      - **Meshtastic Virtual Node:** each client IP's first connection after the upgrade gets the
+      last 24 hours of messages. A phone that was offline longer misses the older ones.
+
+      - **Copy NodeInfo with push** queues the request on the 30-second NodeInfo chain.
+      `pushedToDevice` is now always `false`; scripts should read `pushQueued`.
+
+      - **Remote Admin Scanner** reads its expiry per source. A source without its own value uses
+      168 hours.
+
+      - **Channel Database messages:** a non-admin can delete them with `channel_database:write`,
+      `messages:write` on the source, and read access to the entry.
+
+      - The upgrade runs one database migration (269). It changes only SQLite databases that still
+      have the legacy map preferences column. Back up first.
+
+
+      ## ✨ Features
+
+
+      - Quick message templates in the compose box #6932
+
+      - Traceroute Explorer: A to B path graph #6918
+
+      - Traceroute Explorer: flow view of every route into one node, and Paths on the phone #6924
+
+      - MeshCore Virtual Node: replay missed messages to a reconnecting app, off by default #6878
+
+      - Workspace: Activity feed for MeshCore sources #6875
+
+      - Unified Messages: list MeshCore Channel Database channels in the channel picker #6909
+
+      - MeshCore Analyzer Observer: token lifetime per broker #6928 (thanks @clawdbrunner)
+
+      - Configurable MeshCore device rate limit, `RATE_LIMIT_MESHCORE_DEVICE` #6877
+
+
+      ## 🔒 Security
+
+
+      - Cap embedded MQTT broker subscriptions at 100 per client (GHSA-7rcr-g932-x8pv) #6906
+
+      - Harden GitHub Actions workflows against supply-chain attacks #6881
+
+
+      ## 🐛 Bug Fixes
+
+
+      - Save map preferences on legacy SQLite databases #6934
+
+      - Analyzer Observer: a broker refusing auth no longer wedges the others #6929 (thanks
+      @clawdbrunner)
+
+      - Keep the reason for a duplicate-key warning when a NodeInfo arrives #6926
+
+      - Traceroutes: stop drawing links no traceroute recorded #6917, including across hidden relays
+      and past the end of an unfinished reply #6923
+
+      - Route statistics: no false edge from the last relay to the requester #6919
+
+      - Paths view: tell apart nodes that share a short name #6921
+
+      - MeshBeacon: firmware 2.8.2 size limits and frequency slots #6914
+
+      - Beacons: give the real reason a preset is illegal for a region #6874
+
+      - Meshtastic Virtual Node: track replay marks per client IP #6913
+
+      - Offer delete on Channel Database channels to those who may #6915
+
+      - Workspace follow-ups for pacing, privacy, shared hooks and both layouts #6872 (thanks
+      @giannoug)
+
+      - Wait for the PostgreSQL/MySQL mark-read write #6871
+
+      - Emoji picker 8th column, Announce on Start copy, distance-delete hint, target picker drafts
+      #6870
+
+      - Virtual waypoints skip the device limiter, all-DMs mark-read per source, scanner back-fill
+      #6869
+
+
+      ## 🧪 Tests / CI / Docs
+
+
+      - Flaky test fixes #6880, #6931
+
+      - `needs-triage` label runs issue triage #6900
+
+      - Docs #6867, #6935
+
+      - Version bumps #6879, #6907, #6927, #6936
+
+
+      ## 📦 Dependencies
+
+
+      - aedes 2.1.0 #6890, helmet
+
+      …
   - version: v4.18.4-rc3
     name: v4.18.4-rc3
     datetime: '2026-12-23T18:16:58Z'
@@ -2208,154 +2337,6 @@ releases:
         -p 8080:3001 \
         -v meshmonitor-data:/data \
         ghcr.io/Yeraze/meshmonitor:4.18.1-rc9
-      ```
-
-
-      ### 🧪 Testing
-
-      ✅ All tests passed
-
-      ✅ TypeScript checks passed
-
-      ✅ Docker images built for linux/amd64, linux/arm64, linux/arm/v7
-
-
-      ### 📋 Changes
-
-      See commit history for detailed changes.
-  - version: v4.18.1-rc8
-    name: v4.18.1-rc8
-    datetime: '2026-11-26T03:13:30Z'
-    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.1-rc8
-    prerelease: true
-    notes: >-
-      # MeshMonitor v4.18.1-rc8
-
-
-      > ⚠️ **Pre-release.** This is a release candidate for testing. Do not use it in production
-      without a backup.
-
-
-      This candidate adds **Walkabout coverage** (#5891).
-
-
-      **Walkabout capture and map**
-
-      - Carry the radio MeshMonitor is connected to, keep the web UI open on your phone, and the
-      phone's GPS becomes the receiver position.
-
-      - Every packet the radio hears is credited to the last-hop node.
-
-      - Sessions show on an H3 hex map, coloured by the best signal heard in each hex, with the
-      walker's track.
-
-      - Browser location needs HTTPS or localhost.
-
-
-      **Coverage import**
-
-      - The Coverage Report can now import its own CSV/GeoJSON exports into any source you can
-      write.
-
-      - Imports are deduplicated, shown dashed on the map, and kept until you delete them.
-
-
-      **Repeaters only chip**
-
-      - A new chip on all three maps hides everything but repeaters.
-
-
-      **Fixes**
-
-      - Direct RF Contacts no longer counts relayed packets as direct.
-
-      - `{LAST_HOP}` and the Packet Monitor no longer drop real repeaters from their relay guesses.
-
-      - Nodes with hwModel IDs 144–154 now show their hardware name.
-
-
-      **LXC template**
-
-      - Smaller, with a pre-built release mode and a configurable backup count.
-
-
-      Migrations 248 and 249 run on start.
-
-
-      ## Features
-
-      - feat(coverage): walkabout capture and storage (#5891 P1) #6570
-
-      - feat(coverage): walkabout H3 hex map (#5891 P2) #6572
-
-      - feat(coverage): import Coverage Report CSV/GeoJSON (#5891 P3) #6574
-
-      - feat(map): Repeaters only chip on all map panels (#5891 P4) #6576
-
-      - feat(lxc): release mode for meshmonitor-update with a pre-built runtime (#6558) #6565
-
-      - feat(lxc): prune build-only dependencies; configurable BACKUP_KEEP with free-space check
-      (#6558) #6564
-
-
-      ## Bug Fixes
-
-      - fix(direct-rf): don't count 0-hop relayed copies as direct contacts #6569
-
-      - fix(automation): treat role 1, not 4, as CLIENT_MUTE in last-hop resolution (also the Packet
-      Monitor) #6568
-
-      - fix(hardware): name hwModel IDs 144-154 (#6559) #6563
-
-
-      ## Translations
-
-      - Translations update from Hosted Weblate #6486
-
-
-      ## Release
-
-      - chore(release): v4.18.1-rc8 #6578
-
-
-      ## Issues Resolved
-
-      - #5891 Phone-position walkabout coverage + coverage data import
-
-      - #6558 Shrink/optimize required disk space
-
-      - #6559 hwModel map missing IDs 144-153 (incl. MESHNOLOGY_W15)
-
-
-      ## Upgrade notes
-
-      - **Database:** migrations 248 (walkabout tables) and 249 (`coverage_imports` plus
-      `coverage_receptions.importId`) run automatically on all three database backends.
-
-      - **HTTPS for walkabout:** the walkabout capture needs the web UI over HTTPS (or localhost) on
-      the phone.
-
-      - **Follow-ups:** #6571 (per-source SNR bands) and #6573 (walkabout session export/import).
-
-
-      **Full changelog:** https://github.com/Yeraze/meshmonitor/compare/v4.18.1-rc7...v4.18.1-rc8
-
-
-      ## 🚀 MeshMonitor v4.18.1-rc8
-
-
-      ### 📦 Installation
-
-
-      **Docker (recommended):**
-
-      ```bash
-
-      docker run -d \
-        --name meshmonitor \
-        -p 8080:3001 \
-        -v meshmonitor-data:/data \
-        ghcr.io/Yeraze/meshmonitor:4.18.1-rc8
       ```
 
 
