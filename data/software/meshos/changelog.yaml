@@ -1,7 +1,68 @@
 source: github
 repo: andymux/meshos-releases
-updatedAt: '2026-12-03T14:42:38.718Z'
+updatedAt: '2026-12-25T13:17:05.591Z'
 releases:
+  - version: fw-v2.0.4
+    name: MeshOS 2.0.4
+    datetime: '2026-12-25T10:57:20Z'
+    url: https://github.com/andymux/meshos-releases/releases/tag/fw-v2.0.4
+    prerelease: false
+    notes: >-
+      MeshOS 2.0.4 for the LilyGo T-Deck, T-Deck Plus and ThinkNode M9: a tidier home screen and
+      Settings, zoomable pictures, and every language complete.
+
+
+      **Home screen**
+
+      - Your apps as tiles over two pages: swipe between them, or use the trackball or joypad
+
+      - The bottom bar is gone; a red dot on the back arrow shows unread messages
+
+      - Apps opened from the home screen go back to it, not to the Tools menu
+
+
+      **Settings**
+
+      - Your profile at the top, then eight groups: Messaging, Radio, Connections, Location, Screen
+      & Sound, Privacy & Blocking, Language & Time, Device
+
+      - Nothing was removed: every setting is still there, just easier to find
+
+
+      **Pictures**
+
+      - Tap (or press the centre key) to zoom in on a picture in a message or in the File Manager;
+      drag or use the arrows to look around, Back zooms out
+
+      - The selected picture in Send a picture now has a clear ring around it
+
+
+      **Chats**
+
+      - The chat text size now sets the size of the message box too
+
+      - Full names show on short signed messages
+
+      - Down from the message box no longer jumps to the top of the chat
+
+
+      **Languages**
+
+      - All ten languages are now fully translated (German, French, Spanish, Dutch, Italian,
+      Portuguese, Polish, Czech, Russian, Ukrainian)
+
+
+      **Files**
+
+      - MeshOS-LVGL-TDeck-v2.0.4.bin (T-Deck, T-Deck Plus), SHA-256
+      451350345db857edaacfb059a1c9bc37533c1ec8c0bc1aaeeb0d3d28661c600d
+
+      - MeshOS-LVGL-M9-v2.0.4.bin (M9), SHA-256
+      688564abc8dd28ed582caa5210974dfa5d6f3011ba041922b007a6b441fc50c4
+
+
+      Radios on MeshOS 2.0 offer this update themselves (Settings > Software update). To install
+      from a computer, use the web configurator at meshcore.co.uk.
   - version: fw-v2.0.3
     name: MeshOS 2.0.3
     datetime: '2026-12-03T11:34:33Z'
@@ -1153,82 +1214,3 @@ releases:
       - MeshOS-v1.0.26.apk: f96c4b4d0af9a51d38b82e4badd11cb0523cd43e39ccb54c404d2668b884caff
 
       - MeshOS-v1.0.26.dmg: 56909224e41bcfd7290783c04eb5eb32b19a18c5ca9eecb068ed0d3c7966e090
-  - version: v1.0.25
-    name: MeshOS v1.0.25
-    datetime: '2026-10-08T18:35:01Z'
-    url: https://github.com/andymux/meshos-releases/releases/tag/v1.0.25
-    prerelease: false
-    notes: >-
-      # MeshOS app 1.0.25
-
-
-      ## Spam Blocker
-
-      - Spam Blocker in Settings brings it all together: blocked users, blocked repeaters and
-      routes, blocked channels, and your radio's spam control.
-
-      - Block the repeater a spammer gets onto the mesh through: open the path of one of their
-      messages and tap Block next to its first repeater. Their channel messages are hidden however
-      they reach you, and your phone stops passing them on over AirLink. Tap Blocked to undo it.
-
-      - Routes (two repeaters in a row) and channels can be blocked too, with the same rules as
-      MeshOS repeaters.
-
-
-      ## Message paths
-
-      - Path opens a full-size screen: every hop from the sender to you, with a Map tab.
-
-      - With 1-byte IDs, hops show by their ID, such as Repeater 07, because many repeaters share
-      each one. Turn on Show likely repeaters for the app's best guess at each hop, the distances,
-      and a button to try the next possible repeater.
-
-      - An AirLink message from a LoRa user says so, and shows which repeater bridged it.
-
-
-      ## AirLink contacts
-
-      - Share your AirLink contact with people who have never been in Bluetooth range of you: post
-      it in a channel (channel menu, Share my AirLink contact), or show your QR code or send the
-      link (Contacts, +, Share my AirLink contact).
-
-      - Add AirLink contacts from a contact card in a chat, by QR code, or from a copied link. You
-      are always asked first, and a card never changes a contact you already have.
-
-      - Once added, you can message each other over LoRa too, through MeshOS repeaters and phones
-      that bridge.
-
-      - Fixed AirLink messages not arriving from a contact whose short ID is the same as another
-      contact's.
-
-      - The heard list marks the nodes that are already in your contacts.
-
-      - Contacts, + is there without a radio connected, while AirLink is on.
-
-
-      ## Delivery reports
-
-      - Sent message lists the MeshOS repeaters that heard your channel message, with how many hops
-      it had made, the signal and the route. MeshOS repeaters with the observer turned on report
-      this, for Public and for channels with Internet Link on. Only the reports travel over the
-      internet, never your message.
-
-
-      ## Repeaters
-
-      - Tools > Manage a repeater > Network remembers the repeaters it found before: tap one to open
-      its page, Scan network looks again, long-press forgets one.
-
-
-      ## Downloads
-
-      - Android: MeshOS-v1.0.25.apk
-
-      - macOS: MeshOS-v1.0.25.dmg
-
-
-      SHA-256:
-
-      - MeshOS-v1.0.25.apk: 4d8ab2b1d9da1157780e6112259a7c1cba57958d300781c03f0cb3a8ad2fd182
-
-      - MeshOS-v1.0.25.dmg: c590bd202fc7f9879f38d6d383604f2816d1296f7eb6502b9f3889ba01af7d70
