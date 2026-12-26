@@ -1,7 +1,13 @@
 source: github
 repo: meshcore-dev/meshcore-cli
-updatedAt: '2026-12-15T04:39:22.455Z'
+updatedAt: '2026-12-26T23:27:09.177Z'
 releases:
+  - version: v1.6.19
+    name: v1.6.19
+    datetime: '2026-12-26T19:05:39Z'
+    url: https://github.com/meshcore-dev/meshcore-cli/releases/tag/v1.6.19
+    prerelease: false
+    notes: "## What's Changed\r\n* fix: return non-zero exit codes on failures by @IPv777 in https://github.com/meshcore-dev/meshcore-cli/pull/75\r\n* feat: add req_owner_info command by @IPv777 in https://github.com/meshcore-dev/meshcore-cli/pull/76\r\n\r\n## New Contributors\r\n* @IPv777 made their first contribution in https://github.com/meshcore-dev/meshcore-cli/pull/75\r\n\r\n**Full Changelog**: https://github.com/meshcore-dev/meshcore-cli/compare/v1.6.18...v1.6.19"
   - version: v1.6.18
     name: v1.6.18
     datetime: '2026-12-14T14:53:16Z'
@@ -116,9 +122,3 @@ releases:
     url: https://github.com/meshcore-dev/meshcore-cli/releases/tag/v1.6.0
     prerelease: false
     notes: "This release has seen a big refactoring of the command processing to permit redirection of output. It is now possible to redirect the output of a command to a file or a unix process. Some mechanisms have been introduced to follow this change such as an alias mechanism.\r\n\r\nHere is a non exhaustive list of the new features:\r\n- redirections and pipes\r\n- aliases\r\n- process handlers\r\n- force unscope (and more generally better scope management)\r\n- better json output\r\n- better terminal use"
-  - version: v1.5.0
-    name: v1.5.0
-    datetime: '2026-03-10T20:52:57Z'
-    url: https://github.com/meshcore-dev/meshcore-cli/releases/tag/v1.5.0
-    prerelease: false
-    notes: This version supports multibyte path
