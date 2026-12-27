@@ -1,7 +1,116 @@
 source: github
 repo: dabeani/meshcoreterm
-updatedAt: '2026-11-14T22:05:28.978Z'
+updatedAt: '2026-12-27T23:32:52.281Z'
 releases:
+  - version: v0.9.17
+    name: v0.9.17
+    datetime: '2026-12-27T21:26:20Z'
+    url: https://github.com/dabeani/meshcoreterm/releases/tag/v0.9.17
+    prerelease: false
+    notes: >-
+      This is **v0.9.17**
+
+
+      Please check the file name to download the correct variant for your device.
+
+
+      | Board | Update (online, WebUI or USB) | First installation (web flasher, full erase) |
+
+      |---|---|---|
+
+      | LilyGO T-Deck | `firmware_tdeckplus_v0.9.17.bin` | `firmware_tdeckplus_v0.9.17-merged.bin` |
+
+      | Heltec V4 with TFT display | `firmware_heltecv4_v0.9.17.bin` |
+      `firmware_heltecv4_v0.9.17-merged.bin` |
+
+      | Seeed SenseCAP Indicator | `firmware_indicatorpro_v0.9.17.bin` (+
+      `rp2040_indicator_v0.9.17.uf2` when you come from a version before v0.9.16) |
+      `firmware_indicatorpro_v0.9.17-merged.bin` |
+
+      | Elecrow CrowPanel 3.5" | `firmware_elecrow35_v0.9.17.bin` |
+      `firmware_elecrow35_v0.9.17-merged.bin` |
+
+      | Elecrow CrowPanel Advance 5.0" (untested preview) | `firmware_elecrow50_v0.9.17.bin` |
+      `firmware_elecrow50_v0.9.17-merged.bin` |
+
+      | Elecrow CrowPanel Advanced 7" | `firmware_elecrow7_v0.9.17.bin` |
+      `firmware_elecrow7_v0.9.17-merged.bin` |
+
+      | LilyGO T-Display P4 (preview) | `firmware_tdisplayp4_v0.9.17.bin` |
+      `firmware_tdisplayp4_v0.9.17-merged.bin` |
+
+      | Seeed Wio Tracker L2 Pro | `firmware_wiotrackerl2_v0.9.17.bin` |
+      `firmware_wiotrackerl2_v0.9.17-merged.bin` |
+
+      | Heltec V3 (WebUI-only) | `firmware_heltecv3_v0.9.17.bin` (WebUI upload or USB) |
+      `firmware_heltecv3_v0.9.17-merged.bin` |
+
+      | Seeed XIAO ESP32S3 WIO (WebUI-only) | `firmware_xiaos3wio_v0.9.17.bin` (WebUI upload or USB)
+      | `firmware_xiaos3wio_v0.9.17-merged.bin` |
+
+      | M5Stack Cardputer-Adv with Cap LoRa-1262 (new) | `firmware_cardputeradv_v0.9.17.bin` (WebUI
+      upload or USB) | `firmware_cardputeradv_v0.9.17-merged.bin` |
+
+      | Seeed Wio-LR2021 Dev Kit (WebUI-only, new) | `firmware_wiolr2021_v0.9.17.bin` (WebUI upload
+      or USB) | `firmware_wiolr2021_v0.9.17-merged.bin` |
+
+
+      **Important**
+
+      - **SenseCAP Indicator:** from v0.9.16 the RP2040 part needs no new file; from an older
+      version install the RP2040 image of this release (`rp2040_indicator_v0.9.17.uf2`) once over
+      USB.
+
+      - **Coming from v0.9.13 or older:** the first start converts the storage; keep the power on
+      until the screen says **Storage converted**.
+
+      - **Seeed XIAO ESP32S3 WIO:** if you never installed v0.9.16, install
+      `firmware_xiaos3wio_v0.9.17-merged.bin` once with the full erase (it brings the larger storage
+      for 350 contacts).
+
+      - **Home Assistant:** the integration is in its own repository,
+      https://github.com/dabeani/meshcoreterm-ha.
+
+
+      ### What's new
+
+
+      #### New boards
+
+
+      - **New board: M5Stack Cardputer-Adv with the Cap LoRa-1262:** MC-Term runs on its small
+      screen and is used with the keys alone (**Ctrl+L** wakes a dark screen); it has little memory,
+      so there is no Map tab, MQTT or Coverage on it (tested on one board; phone pairing and sending
+      not tested).
+
+      - **New board: Seeed Wio-LR2021 Dev Kit (WebUI-only):** MC-Term runs on this board without a
+      screen and is used from the browser, on the usual long-range band or on 2.4 GHz; **Mgmt →
+      Sensors** shows the temperature and supply voltage of its radio chip (tested on two Dev Kits;
+      range on 2.4 GHz not tested).
+
+
+      #### Messages
+
+
+      - **Newest messages on top:** **Mgmt → Messages → Newest Messages** puts the newest message of
+      every chat at the top instead of the bottom, on the device, in the browser and in Home
+      Assistant (tested on the CrowPanel 3.5 and with a demo device in Home Assistant; Room Console
+      not tested on a device).
+
+      - **Copy in the message detail:** open a message and tap **Copy** to copy its whole text, on
+      the device and in the browser (tested on the Wio Tracker L2 Pro).
+
+      - **Channel alerts in Mgmt → Messages:** one setting decides which new channel messages may
+      sound, blink or wake the screen: all, only those that mention you, or none (tested on the Wio
+      Tracker L2 Pro).
+
+      - **Sounds sent like an emoji:** in a direct chat you can send a short sound such as a bell or
+      a clap, and it plays on the other MC-Term device unless its owner switched **Sound Effects**
+      off (tested on two Wio-LR2021 Dev Kits; the sound on boards with a screen not tested).
+
+      - **Message lists in the WebUI:** every message has the s
+
+      …
   - version: v0.9.16
     name: v0.9.16
     datetime: '2026-11-14T19:03:02Z'
