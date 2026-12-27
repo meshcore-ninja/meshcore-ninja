@@ -1,7 +1,108 @@
 source: github
 repo: agessaman/meshcore-bot
-updatedAt: '2026-12-17T05:01:43.534Z'
+updatedAt: '2026-12-27T04:50:42.107Z'
 releases:
+  - version: v1.3.2
+    name: v1.3.2
+    datetime: '2026-12-27T03:07:20Z'
+    url: https://github.com/agessaman/meshcore-bot/releases/tag/v1.3.2
+    prerelease: false
+    notes: >-
+      v1.3.2 is a bug-fix release on top of v1.3.1. Nothing was removed or renamed and there are no
+      database migrations, so your existing `config.ini` keeps working.
+
+
+      ## Before you upgrade
+
+
+      **Check for a fixed `help` or `cmd` reply.** Older starter configs set one under `[Keywords]`,
+      and it replaces the new generated list. Comment out both lines and reload to get the list of
+      commands your bot actually has enabled.
+
+
+      **`reload` and `channelpause` now honor `enabled`.** Both stay on by default. If you set
+      `enabled = false` for either one earlier, it now takes effect.
+
+
+      `docs/upgrade.md` has the details.
+
+
+      ## What's new
+
+
+      **`help` and `cmd` list what you can actually use.** Disabled commands, automatic plugins and
+      commands that aren't available in the current channel no longer show up, and a shortened list
+      says how many commands are left. Send `help all` in a DM to get every available command, split
+      across messages when needed. Thanks to **@smartRF** for the report (#441) and
+      **@TheRealHaoLiu** for the work in #442.
+
+
+      **Fewer replies that spill into a second message.** Replies that run slightly over now drop
+      spare spaces, blank lines or a leading emoji before splitting, and several commands have a
+      shorter form for long bot names and regional scopes. `alert`, `sports`, `joke`, `airplanes`,
+      `stats` and others now measure against the real message size in bytes, so accents and emoji no
+      longer push them over.
+
+
+      **A warning when the bot's name is too long.** The name goes out with every channel message,
+      so a long one leaves less room for replies. The Radio page and `--validate-config` warn above
+      16 bytes, and the dashboard tells admins when a shorter name would have kept recent replies in
+      one message.
+
+
+      **Smaller fixes.** `alert` shows the first incident instead of a bare 🚨 when it doesn't fit
+      beside the remaining count. The Plugins page shows `hacker` as off when its setting is absent,
+      matching the command's default.
+
+
+      ---
+
+
+
+      ### Changed
+
+
+      - Send `help all`, `help list` or `help commands` in a DM to get every available command,
+      split across messages when needed. In channels these requests still return one short list.
+      Thanks to @TheRealHaoLiu for [#442](https://github.com/agessaman/meshcore-bot/pull/442).
+
+      - Command replies that run slightly over one message now drop spare spaces, blank lines or a
+      leading emoji before splitting. `hfcond`, `solar`, `sun`, `moon`, `satpass` and command help
+      also have a shorter form for long bot names and regional scopes.
+
+      - The Radio page shows how many bytes the node name takes from every channel message and warns
+      above 16. `--validate-config` gives the same warning.
+
+      - The dashboard tells admins when three or more replies in a week split by a margin a shorter
+      bot name would have covered, and how short the name needs to be.
+
+
+      ### Fixed
+
+
+      - `alert`, `sports`, `joke`, `dadjoke`, `solarforecast` and `channels` size replies to the
+      bot's real message budget instead of a fixed 130 characters. `airplanes`, `aurora` and `stats`
+      count bytes instead of characters. Accents and emoji no longer push these replies into a
+      second message.
+
+      - `alert` shows the first incident, cut short if necessary, instead of a bare 🚨 when it
+      doesn't fit beside the remaining count.
+
+      - `help` and `cmd` now omit disabled commands, automatic plugins and commands unavailable in
+      the current channel. A shortened list shows how many commands remain. If an older config still
+      shows a fixed reply, comment out `help` and `cmd` under `[Keywords]` and reload
+      ([#441](https://github.com/agessaman/meshcore-bot/issues/441)).
+
+      - New configs use generated command lists. The minimal example enables only its seven
+      documented commands. `reload` and `channelpause` now honor their `enabled` settings and remain
+      enabled by default.
+
+      - The Plugins page now shows `hacker` as off when its setting is absent, matching the
+      command's default ([#442](https://github.com/agessaman/meshcore-bot/pull/442)).
+
+      - Asking for help with an unknown or unavailable command now keeps the suggested commands
+
+      …
   - version: v1.3.1
     name: v1.3.1
     datetime: '2026-12-16T22:54:05Z'
@@ -464,9 +565,3 @@ releases:
     url: https://github.com/agessaman/meshcore-bot/releases/tag/v0.4
     prerelease: false
     notes: "This version does some internal clean-up on the databases. A new contact database will be populated when you launch this version for the first time.\r\n\r\n- Added processing of all adverts and discovery events. All contact data is stored information in database\r\n- Added repeater geolocation data in the prefix command\r\n- Added logic in the path command to try to deconflict prefixes in path based on distance and node advert age\r\n- Significantly speeds up channel loading during bot startup. Detects all channels now, regardless of empty slots.\r\n- Add web viewer with dashboard that runs in a separate process and provides stats, contact information and \r\n- Various code structure and import improvements to core bot and command modules to support integration\r\n- Add ACL support to restrict access to sensitive commands to DMs from known public keys\r\n- Updated example config.ini files—to use some of the new features, you will need to update your config.ini. The Web_Viewer, Path_Command, Prefix_Command, and Admin_ACL sections have been added, and are necessary for full functionality of the bot."
-  - version: v0.3
-    name: v0.3
-    datetime: '2025-10-10T04:17:05Z'
-    url: https://github.com/agessaman/meshcore-bot/releases/tag/v0.3
-    prerelease: false
-    notes: "- Added channels command to share common hashtag channels, configurable in config.ini\r\n- Added option to geolocate repeaters in output of the prefix command\r\n- Cleaned up config.ini.example to reflect recent changes\r\n- Revised path command to improve consistency of decoding and output.\r\n- Improved ZIP code handling for aqi command\r\n- Added responses for emoji greetings\r\n- Improved sports command to format soccer home/away properly\r\n- Added dice and roll commands for increased randomness\r\n- Improved plugin architecture so command configuration is handled in config.ini and commands code is held in individual files"
