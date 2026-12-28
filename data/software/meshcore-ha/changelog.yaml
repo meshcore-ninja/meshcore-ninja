@@ -1,7 +1,45 @@
 source: github
 repo: meshcore-dev/meshcore-ha
-updatedAt: '2026-12-24T05:20:23.279Z'
+updatedAt: '2026-12-28T05:17:03.048Z'
 releases:
+  - version: v3.0.10
+    name: v3.0.10
+    datetime: '2026-12-28T02:32:44Z'
+    url: https://github.com/meshcore-dev/meshcore-ha/releases/tag/v3.0.10
+    prerelease: false
+    notes: >-
+      ## Fixes
+
+
+      - **Swapping the companion updates its name and all of its entity IDs.** The old companion's
+      name used to stay on the device and on outgoing messages, and on Home Assistant 2026.10 some
+      entities kept the old key in their ID. Thanks @tm-droid and @xyrkep. (#411, #463)
+
+      - **Contact sensors pick up fresh adverts after a contact sync.** Last advert and the
+      fresh/stale state could lag by up to an hour. Thanks @IPv777 and @pdrobek. (#426, #469)
+
+      - **A node advertising an impossible position no longer blanks the map.** Out-of-range
+      coordinates are left off contact sensors, and GPS trackers ignore them and keep the last good
+      position. Thanks @dotdavid. (#470)
+
+      - **Telemetry that arrives before its new sensor is ready no longer breaks that sensor** until
+      a reload. Thanks @IPv777. (#161, #466)
+
+      - **Sensor nodes no longer get repeater-only entities**, such as uptime, airtime and message
+      counters. Their firmware never reports those values. Thanks @bjornh2. (#439, #462)
+
+
+      ## Behavior changes
+
+
+      - Repeater-only entities that already exist for sensor nodes are removed on the next restart
+      or reload. Telemetry, Online, route, request count and firmware entities stay.
+
+      - Contacts with an out-of-range position no longer have `latitude` and `longitude` attributes.
+      The raw `adv_lat` and `adv_lon` are still there.
+
+
+      **Full changelog:** https://github.com/meshcore-dev/meshcore-ha/compare/v3.0.9...v3.0.10
   - version: v3.0.9
     name: v3.0.9
     datetime: '2026-12-24T04:37:26Z'
@@ -896,9 +934,3 @@ releases:
     url: https://github.com/meshcore-dev/meshcore-ha/releases/tag/V2.3.0
     prerelease: false
     notes: '* Fixes issues with non-normalized repeater names and the latest versions of home assistant'
-  - version: v2.2.5
-    name: v2.2.5
-    datetime: '2026-01-26T21:21:19Z'
-    url: https://github.com/meshcore-dev/meshcore-ha/releases/tag/v2.2.5
-    prerelease: false
-    notes: Fix documentation link
