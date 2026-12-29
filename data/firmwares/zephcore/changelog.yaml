@@ -1,7 +1,136 @@
 source: github
 repo: liquidraver/ZephCore
-updatedAt: '2026-12-16T13:24:39.757Z'
+updatedAt: '2026-12-29T17:46:46.937Z'
 releases:
+  - version: 1.19.2-zephcore
+    name: Firmware 1.19.2-zephcore
+    datetime: '2026-12-29T13:58:51Z'
+    url: https://github.com/liquidraver/ZephCore/releases/tag/1.19.2-zephcore
+    prerelease: false
+    notes: >-
+      # ZephCore 1.19.2-zephcore
+
+
+      Replies come back sooner, and repeaters also hold back tools that sweep through many nodes
+      without ever getting an
+
+      answer.
+
+
+      > [!NOTE]
+
+      > A normal upgrade keeps your identity, settings, contacts and phone pairing.
+
+
+      ---
+
+
+      ## Wio Tracker L1 Pro 1W: transmit power was set too high
+
+
+      > [!IMPORTANT]
+
+      > Update this board, or run `set tx 12` until you do.
+
+
+      The node drove the power amplifier with 22 dBm. The module maker recommends at most 12 and
+      warns that more than 15 can
+
+      destroy it. The setting is now 12 at most, which gives about 28 dBm at the antenna. A higher
+      value you saved is lowered by the
+
+      update. Only the L1 **Pro 1W** is affected, not the Wio Tracker L1 or L1 Pro.
+
+
+      ## Replies without a fixed wait
+
+
+      A node no longer waits a fixed time before answering. Message ACKs (MeshCore waits 0.2 s),
+      login and request
+
+      responses (0.3 s), CLI replies to a remote admin (0.6 s, 1 s on a sensor) and the path
+      returned after a flooded path
+
+      (0.5 s) are queued at once; listen-before-talk and the transmit queue decide when each goes on
+      air, as for any other
+
+      packet. A CLI reply still goes out after its ACK. This applies to companions, repeaters, room
+      servers and sensors.
+
+
+      ## Repeaters waiting in a crowd keep their place
+
+
+      When a repeater waits for a quiet moment to forward and another node starts sending first, it
+      no longer starts its
+
+      wait over from scratch. It keeps the part it had left and continues once the channel is free
+      again, so a repeater
+
+      that has already waited through several packets goes before nodes that have just started
+      waiting. In busy areas
+
+      this shortens typical forwarding delays. It still never transmits over a packet it can hear.
+
+
+      ## Fewer needless waits before sending
+
+
+      - **A waiting packet no longer misses its turn.** If a node queued a second packet while one
+      was waiting, the first could stay behind for up to 15
+        seconds on a quiet channel. A repeater's `advert` sent by remote command was the clearest case.
+      - **Power-saving reception (`set rxduty 1`) on SX1262 boards** no longer adds a wait when a
+      packet is due while the radio naps. It wakes up and sends.
+
+      - **SX1262 boards start sending 5 to 10 ms sooner**, on every attempt.
+
+      - **Another 5 ms on 15 boards, and fewer collisions between them.** They waited 10 ms for the
+      radio's crystal where 5 is enough. In that time a neighbour
+        could start sending as well. Boards: Station G2, LilyGo T-Echo, T-Impulse Plus and T-LoRa C6, Seeed XIAO with the Wio-SX1262 (ESP32-S3, C3, C6, nRF54L15,
+        MG24), ThinkNode M1 and M6, ProMicro SX1262, Ikoka Nano 30 dBm, muzi works R1 Neo, and the ESP32-S31 Function CoreBoard.
+
+      ## Fewer lost floods where two repeaters relay for a node
+
+
+      When two repeaters forward the same packet, each waits a random number of short slots first.
+      If both picked the same
+
+      slot they sent at once, and a node that can only hear those two lost the packet: about one
+      flood in ten. The
+
+      smallest choice of slots is now wider, which makes this one in sixteen, at the cost of a few
+      tens of milliseconds per
+
+      forward on quiet repeaters. Busy repeaters already used a wider choice and are unchanged.
+
+      Thanks to [@xejarque](https://github.com/xejarque) for the report and the reproduction
+      ([#137](https://github.com/liquidraver/ZephCore/issues/137)).
+
+
+      ## A better receiver fix on SX1262 boards
+
+
+      Strong signals on nearby frequencies can lock up the SX1262's receiver. Since 1.19.0 every
+      SX1262 board has carried a
+
+      fix for that (register `0x8B5`). This version replaces it with another one (register `0x8A3`),
+      which also prevents the
+
+      lockup and lets the gain follow smaller changes in signal level. In bench tests with a strong
+      signal nearby, boards
+
+      received clearly more of the weaker packets. On a quiet channel we saw no difference, and
+      three repeaters on
+
+      high sites receive about as well as before.
+
+
+      The older workaround, which recalibrated the radio after a long silence and each time
+      power-saving
+
+      reception (`set rxduty 1`) started, is no longer needed and is gone. `get agc.reset.interv
+
+      …
   - version: 1.19.1-zephcore
     name: Firmware 1.19.1-zephcore
     datetime: '2026-12-16T10:04:00Z'
@@ -1626,9 +1755,3 @@ releases:
       **[ADAPTIVE_CAD.md](https://github.com/liquidraver/ZephCore/blob/master/zephcore/ADAPTIVE
 
       …
-  - version: v20260714.095706
-    name: Firmware v20260714.095706
-    datetime: '2026-07-14T09:57:21Z'
-    url: https://github.com/liquidraver/ZephCore/releases/tag/v20260714.095706
-    prerelease: false
-    notes: "# ZephCore v1.16.5-zephyr\r\n\r\n(re-release because vContact caused regression in settings import / update)\r\n\r\n> [!IMPORTANT]\r\n> ## Before you upgrade\r\n>\r\n> **ESP32-S3 / ESP32-C boards — one-time serial reflash required; WiFi-OTA cannot bridge this update.**\r\n> This release moves the application to a new flash location (`0x10000`). A board on the old layout can't\r\n> update to this build over WiFi-OTA or the browser flasher — **flash the `-merged.bin` once over USB/serial.**\r\n> Affected boards: *Heltec V3 / V4 / V4.3, Station G2, Wireless Tracker / V2, XIAO ESP32-S3 / C3 / C6, LilyGo T-Lora C6.*\r\n> Your identity, contacts, channels, prefs, and BLE bonds are preserved. After this reflash, OTA and\r\n> app-updates work again.\r\n>\r\n> **nRF52, classic ESP32 (T-Beam / PICO-D4 / TTGO LoRa32), STM32WL, and native Linux are unaffected** — upgrade as usual.\r\n>\r\n> **From v1.16.2 / v1.16.3 / v1.16.4** — clean flash, no re-bond, bonds and data survive.\r\n>\r\n> **From v1.16.1 or older** — flash it; on first boot it clears BLE bonds automatically (identity, contacts, channels, prefs preserved). Re-bond your phone/desktop once.\r\n>\r\n> **Coming from Arduino MeshCore** — flash it; auto-formats on first boot (new identity, clean storage).\r\n>\r\n> Take this with a grain of salt — try the formatters if anything anomalous happens with your node.\r\n\r\n---\r\n\r\nThe headline of this release:\r\n\r\n### New: flash ZephCore from your browser — Mesh America configurator\r\nZephCore is now a listed provider in the **[Mesh America Device Configurator](https://apps.meshamerica.com)**.\r\nPick your board and flash directly — companion (BLE and USB) or repeater — no toolchain, no drag-and-drop.\r\n\r\n**Adaptive CAD**, a self-tuning listen-before-talk that calibrates itself to each site;\r\n\r\n**V-Contact**, an in-app admin \"channel\" for companions; and a batch of LoRa-driver reliability fixes.\r\n\r\n## Highlights\r\n\r\n### Fixed: ESP32 WiFi-OTA silently reverted — upload hit 100%, then booted the *old* firmware\r\nOn ESP32-S3 / ESP32-C boards, the app and MCUboot bootloader were using different flash partition tables,\r\nso each OTA update landed at an address the bootloader never checked. Every upload \"succeeded\" and then\r\nquietly did nothing. Both images now share one partition map, and OTA works correctly. (The XIAO C3/C6 and\r\nT-Lora C6 used the stock layout and were never affected.)\r\n\r\n### ESP32 app slot moved to `0x10000`\r\nThe ESP32 app slot moved from `0x20000` to `0x10000` — matching the Arduino / ESP-IDF offset. This is the\r\nchange that fixes OTA above, and it also enables the configurator's fast **app-only update** (rewrites just\r\nthe app, keeps your settings). Requires the one-time serial reflash (see *Before you upgrade*).\r\n\r\n### New: Adaptive CAD — listen-before-talk that tunes itself to your site\r\nEvery transmission is preceded by a Channel Activity Detection (CAD) check that listens for other LoRa\r\ntraffic and holds off if the channel is busy. How sensitive that check is has always been a single\r\nhardcoded number — but the right value depends on where the node lives. A quiet valley node and a\r\n50-network hilltop need very different thresholds: too sensitive and the node keeps deferring for phantom\r\ntraffic (wasted airtime, latency); not sensitive enough and it transmits over real packets (collisions).\r\n\r\nNodes now **measure their own RF environment and adjust automatically**. In the background, between\r\ntransmissions, the radio runs short calibration probes, tracks how often each sensitivity level produces a\r\nfalse \"busy\", and settles on the lowest false-positive threshold for *that* site — responding to a\r\nchanging environment within an hour or two. It runs on repeaters and companions, and it is **on by\r\ndefault**; there is nothing to configure.\r\n\r\n- `get cad` — watch what it's doing: the current threshold and per-level false-positive statistics.\r\n- `set cad.auto off` — turn off the auto-adjust to observe or hand-tune with `set cad.offset`.\r\n\r\nQuiet sites end up *more* sensitive tha\n…"
