@@ -1,7 +1,105 @@
 source: github
 repo: ALLFATHER-BV/wadamesh
-updatedAt: '2026-12-29T17:46:45.249Z'
+updatedAt: '2026-12-29T23:14:04.244Z'
 releases:
+  - version: beta_117
+    name: wadamesh beta_117
+    datetime: '2026-12-29T23:11:40Z'
+    url: https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_117
+    prerelease: true
+    notes: >-
+      > [!WARNING]
+
+      > **A big change.** This beta touches power management, the radio, the MeshCore core and the
+      app SDK on every board, more than any build before it. Expect rough edges, keep a copy of your
+      settings (Settings > Backups) before updating, and stay on the stable build (beta_112) if the
+      device has to just work. Reports on [GitHub](https://github.com/ALLFATHER-BV/wadamesh/issues)
+      or Discord help a lot.
+
+
+      Test build, on top of beta_116. The **stable** build stays beta_112.
+
+
+      Flash it at **[wadamesh.com](https://wadamesh.com/#install)** (switch the toggle to Beta), or
+      update on the device if you have "Get test builds (beta)" turned on.
+
+
+      ### Battery
+
+
+      - **With the screen dark** the processor rests between tasks on every board, and the screen is
+      no longer redrawn for a panel nobody sees. Waking redraws it at once.
+
+      - **Battery saver** is on by default and now also works while the phone app is connected: once
+      the app has been quiet for 3 seconds the device parks briefly, so a sync still runs at full
+      speed.
+
+      - **Bluetooth** advertises quickly for 30 seconds after a disconnect or a wake, then about
+      once a second. **Bluetooth off when no phone** (Settings > Battery) stops it altogether after
+      a while with the screen dark.
+
+      - **Wi-Fi** retries a network out of range every 10 minutes while dark instead of every 30
+      seconds, and every S3 board uses the deeper modem sleep.
+
+      - **The screen dims** to a quarter of its brightness 10 seconds before it goes dark.
+
+      - **LoRa RX power saving** (experimental, Settings > Radio & Mesh): the radio alternates
+      between listening and sleeping, timed so a packet's preamble still wakes it. Off by default.
+      T-Deck, Heltec V4 and V4-R8, Wio Tracker L2, ThinkNode M9. By @guilhem (#959), after
+      EasySkyMesh's power saving.
+
+      - **Light sleep** (experimental, Settings > Battery): with the battery saver on, the chip
+      sleeps between tasks while the screen is dark, Wi-Fi and Bluetooth are off and it runs on
+      battery; LoRa still wakes it. Off by default. On the T-Deck family, V4-R8, Wio Tracker L2,
+      both Pagers, M9, RAK TAP and T-Watch S3, built on an Arduino framework with ESP-IDF power
+      management. By @guilhem (#960).
+
+      - **Low battery switch-off** on the T-Deck, T-Deck Plus, Heltec V4 and V4-R8 at 3.4 V, after a
+      10 second warning. **Power off** now sleeps the LoRa radio on the T-Deck and V4.
+
+      - **Battery percentage** follows a Li-ion discharge curve instead of a straight line, so it no
+      longer reads 20% with about 10% left (#842, #853, #480, #990, reported by @ofnabua,
+      @mikehsmith64, @Danie10 and @booksearchers219). The control panel shows the same reading as
+      the status bar.
+
+      - The MeshPager X2, CrowPanel 3.5 and RAK TAP panels sleep with their backlight. ESP32-P4
+      boards slow their processor while the screen is dark.
+
+
+      ### New in the Store
+
+
+      - **Packet Trail** (Mesh): asks a CoreScope server which observers heard a message you sent
+      and draws the route to each on the map; Who hears me lists the nodes that hear you and the
+      ones you hear. You choose the server.
+
+      - **Site check** (Radio): scans 2 MHz around the mesh channel with the radio itself, shows the
+      noise floor and the strongest signals, and says in plain words what the site is like.
+
+      - **Team** (Outdoor): everyone's status and position on a map, a roll call every member
+      answers, and a call for help that alerts every member. Keep listening lets it run with the app
+      closed.
+
+      - **Waypoints** (Outdoor): drop, measure and share waypoints on a channel.
+
+
+      ### Mesh and messages
+
+
+      - **Every path a message came by:** Message info lists the other paths a channel message
+      arrived by, with hops, SNR and each repeater, and over Bluetooth the phone app now gets each
+      new path too (asked for by @Unknown-BG in #1042).
+
+      - **Trace route on the map**, each link coloured by its weaker direction.
+
+      - **Notification levels** per channel, mention and contact: Silent, Single or Persistent, with
+      reminders (#295).
+
+      - **Add contact** from a channel message's menu when its sender is in your Discovered list.
+
+      - **Observer
+
+      …
   - version: beta_116
     name: wadamesh beta_116
     datetime: '2026-12-29T11:32:18Z'
@@ -1524,52 +1622,3 @@ releases:
       The admin app was checked on a LilyGo T-Deck against a real repeater (guest login). Every
       other board builds. Please report what you find with "Send a test report" in Settings, or an
       issue here.
-  - version: beta_97
-    name: wadamesh beta_97
-    datetime: '2026-10-17T19:52:16Z'
-    url: https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_97
-    prerelease: true
-    notes: >-
-      Test build, on top of beta_96. Stable stays **beta_85**.
-
-
-      Flash it at **[flasher.wadamesh.com](https://flasher.wadamesh.com)** (switch the toggle to
-      Beta), or update on the device if you have "Get test builds (beta)" turned on.
-
-
-      ## Fixes
-
-
-      - **Chat history never drops old messages to keep saving.** When the history files can no
-      longer be merged to make room, a new file is opened instead of retiring the oldest one.
-      beta_96 could still lose old messages on devices with a lot of history in many quiet chats.
-      Checked with a simulation of 60,000 messages, constant reboots and power cuts in the middle of
-      a merge (`test/history_segments/run.sh`).
-
-      - **Store installs complete.** A downloaded app could land cut off on the SD card, which
-      reported a network error and left an app that failed to start with "syntax error near <eof>"
-      (Blackjack, reported by @halflive-743 on Discord). Downloads are now written in pieces,
-      checked on the card and only then installed, so a failed install leaves nothing behind and a
-      failed update keeps the old version.
-
-      - **Repeater telemetry and status requests answer.** The device now asks directly first, the
-      way the MeshCore app does, and only logs in when that gets no reply. The old order (log in,
-      then ask) got an answer 2 times out of 8 from a repeater next to the device; this build 7 out
-      of 8 (#683, reported by @900steve).
-
-      - Lua apps that save larger files with `wada.fs.write` no longer risk a file that is cut off
-      on the SD card.
-
-
-      ## New board
-
-
-      - **Elecrow CrowPanel Advanced 10.1** (ESP32-P4, 1024 by 600) is in the web flasher as an
-      experimental board, with one image per board revision (V1.0, V1.1, V1.2, printed on the
-      board). It needs an SX1262 module in the wireless slot. It has not run on a real unit yet, so
-      please report what works (asked for on Discord).
-
-
-      Checked on a LilyGo T-Deck (boot, history, Store installs, repeater telemetry against a real
-      repeater). Every other board builds. Please report what you find with "Send a test report" in
-      Settings, or an issue here.
