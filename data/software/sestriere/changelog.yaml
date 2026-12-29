@@ -1,7 +1,87 @@
 source: github
 repo: atomozero/Sestriere
-updatedAt: '2026-10-22T19:49:41.468Z'
+updatedAt: '2026-12-29T00:31:21.249Z'
 releases:
+  - version: '2.2'
+    name: Sestriere 2.2
+    datetime: '2026-12-28T18:52:50Z'
+    url: https://github.com/atomozero/Sestriere/releases/tag/2.2
+    prerelease: false
+    notes: >-
+      **If you joined hashtag channels with an older version, remove them and join them again.**
+      They had a different key from the other MeshCore apps.
+
+
+      ## Messages
+
+
+      - **Direct messages are no longer compressed** (#17, #14). Other MeshCore apps showed them as
+      garbage, recent firmware dropped them, and some arrived cut even between two copies of
+      Sestriere. Messages compressed by older versions can still be read.
+
+      - **Rooms show who wrote each post** (#13). The text started with odd characters, which were
+      the key of the author. Posts already saved are corrected on the first start, except those of
+      authors whose key has a zero in it: their text was never saved.
+
+      - **The mark of a delivered message stays.** It went back to waiting after a sync, and two
+      messages sent one after the other could swap theirs.
+
+      - The list keeps the last message and the unread count after a sync.
+
+      - The number of hops is right when a network uses longer hashes: two hops were shown as 66.
+
+
+      ## Channels
+
+
+      - **Hashtag channels are the same as in the other apps** (#7). The key was made from the name
+      without the `#`. **Remove the hashtag channels joined with an older version, and join them
+      again.**
+
+
+      ## Connection, login and contacts
+
+
+      - **Login to repeaters and rooms works again** (#8, #9). The answer of the radio was not
+      recognized.
+
+      - After a login, a sync no longer changes the selected contact while you write to somebody
+      else.
+
+      - A contact removed from the radio disappears from the list.
+
+      - Connecting while already connected could hang the program.
+
+      - Without a radio, Sestriere no longer opens a pseudo terminal by itself.
+
+
+      ## Signal, telemetry and paths
+
+
+      - **The telemetry window scrolls** (#18, #11) instead of growing past the edge of the screen.
+
+      - Telemetry shows the values that the sensors sent; all of them, and with the name of the
+      right device.
+
+      - The signal of a new contact was made up from its key (#12). The time a contact was last seen
+      follows its adverts again.
+
+      - The signal of your own radio was shown four times too strong.
+
+      - A trace over more than one repeater shows all of them, each with its signal.
+
+
+      ## Installing
+
+
+      `sestriere-2.2.0-1-x86_64.hpkg` is for 64-bit RenkuOS and Haiku. It brings its own copy of
+      Codec2; the other libraries come from the depots. Restart the computer, or at least Sestriere,
+      after replacing an older package.
+
+
+      It was tested on RenkuOS in a virtual machine with a simulated radio that follows the MeshCore
+      firmware, not with a real radio yet. If something doesn't work with yours, please open an
+      issue with the model and the firmware version.
   - version: '1.8'
     name: Sestriere 1.8 "Augusto Righi"
     datetime: '2026-03-15T22:33:43Z'

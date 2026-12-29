@@ -1,7 +1,155 @@
 source: github
 repo: Yeraze/meshmonitor
-updatedAt: '2026-12-25T19:38:31.625Z'
+updatedAt: '2026-12-29T00:31:16.201Z'
 releases:
+  - version: v4.18.5-rc1
+    name: v4.18.5-rc1
+    datetime: '2026-12-28T15:52:03Z'
+    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.5-rc1
+    prerelease: true
+    notes: >-
+      # MeshMonitor v4.18.5-rc1
+
+
+      > [!WARNING]
+
+      > This is a **pre-release** for testing. Don't run it on a production instance you can't roll
+      back.
+
+
+      ## Summary
+
+
+      Auto Traceroute now wastes less airtime: it waits longer between tries on nodes that never
+      answer, and it stops at a daily limit, 48 sends per source by default. You can also choose
+      which channel traceroutes use, per source or per node. MeshCore gains neighbour SNR history
+      with charts, and a login that needs no password when a node already lists your radio in its
+      access list. Quick messages can have their own list per channel, with the most used first.
+      Node details now show the MAC address, and tell you whether a node looks like firmware 2.8+
+      when it reports no version. Support for Meshtastic 2.8.4 is in, and saving a config section no
+      longer clears settings the form doesn't show. This build also patches every open npm and Rust
+      security alert, which moves the desktop app to Tauri 2.13.
+
+
+      ## Features
+
+      - Auto Traceroute: back off from silent nodes, cap daily sends, and show send counters (#6944)
+
+      - Traceroute: choose the channel per source or per node (#6958)
+
+      - Quick messages: separate lists per channel, and most used first (#6959)
+
+      - Meshtastic firmware 2.8.4 support, with an Additional Web Origin setting (#6960)
+
+      - Nodes: show 2.8+ or pre-2.8 for nodes that report no version, with a filter and report
+      counts (#6952)
+
+      - Nodes: show the MAC address in node details (#6943)
+
+      - MeshCore: neighbour SNR history with charts, kept for 90 days (#6951)
+
+      - MeshCore: log in without a password when the node's access list has your radio (#6941)
+
+      - MeshCore: "Send as" name for Auto-Acknowledge channel replies (#6938)
+
+      - Automation Engine: `{{ trigger.route }}` and `{{ trigger.routeNames }}` for MeshCore
+      messages (#6940)
+
+
+      ## Bug Fixes
+
+      - Config saves keep fields the form doesn't show, such as the 12-hour clock, Ethernet and
+      syslog settings (#6960)
+
+      - Automation: the airtime cutoff picker lists routers heard over both RF and MQTT (#6957)
+
+
+      ## Security
+
+      - Patch all open npm and Rust advisories; the desktop app moves to Tauri 2.13.1 (#6989)
+
+      - mqtt 5.18.1, which fixes several MQTT client advisories (#6968, #6981)
+
+
+      ## CI/DevOps
+
+      - action-gh-release 3.1.1, and bridge tests on Python 3.15 (#6980)
+
+      - Remove unused rollup binaries and hold Docker Node majors (#6981)
+
+
+      ## Documentation
+
+      - Add-ons: list MeshMonitor for Pebble (#6956)
+
+
+      ## Dependencies
+
+      - Reticulum bridge image: Python 3.12 to 3.15 (#6979)
+
+      - meshcore-decoder 0.4.0 (#6973), emoji-picker-react 5.3.0 (#6970), react-virtual 3.15.4
+      (#6967)
+
+      - 13 production updates (#6966), vite 8.4.5 (#6983), puppeteer 26.3.0 (#6987)
+
+      - typescript-eslint (#6969, #6971), @types/react (#6965), codeql-action (#6975),
+      upload-pages-artifact (#6976)
+
+
+      ## Issues Resolved
+
+      - #6937 Built-in automation "Send-As" feature
+
+      - #6939 MeshCore admin without password
+
+      - #6942 Show MAC address in node details
+
+      - #6948 MeshCore: keep neighbour SNR as history with charts
+
+      - #6949 MeshMonitor for Pebble
+
+      - #6950 Passive "2.8+" indicator from the key-derived node number
+
+      - #6953 Airtime Cutoff picker hides routers heard over RF and MQTT
+
+      - #6954 Auto Traceroute: per-node channel
+
+      - #6955 Per-channel quick messages, most used first
+
+
+      Thanks to @sandroshu, @mikerocklewitz, @mcmasterp and @dioxyde2023 for the reports and ideas.
+
+
+      ## Upgrade Notes
+
+      - **Auto Traceroute now has a daily limit.** The default is 48 sends per source in any 24
+      hours. If you ran it faster than one every 30 minutes, raise the limit in the Auto Traceroute
+      settings, or set 0 for no limit.
+
+      - **Desktop testers:** please check that the app starts, and that the tray icon and settings
+      window work. Tauri moved up four minor versions.
+
+      - Database migrations 270 to 273 run on first start. Back up before you upgrade.
+
+
+      **Full Changelog**: https://github.com/Yeraze/meshmonitor/compare/v4.18.4...v4.18.5-rc1
+
+
+      ## 🚀 MeshMonitor v4.18.5-rc1
+
+
+      ### 📦 Installation
+
+
+      **Docker (recommended):**
+
+      ```bash
+
+      docker run -d \
+        --name meshmonitor \
+        -p 8080:3001 \
+        -v meshmoni
+      …
   - version: v4.18.4
     name: 'v4.18.4: Christmas Edition'
     datetime: '2026-12-25T13:17:38Z'
@@ -2230,113 +2378,6 @@ releases:
         -p 8080:3001 \
         -v meshmonitor-data:/data \
         ghcr.io/Yeraze/meshmonitor:4.18.1-rc10
-      ```
-
-
-      ### 🧪 Testing
-
-      ✅ All tests passed
-
-      ✅ TypeScript checks passed
-
-      ✅ Docker images built for linux/amd64, linux/arm64, linux/arm/v7
-
-
-      ### 📋 Changes
-
-      See commit history for detailed changes.
-  - version: v4.18.1-rc9
-    name: v4.18.1-rc9
-    datetime: '2026-11-26T21:28:44Z'
-    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.1-rc9
-    prerelease: true
-    notes: >-
-      # MeshMonitor v4.18.1-rc9
-
-
-      > ⚠️ **Pre-release.** This is a release candidate for testing. Don't use it in production
-      unless you're helping test.
-
-
-      ## Summary
-
-
-      This RC adds **AI channel summaries**: a new Automation Engine step reads one or more channels
-      over a time window and summarizes them with any OpenAI-compatible endpoint (OpenAI, Ollama, LM
-      Studio, vLLM). A Notify step can then send the summary, such as a morning digest of overnight
-      chat. Set the endpoint in Global Settings → AI channel summaries (admins only). The step sends
-      nothing over the mesh, and by default it skips automated messages. Walkabout coverage gets
-      per-source SNR bands for the hex map, plus export and import of walkabout sessions. MeshCore
-      Room Server sources can clear their stored posts and re-sync, with a faster purge query. A
-      Virtual Node fix forwards `is_licensed` / `is_unmessagable` on NodeInfo, so new DMs work in
-      HAM mode on Android 2.8.5.
-
-
-      ## Features
-
-      - feat(automations): AI channel summaries step (#6566) — #6584
-
-      - feat(coverage): per-source SNR bands for the walkabout hex map (#6571) — #6580
-
-      - feat(coverage): export and import walkabout sessions (#6573) — #6581
-
-      - feat(meshcore): clear stored room posts and re-sync (#6579) — #6582
-
-
-      ## Bug Fixes
-
-      - fix(virtual-node): forward is_licensed / is_unmessagable on NodeInfo User (#6575) — #6577
-
-
-      ## Performance
-
-      - perf(meshcore): narrow the room purge scan to room posts in SQL (#6579) — #6583
-
-
-      ## Release
-
-      - chore(release): v4.18.1-rc9 — #6585
-
-
-      ## Issues Resolved
-
-      - #6566 Scheduled AI Summaries of channel conversations
-
-      - #6579 MeshCore Room Server: clear stored posts and re-sync fresh
-
-      - #6575 Virtual Node drops `is_licensed` / `is_unmessagable` from NodeInfo
-
-      - #6573 Walkabout: export and import of walkabout sessions
-
-      - #6571 Walkabout: per-source or preset-aware SNR bands for the hex map
-
-      - #5891 Phone-position walkabout coverage + coverage data import
-
-
-      ## Upgrade Notes
-
-      No breaking changes. AI channel summaries send the chosen channels' messages, with sender
-      names, to the endpoint you configure. Use a local model if they must stay on your network.
-
-
-      **Full Changelog**: https://github.com/Yeraze/meshmonitor/compare/v4.18.1-rc8...v4.18.1-rc9
-
-
-      ## 🚀 MeshMonitor v4.18.1-rc9
-
-
-      ### 📦 Installation
-
-
-      **Docker (recommended):**
-
-      ```bash
-
-      docker run -d \
-        --name meshmonitor \
-        -p 8080:3001 \
-        -v meshmonitor-data:/data \
-        ghcr.io/Yeraze/meshmonitor:4.18.1-rc9
       ```
 
 
