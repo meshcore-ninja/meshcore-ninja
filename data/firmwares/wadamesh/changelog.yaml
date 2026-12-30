@@ -1,6 +1,6 @@
 source: github
 repo: ALLFATHER-BV/wadamesh
-updatedAt: '2026-12-30T05:29:01.032Z'
+updatedAt: '2026-12-30T23:42:03.710Z'
 releases:
   - version: beta_116
     name: wadamesh beta_116 (stable)
@@ -113,12 +113,12 @@ releases:
 
       > **A big change.** This beta touches power management, the radio, the MeshCore core and the
       app SDK on every board, more than any build before it. Expect rough edges, keep a copy of your
-      settings (Settings > Backups) before updating, and stay on the stable build (beta_112) if the
+      settings (Settings > Backups) before updating, and stay on the stable build (beta_116) if the
       device has to just work. Reports on [GitHub](https://github.com/ALLFATHER-BV/wadamesh/issues)
       or Discord help a lot.
 
 
-      Test build, on top of beta_116. The **stable** build stays beta_112.
+      Test build, on top of beta_116, which is also the **stable** build.
 
 
       Flash it at **[wadamesh.com](https://wadamesh.com/#install)** (switch the toggle to Beta), or
@@ -198,7 +198,7 @@ releases:
 
       - **Add contact** from a channel message's menu when its sender is in your Discovered list.
 
-      - **Observer
+      - **Observer 
 
       …
   - version: beta_115

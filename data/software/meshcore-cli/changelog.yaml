@@ -1,7 +1,13 @@
 source: github
 repo: meshcore-dev/meshcore-cli
-updatedAt: '2026-12-26T23:27:09.177Z'
+updatedAt: '2026-12-30T23:42:11.108Z'
 releases:
+  - version: v1.6.20
+    name: v1.6.20
+    datetime: '2026-12-30T15:49:44Z'
+    url: https://github.com/meshcore-dev/meshcore-cli/releases/tag/v1.6.20
+    prerelease: false
+    notes: "## What's Changed\r\n* Clarify installation instructions in README by @mrworm in https://github.com/meshcore-dev/meshcore-cli/pull/77\r\n* set lat followed by set lon loses the latitude by @googlarz in https://github.com/meshcore-dev/meshcore-cli/pull/78\r\n* fix: don't cut the channel list short on a stray error by @googlarz in https://github.com/meshcore-dev/meshcore-cli/pull/79\r\n* fix: keep .pass files private and only save working passwords by @googlarz in https://github.com/meshcore-dev/meshcore-cli/pull/80\r\n* fix: don't guess between contacts when a name is ambiguous by @googlarz in https://github.com/meshcore-dev/meshcore-cli/pull/81\r\n* fix: clean control characters out of received text by @googlarz in https://github.com/meshcore-dev/meshcore-cli/pull/82\r\n* fix: keep \"public ...\" typed in a chat in that chat by @googlarz in https://github.com/meshcore-dev/meshcore-cli/pull/83\r\n\r\n## New Contributors\r\n* @mrworm made their first contribution in https://github.com/meshcore-dev/meshcore-cli/pull/77\r\n* @googlarz made their first contribution in https://github.com/meshcore-dev/meshcore-cli/pull/78\r\n\r\n**Full Changelog**: https://github.com/meshcore-dev/meshcore-cli/compare/v1.6.19...v1.6.20"
   - version: v1.6.19
     name: v1.6.19
     datetime: '2026-12-26T19:05:39Z'
@@ -116,9 +122,3 @@ releases:
     url: https://github.com/meshcore-dev/meshcore-cli/releases/tag/v1.6.1
     prerelease: false
     notes: "@4nd3r added the possibility to associate scopes to channels via `scopes` file in config dir, thanks it should help people in crowded meshes ;)\r\n\r\nSome little fixes got into since last week:\r\n- fixed a regression with quotes handling due to pipeline ...\r\n- completion of aliases work\r\n\r\n## What's Changed\r\n* make channel scopes configurable by @4nd3r in https://github.com/meshcore-dev/meshcore-cli/pull/68\r\n\r\n## New Contributors\r\n* @4nd3r made their first contribution in https://github.com/meshcore-dev/meshcore-cli/pull/68\r\n\r\n**Full Changelog**: https://github.com/meshcore-dev/meshcore-cli/compare/v1.6.0...v1.6.1"
-  - version: v1.6.0
-    name: v1.6.0
-    datetime: '2026-10-14T17:44:17Z'
-    url: https://github.com/meshcore-dev/meshcore-cli/releases/tag/v1.6.0
-    prerelease: false
-    notes: "This release has seen a big refactoring of the command processing to permit redirection of output. It is now possible to redirect the output of a command to a file or a unix process. Some mechanisms have been introduced to follow this change such as an alias mechanism.\r\n\r\nHere is a non exhaustive list of the new features:\r\n- redirections and pipes\r\n- aliases\r\n- process handlers\r\n- force unscope (and more generally better scope management)\r\n- better json output\r\n- better terminal use"
