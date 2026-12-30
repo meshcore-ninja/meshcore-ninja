@@ -1,7 +1,138 @@
 source: github
 repo: Yeraze/meshmonitor
-updatedAt: '2026-12-29T00:31:16.201Z'
+updatedAt: '2026-12-30T05:29:18.430Z'
 releases:
+  - version: v4.18.5-rc2
+    name: v4.18.5-rc2
+    datetime: '2026-12-30T03:26:06Z'
+    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.5-rc2
+    prerelease: true
+    notes: >-
+      # MeshMonitor v4.18.5-rc2
+
+
+      > [!WARNING]
+
+      > This is a **pre-release** for testing. Don't run it on a production instance you can't roll
+      back.
+
+
+      ## Summary
+
+
+      When several MeshCore repeaters share a route hash, MeshMonitor now picks the ones that fit
+      the whole route best, shows how sure it is, and lists the others. The MeshCore Analyzer
+      Observer has 25 more regional analyzers, and admins can save a broker to reuse on every
+      MeshCore source. MeshCore device settings gain a Security section with key backup and restore.
+      LoRa Transmit Power now stops at your region's limit. Joining an authenticated-encryption
+      (AEAD) channel from a MeshBeacon now works, where before the node could read nothing on it.
+      Direct messages sent over a direct MeshCore route credit the repeaters that relayed them. Copy
+      buttons work on plain HTTP addresses. Through the Virtual Node, the Android app shows the
+      signed-node lock sooner.
+
+
+      ## Features
+
+      - MeshCore: name shared route hashes from the whole route, with a confidence level (#6996)
+
+      - MeshCore Analyzer Observer: 25 more regional analyzers and saved brokers (#6995)
+
+      - MeshCore: Security section in the device configuration, with public key and private key
+      backup and restore (#6994)
+
+      - Meshtastic: Transmit Power shows and enforces the region's limit (#6994)
+
+      - MeshBeacon settings: mark the offered channel as AEAD (#6998)
+
+
+      ## Bug Fixes
+
+      - MeshBeacon: joining an offered AEAD channel keeps its encryption setting, and saving beacon
+      settings no longer clears it (#6998)
+
+      - MeshCore: direct messages over a direct route credit the repeaters that relayed them (#6994)
+
+      - Copy buttons work on a plain HTTP address, and say whether the copy worked (#6994)
+
+      - Virtual Node: send signatures verified since the last full sync, so the Android app shows
+      the signed-node lock (#6993)
+
+
+      ## CI/DevOps
+
+      - Fix a flaky settings-search test (#6997)
+
+      - Version bump (#6999)
+
+
+      ## Dependencies
+
+      - maplibre-gl 6.23.1 (#6986), croner 11.2.0 (#6988), lucide-react 1.94.0 (#6984), mysql2
+      3.27.0 (#6985), node base image (#6982)
+
+
+      ## Issues Resolved
+
+      - #6945 MeshBeacon: AEAD flag dropped on receive, join and broadcast config
+
+      - #6961 Limit LoRa Transmit Power to the region's limit
+
+      - #6962 MeshCore: heard-by never credits direct-route relays
+
+      - #6963 Security config: key copy buttons don't copy
+
+      - #6964 MeshCore config: Security section
+
+      - #6991 MeshCore: resolve colliding path hashes using the known link graph
+
+      - #6992 Tracker shown with "public key encryption" instead of "signed node" in the Android app
+
+
+      Thanks to @maxhayim for the Observer broker work, and @d3xt3r01 for the signed-node report.
+
+
+      ## Upgrade Notes
+
+      - Adds migrations 274 (saved Observer brokers) and 275 (AEAD flag on beacon offers). Both run
+      on start.
+
+      - MeshMonitor refuses to join an AEAD channel from a beacon if the node runs firmware older
+      than 2.8.1.
+
+
+      **Full Changelog**: https://github.com/Yeraze/meshmonitor/compare/v4.18.5-rc1...v4.18.5-rc2
+
+
+      ## 🚀 MeshMonitor v4.18.5-rc2
+
+
+      ### 📦 Installation
+
+
+      **Docker (recommended):**
+
+      ```bash
+
+      docker run -d \
+        --name meshmonitor \
+        -p 8080:3001 \
+        -v meshmonitor-data:/data \
+        ghcr.io/Yeraze/meshmonitor:4.18.5-rc2
+      ```
+
+
+      ### 🧪 Testing
+
+      ✅ All tests passed
+
+      ✅ TypeScript checks passed
+
+      ✅ Docker images built for linux/amd64, linux/arm64, linux/arm/v7
+
+
+      ### 📋 Changes
+
+      See commit history for detailed changes.
   - version: v4.18.5-rc1
     name: v4.18.5-rc1
     datetime: '2026-12-28T15:52:03Z'
@@ -2259,137 +2390,3 @@ releases:
       - MeshCore: show last-hop SNR/RSSI in 
 
       …
-  - version: v4.18.1-rc10
-    name: v4.18.1-rc10
-    datetime: '2026-11-30T00:03:09Z'
-    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.1-rc10
-    prerelease: true
-    notes: >-
-      # MeshMonitor v4.18.1-rc10
-
-
-      > [!WARNING]
-
-      > This is a **pre-release** for testing. It may contain bugs. Use it on non-critical installs
-      and report issues on GitHub.
-
-
-      ## Summary
-
-
-      Meshtastic and MeshCore chat can now show MCOimg IM3/IM4 images. You can insert them from the
-      composer, and previews and notifications show them as a label. Walkabout can take position
-      fixes from a GPS attached to the MeshMonitor host, through gpsd or a serial NMEA device. Each
-      source has its own admin-only setting for this. MeshCore nodes can be given a battery
-      chemistry, so MeshMonitor shows an estimated battery percent from voltage. Each Telemetry
-      Dashboard panel now opens a detail view with its own time range and drag-to-zoom. The Add
-      Widget dialog has a node picker and can request telemetry when you add a widget. Fixes:
-      Android keeps one chat for DMs relayed through a Virtual Node, and node notes no longer vanish
-      on reload or on other devices.
-
-
-      ## Features
-
-      - feat(walkabout): host GPS position source via gpsd or serial NMEA (#6604) — #6607
-
-      - feat(battery): per-node battery chemistry and estimated battery percent (#6600) — #6603
-
-      - feat(dashboard): Add Widget node picker with optional telemetry query (#6599) — #6602
-
-      - feat(telemetry): per-panel detail modal with own range and drag-to-zoom (#6598) — #6601
-
-      - feat(mco-image): render MCOimg IM3 images in chat (#6586, phase 1) — #6587
-
-      - feat(mco-image): render MCOimg IM4 images with captions (#6586, phase 2) — #6589
-
-      - feat(mco-image): insert IM3/IM4 images from the composer (#6586, phase 3) — #6590
-
-      - feat(mco-image): show image messages as a label in previews and notifications — #6597
-
-
-      ## Bug Fixes
-
-      - fix(virtual-node): mark mirrored client DM pki_encrypted so Android keeps one chat (#6595) —
-      #6596
-
-      - fix(nodes): node notes vanish on reload and on other devices (#3921) — #6591
-
-
-      ## Tests / CI
-
-      - test(mco-image): allow 5 s for the lazy codec chunk in render tests — #6593
-
-      - chore: bump version to 4.18.1-rc10 — #6608
-
-
-      ## Translations
-
-      - Translations update from Hosted Weblate — #6567
-
-
-      ## Issues Resolved
-
-      - #6604 Walkabout: host GPS position source (gpsd / serial NMEA)
-
-      - #6600 MeshCore: per-node battery chemistry setting to show estimated battery percent from
-      voltage
-
-      - #6599 Add Widget: node picker for telemetry widgets, with optional telemetry query
-
-      - #6598 Telemetry Dashboard: per-panel detail view with finer time resolution
-
-      - #6595 Messages show as separate sent/received chats on Android when using a VN
-
-      - #6592 MCOimg: show im3:/im4: images outside the chat stream
-
-      - #6586 IM3 and IM4 images in Meshtastic and MeshCore chat
-
-      - #3921 Node notes vanish on reload and on other devices
-
-
-      ## New Contributors
-
-      - Thanks to @ljis120301 for their first contribution in #6591!
-
-
-      ## Upgrade Notes
-
-      Adds two database migrations (252: battery chemistry overrides; 253:
-      `coverage_walkabout_sessions.positionSource`). They run on startup and needs no action. Host
-      GPS on Docker needs the gpsd host to be reachable from the container, or the serial device
-      passed through.
-
-
-      **Full Changelog**: https://github.com/Yeraze/meshmonitor/compare/v4.18.1-rc9...v4.18.1-rc10
-
-
-      ## 🚀 MeshMonitor v4.18.1-rc10
-
-
-      ### 📦 Installation
-
-
-      **Docker (recommended):**
-
-      ```bash
-
-      docker run -d \
-        --name meshmonitor \
-        -p 8080:3001 \
-        -v meshmonitor-data:/data \
-        ghcr.io/Yeraze/meshmonitor:4.18.1-rc10
-      ```
-
-
-      ### 🧪 Testing
-
-      ✅ All tests passed
-
-      ✅ TypeScript checks passed
-
-      ✅ Docker images built for linux/amd64, linux/arm64, linux/arm/v7
-
-
-      ### 📋 Changes
-
-      See commit history for detailed changes.

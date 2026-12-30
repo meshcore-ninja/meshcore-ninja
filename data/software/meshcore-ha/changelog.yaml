@@ -1,7 +1,43 @@
 source: github
 repo: meshcore-dev/meshcore-ha
-updatedAt: '2026-12-28T05:17:03.048Z'
+updatedAt: '2026-12-30T05:29:11.000Z'
 releases:
+  - version: v3.0.11
+    name: v3.0.11
+    datetime: '2026-12-29T23:19:45Z'
+    url: https://github.com/meshcore-dev/meshcore-ha/releases/tag/v3.0.11
+    prerelease: false
+    notes: >-
+      ## New
+
+
+      - **Direct messages can retry.** `send_message` has two new optional fields: `max_attempts`
+      (up to 3) and `flood_fallback`, which drops a dead route and floods the last attempt. Both are
+      off unless you set them, so existing automations behave as before. See [Retries and flood
+      fallback](https://meshcore-dev.github.io/meshcore-ha/docs/ha/services#retries-and-flood-fallback).
+      Thanks @IPv777 for the change and @vifhlab for testing it on real radios. (#302, #467)
+
+      - **Channel messages carry a `correlation_key`** that also appears on their delivery updates
+      and RX_LOG copies, so cards can match them without comparing text. Two messages on the same
+      channel in the same second share a key. Thanks @Mohith-Kumar28 and @dida886. (#292, #474)
+
+
+      ## Fixes
+
+
+      - **A rediscovered repeater route is now saved to the companion.** Under the Governed policy
+      the route was found but never stored, so the next poll flooded anyway. Thanks @googlarz.
+      (#475)
+
+      - **The Companion Prefix sensor shows the right length** when the companion uses 2-byte or
+      3-byte path hashes. Thanks @IPv777 and @JojjeHA. (#471, #472)
+
+      - **Older installs now get a newer `meshcore` library.** The minimum is 2.3.20, which keeps
+      waiting while a large contact list loads and no longer duplicates messages after a Bluetooth
+      reconnect. Home Assistant installs it on the next restart. (#391, #432, #476)
+
+
+      **Full changelog:** https://github.com/meshcore-dev/meshcore-ha/compare/v3.0.10...v3.0.11
   - version: v3.0.10
     name: v3.0.10
     datetime: '2026-12-28T02:32:44Z'
@@ -928,9 +964,3 @@ releases:
     url: https://github.com/meshcore-dev/meshcore-ha/releases/tag/v2.4.0
     prerelease: false
     notes: "### MQTT Upload Support\r\n- Multi-broker MQTT upload with full UI configuration\r\n- LetsMesh integration with EdDSA auth-token support (Python fallback when CLI unavailable)\r\n- Per-broker owner/email JWT claim settings\r\n- Periodic MQTT status metrics for LetsMesh observer support\r\n- Packet-only publishing aligned with meshcoretomqtt format\r\n- Broker connection status binary sensors\r\n- Auto-fetch device private key for auth tokens\r\n- Packet hash stabilization to reduce LetsMesh duplicates\r\n\r\n### Execute Command Improvements\r\n- Bump `meshcore` to `>=2.2.15` with synced command parameter mappings\r\n- Functional syntax support: `set_coords(37.7749, -122.4194)` (fixes #111)\r\n- Supports positional args, keyword args, strings, numbers, booleans, and bytes literals\r\n- Add `set_flood_scope` command\r\n\r\n### Discovered Contacts Management\r\n- New opt-in FIFO limit for discovered contacts (configurable max, default 100 when enabled)\r\n- Oldest contacts evicted first; re-advertisements refresh queue position\r\n- Evicted contacts have binary sensor entities automatically removed\r\n- New `meshcore.clear_discovered_contacts` service to remove all at once\r\n\r\n### Bug Fixes\r\n- Fix duplicate entry setup and guard static path registration\r\n- Fix options menu contact detection for repeaters and clients\r\n- Fix missing log argument\r\n- Only cleanup devices associated with the current entry\r\n\r\n### Telemetry\r\n- Support negative current readings (charging vs discharging)\r\n- Add power sensor, display current in mA\r\n- 2-character pubkey prefix for display\r\n\r\n### Documentation\r\n- Add MQTT upload documentation page\r\n- Document functional command syntax in services docs\r\n- Add contact FIFO limit section to contacts docs\r\n- Replace manual storage file deletion with `clear_discovered_contacts` service\r\n\r\n### Housekeeping\r\n- Add `__pycache__/`, `*.pyc`, `.pytest_cache` to `.gitignore`\r\n- Add test infrastructure and unit tests for command parsing and contact eviction"
-  - version: V2.3.0
-    name: V2.3.0
-    datetime: '2026-02-05T20:47:45Z'
-    url: https://github.com/meshcore-dev/meshcore-ha/releases/tag/V2.3.0
-    prerelease: false
-    notes: '* Fixes issues with non-normalized repeater names and the latest versions of home assistant'

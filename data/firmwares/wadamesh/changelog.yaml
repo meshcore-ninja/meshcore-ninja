@@ -1,7 +1,108 @@
 source: github
 repo: ALLFATHER-BV/wadamesh
-updatedAt: '2026-12-29T23:14:04.244Z'
+updatedAt: '2026-12-30T05:29:01.032Z'
 releases:
+  - version: beta_116
+    name: wadamesh beta_116 (stable)
+    datetime: '2026-12-29T11:32:18Z'
+    url: https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_116
+    prerelease: false
+    notes: >-
+      **Stable build.** beta_116 replaces beta_112 as the stable WADAMESH. It brings everything from
+      beta_113 to beta_116 to the stable channel: the same bins the test channel has run since 29
+      December, byte for byte.
+
+
+      Flash it at **[wadamesh.com](https://wadamesh.com/#install)**, or update on the device. The
+      test channel is at [beta_117](https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_117).
+
+
+      ### Highlights since beta_112
+
+
+      - **New board: Seeed MeshPager X2**, fully supported: the D-pad does everything, held arrows
+      for the tab bar, control panel and tabs, the power key locks with two presses, and its speaker
+      plays the sounds ([beta_115](https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_115)).
+
+      - **The Store redesigned:** a home page with search, updates and categories, one-line rows,
+      and a page per app; long-press an app in the drawer to open its page
+      ([beta_116](https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_116)).
+
+      - **Automatic high-gain receiver** on the Heltec V4.3 and V4-R8, **screen flash** for new
+      messages, **Set path** for a contact, **Lock at startup**, map **traffic animations** that can
+      be turned off ([beta_114](https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_114)).
+
+      - **Map traffic comets**, **saved radio setups**, the **receiver reset (AGC)**, the **Attaky
+      Mesh Deck Pager v1.9** board, and a **bigger keyboard** on the Heltec V4 and V4-R8
+      ([beta_113](https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_113)).
+
+
+      ### Fixes since beta_112
+
+
+      - **SD cards that lost contacts:** on cards that cannot read several sectors at once every
+      file of 1 KB or more read back empty; fixed.
+
+      - **An https request no longer closes a file the firmware has open**, which could lose a chat
+      history save.
+
+      - **Future-dated messages** on the Wio Tracker L2 and CrowPanel Advance 3.5 / 5.0 (dated 2039
+      or 2091 after about half of all restarts).
+
+      - **Clock an hour behind** after a Wi-Fi sync with a custom UTC offset under another time
+      zone.
+
+      - **Wi-Fi with Bluetooth on** again on the Heltec V4, and Wi-Fi after Bluetooth off no longer
+      asks you to turn Bluetooth off first.
+
+      - **Message info lists the whole route** with 3-byte hashes; **T-Deck Max** power off draws
+      about 6 mA instead of 40; **T-Display P4** auto-rotate fixes.
+
+
+      Every change, with credits, is in the four test builds' notes:
+      [beta_113](https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_113),
+      [beta_114](https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_114),
+      [beta_115](https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_115),
+      [beta_116](https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_116).
+
+
+      ---
+
+
+      <details><summary>The beta_116 test build notes</summary>
+
+
+      Test build, on top of beta_115. The **stable** build stays beta_112.
+
+
+      Flash it at **[wadamesh.com](https://wadamesh.com/#install)** (switch the toggle to Beta), or
+      update on the device if you have "Get test builds (beta)" turned on.
+
+
+      This one is about the Store. With close to ninety apps it had become one long scroll of tall
+      cards, a single app per screen on a 320 by 240 display. It now browses like a shop: categories
+      first, short lists, and a page per app.
+
+
+      ### Store
+
+
+      - **Store home:** the search field, the updates waiting for your installed apps, the
+      categories as tiles with how many apps each holds (Installed, Mesh, Network, Radio, Outdoor,
+      Comms, Utilities, Games), and the four newest apps.
+
+      - **Category pages:** one line per app under its subcategory headings, with the icon, the
+      name, a line of description, and on the right whether it is installed or has an update. Three
+      or four apps fit on a 320 by 240 screen instead of one.
+
+      - **A page per app:** Get, or Open and Remove once it is installed, the full description, and
+      the details: category, version, release date, status, and what it needs (an SD card, a
+      speaker, the extended app SDK, https or the LoRa radio).
+
+      - **Apps your board cannot run** wait under "Show N apps this board cannot run" at the end of
+      a list, instead 
+
+      …
   - version: beta_117
     name: wadamesh beta_117
     datetime: '2026-12-29T23:11:40Z'
@@ -100,58 +201,6 @@ releases:
       - **Observer
 
       …
-  - version: beta_116
-    name: wadamesh beta_116
-    datetime: '2026-12-29T11:32:18Z'
-    url: https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_116
-    prerelease: true
-    notes: >-
-      Test build, on top of beta_115. The **stable** build stays beta_112.
-
-
-      Flash it at **[wadamesh.com](https://wadamesh.com/#install)** (switch the toggle to Beta), or
-      update on the device if you have "Get test builds (beta)" turned on.
-
-
-      This one is about the Store. With close to ninety apps it had become one long scroll of tall
-      cards, a single app per screen on a 320 by 240 display. It now browses like a shop: categories
-      first, short lists, and a page per app.
-
-
-      ### Store
-
-
-      - **Store home:** the search field, the updates waiting for your installed apps, the
-      categories as tiles with how many apps each holds (Installed, Mesh, Network, Radio, Outdoor,
-      Comms, Utilities, Games), and the four newest apps.
-
-      - **Category pages:** one line per app under its subcategory headings, with the icon, the
-      name, a line of description, and on the right whether it is installed or has an update. Three
-      or four apps fit on a 320 by 240 screen instead of one.
-
-      - **A page per app:** Get, or Open and Remove once it is installed, the full description, and
-      the details: category, version, release date, status, and what it needs (an SD card, a
-      speaker, the extended app SDK, https or the LoRa radio).
-
-      - **Apps your board cannot run** wait under "Show N apps this board cannot run" at the end of
-      a list, instead of filling it with N/A buttons.
-
-      - **Search** looks through every category at once.
-
-      - **Back** climbs one level at a time: from an app to its list, from a list to the Store home,
-      then out. The title bar names where you are.
-
-      - **From the app drawer:** long-press an app to open its Store page (on the MeshPager X2, hold
-      OK on the tile). Remove lives there now, next to the details.
-
-      - **Every screen size:** on 240 pixel wide screens the categories stand one per row and the
-      status shows as a symbol, on the big screens the categories sit four to a row.
-
-      - **D-pad and keyboards:** every app is one stop, OK opens its page, and Back brings you back
-      to the row you came from.
-
-
-      The Store's new captions are translated into all sixteen languages (language store v41).
   - version: beta_115
     name: wadamesh beta_115
     datetime: '2026-12-28T13:20:33Z'
