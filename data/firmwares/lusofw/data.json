@@ -3,17 +3,17 @@
   "popularity": {
     "githubStars": 19,
     "githubForks": 8,
-    "githubWatchers": 6,
-    "githubOpenIssues": 3,
+    "githubWatchers": 5,
+    "githubOpenIssues": 9,
     "githubContributors": 252,
-    "releaseDownloads": 10018,
-    "latestReleaseDownloads": 384,
-    "lastChecked": "2026-12-29"
+    "releaseDownloads": 10048,
+    "latestReleaseDownloads": 389,
+    "lastChecked": "2026-12-30"
   },
   "verification": {
     "sourceAvailable": true,
     "releasesAvailable": true,
     "ciBuilds": true,
-    "lastChecked": "2026-12-29"
+    "lastChecked": "2026-12-30"
   }
 }
