@@ -1,4 +1,97 @@
 source: github
 repo: ekollof/meshtui
-updatedAt: '2026-07-05T17:14:48.202Z'
-releases: []
+updatedAt: '2026-12-31T11:59:27.242Z'
+releases:
+  - version: v0.2.13
+    name: MeshTUI 0.2.13
+    datetime: '2026-12-31T08:13:44Z'
+    url: https://github.com/ekollof/meshtui/releases/tag/v0.2.13
+    prerelease: false
+    notes: >-
+      ### Packaging
+
+      - Fixed the screenshot image on the PyPI project page: the README used a relative image path,
+      which resolves to an HTML page on PyPI. It now uses an absolute raw-content URL. Released as
+      0.2.13 because published PyPI versions are immutable.
+
+
+      Install or upgrade with:
+
+
+      ```bash
+
+      pipx install --force meshtui
+
+      # or
+
+      uv tool install --force meshtui
+
+      ```
+  - version: v0.2.12
+    name: MeshTUI 0.2.12
+    datetime: '2026-12-31T08:11:59Z'
+    url: https://github.com/ekollof/meshtui/releases/tag/v0.2.12
+    prerelease: false
+    notes: >-
+      ### TCP proxy robustness
+
+      - The proxy now honors its `auto_reconnect` / `reconnect_delay` / `max_reconnect_attempts`
+      config (previously parsed but unused): a missing or dropped serial device is retried in the
+      background while TCP clients stay connected, and the daemon exits nonzero after the attempt
+      budget is exhausted. `max_clients` is enforced, TCP frame parsing resyncs on the frame marker,
+      broadcasts no longer stall behind one slow client, and serial frames are dispatched in wire
+      order through a queue.
+
+      - Fixed a serial connect hang: an RTS ioctl failure in `connection_made` aborted the callback
+      before the connected event was set, delaying every connect by the full timeout.
+
+
+      ### Device Settings layout
+
+      - Fixed fields overflowing off the right edge of the Device Settings tab (longitude was
+      unreachable at any terminal size). Inputs now share their row width, rows stack vertically in
+      compact mode, and the tab scrolls on short terminals (#15).
+
+
+      ### BLE pairing
+
+      - Reworked the BLE connection dialog into a two-step flow: pick a device, then enter the PIN
+      in a focused prompt. The PIN field is no longer buried below the scan list, and **No PIN** /
+      **Esc** make already-paired devices and backtracking straightforward.
+
+
+      ### Desktop notifications
+
+      - Switched from `notify2`/`dbus-python` to **jeepney**, a pure-Python D-Bus client.
+      Notifications now work without `notify-send`, native build packages, or the `notifications`
+      extra; they are enabled automatically when a freedesktop notification daemon is available on
+      the session bus.
+
+
+      ### Connection recovery
+
+      - Added **Reconnect** and **Connect Serial** buttons to the sidebar so a serial companion can
+      be retried after the initial auto-connect fails. Reconnect (also `F5`) retries the last serial
+      port, BLE address, or TCP endpoint; Connect Serial lists available ports and accepts a custom
+      path/baudrate.
+
+
+      ### Documentation
+
+      - Enabled GitHub Discussions and added a [wiki](https://github.com/ekollof/meshtui/wiki)
+      documenting all features, plus mock screenshots (fictional demo data) in the README and on the
+      project website.
+
+
+      Install or upgrade with:
+
+
+      ```bash
+
+      pipx install --force meshtui
+
+      # or
+
+      uv tool install --force meshtui
+
+      ```
