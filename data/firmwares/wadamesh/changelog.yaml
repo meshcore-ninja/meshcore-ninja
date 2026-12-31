@@ -1,7 +1,87 @@
 source: github
 repo: ALLFATHER-BV/wadamesh
-updatedAt: '2026-12-30T23:42:03.710Z'
+updatedAt: '2026-12-31T19:45:10.942Z'
 releases:
+  - version: beta_118
+    name: wadamesh beta_118
+    datetime: '2026-12-31T13:01:37Z'
+    url: https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_118
+    prerelease: true
+    notes: >-
+      Test build, on top of beta_117. The **stable** build stays beta_116.
+
+
+      Flash it at **[wadamesh.com](https://wadamesh.com/#install)** (switch the toggle to Beta), or
+      update on the device if you have "Get test builds (beta)" turned on.
+
+
+      ### Blocking and spam
+
+
+      - **Settings > Blocking & spam**, a page of its own: everyone you blocked in one list (tap a
+      name to unblock it), block lists, your own blocked words and what was hidden recently.
+
+      - **Block lists** work like an ad blocker's lists: plain text lists of spam words and bot
+      names that others keep. Every device has the wadamesh community list, on by default; **Add a
+      list** offers the public lists wadamesh publishes, or any http:// address. Each list can be
+      turned off, updated or removed, and **View entries** shows every line, so you can see exactly
+      what a list hides. Fetched over Wi-Fi about once a day, kept on the device, combined with your
+      own words. The format is plain text, one entry per line ([how to write
+      one](https://github.com/ALLFATHER-BV/wadamesh/blob/main/deploy/apps/spam/README.md)).
+
+      - **My blocked words:** whole words in the message or the sender's name, any case; `word*`
+      matches the start of a word and `name:Some Bot` hides one sender. **Hide repeats** and **Mute
+      floods** are there too, off by default.
+
+      - **Recently hidden** lists the last ten hidden messages with the reason and the list that
+      matched.
+
+      - **Blocking from a contact card** now also stops that contact's channel posts. It used to
+      store only their key, and a channel post carries the sender's name, so their posts kept
+      arriving (reported on Discord).
+
+      - The blocked list holds **48 names** instead of 16, and Block says when it is full.
+
+
+      ### Fixes
+
+
+      - **T-Deck and T-Deck Plus:** the keyboard light stays dark after Power off again. beta_117
+      held the radio's select line high while off, which kept the keyboard's light glowing (reported
+      on Discord).
+
+      - **Installed apps:** room for 160 instead of 64. Past 64, an installed app kept its Get
+      button and the app list stopped (#1044, reported by @ntb1994). Installed apps are listed A to
+      Z.
+
+      - **Language:** choosing one in Settings downloads its file first, then restarts, and says
+      when Wi-Fi is missing. On boards without built-in translations the screen could stay English
+      while Settings named the language (#1048, reported by @HB3YDM).
+
+      - **Wio Tracker L2:** the backlight driver is set up in full on every wake, when a write to it
+      fails and every 10 seconds, so a screen that lost it no longer stays black until a power cycle
+      (#1038, reported by @stevemarshall1567-glitch).
+
+      - **Site check 1.1** says where to allow hardware access, and the permission prompt says it
+      covers scanning the band (#1047, reported by @ei4gnb).
+
+      - **Web:** pages with few links scroll and take typing at full speed on the T-Display P4
+      again.
+
+      - The app drawer no longer slides sideways when the trackball moves the focus, and a
+      two-second pause about 15 seconds after every start is gone.
+
+
+      ### Store and screensaver
+
+
+      - **The Store** is in the first row of the app drawer, and its badge counts app updates
+      without opening the Store. Mentions moves to the second row.
+
+      - **Screensaver: Dark during Do Not Disturb** (#1046, asked for by @Jess-39).
+
+
+      The Lua harness runs MECP v1.6.1's test vectors, by @Blake-Latchford (#1043).
   - version: beta_116
     name: wadamesh beta_116 (stable)
     datetime: '2026-12-29T11:32:18Z'
@@ -1591,83 +1671,3 @@ releases:
 
 
       Please report what you find with "Send a test report" in Settings, or an issue here.
-  - version: beta_98
-    name: wadamesh beta_98
-    datetime: '2026-10-18T18:30:07Z'
-    url: https://github.com/ALLFATHER-BV/wadamesh/releases/tag/beta_98
-    prerelease: true
-    notes: >-
-      Test build, on top of beta_97. Stable stays **beta_85**.
-
-
-      Flash it at **[flasher.wadamesh.com](https://flasher.wadamesh.com)** (switch the toggle to
-      Beta), or update on the device if you have "Get test builds (beta)" turned on.
-
-
-      ## New
-
-
-      - **Repeater and room server admin.** The Admin button on a repeater or room server now opens
-      a full admin app instead of a password box and a raw console. Log in as admin or guest (a
-      remembered password logs in at once), then see the node's status, firmware and owner, its
-      neighbours (newest or strongest), telemetry and the access list, change roles, edit identity
-      and location, radio, repeating and limits, adverts, passwords and regions, and run actions: an
-      advert, a clock sync, discovering neighbours, resetting counters, a reboot or a firmware
-      update. The old console stays under Advanced.
-
-      - **wadamesh in your browser.** The same touch UI runs at
-      **[app.wadamesh.com](https://app.wadamesh.com)** and drives your own MeshCore node over USB or
-      Bluetooth (Chrome or Edge), or a wadamesh or meshcomod node over Wi-Fi from
-      [wifi.app.wadamesh.com](http://wifi.app.wadamesh.com). Map, Store and Lua apps, backups and
-      your device's location included, chats kept in the browser, portrait on phones, and a demo
-      mesh when no node is connected. More on
-      [wadamesh.com/webclient.html](https://wadamesh.com/webclient.html).
-
-      - Settings, Theme, Background has a **Glass tiles** switch (on by default); off draws the Home
-      tiles solid.
-
-      - Large screens in landscape (T-Display P4, Tanmatsu, CrowPanel 5.0 and 10.1): the empty
-      message box is one line tall and grows as you type.
-
-
-      ## Fixes
-
-
-      - **Firmware updates over Wi-Fi no longer stop at 0% and restart the device.** The download
-      waited without yielding, so a slow start tripped the task watchdog. The image is now copied in
-      small blocks, and the update gives up cleanly after 15 seconds without data (#689, reported by
-      @Hixsten on a T-Deck Plus).
-
-      - **Backups get one name, `meshcore-backup-<date>`,** and a device without a set clock numbers
-      them instead of overwriting an earlier one (#688 by @oumike, for #686 reported by @zomgugoff).
-      On the Tanmatsu the free name is found by opening the file, since its storage reports existing
-      files as missing.
-
-      - **T-Display P4: a Wi-Fi chip that stops answering is reset and rejoins on its own.** Units
-      running LilyGo's factory ESP-AT image lost Wi-Fi after about an hour, with empty scans and
-      Connect doing nothing until a reboot (#685, reported by @william-stearns). Not yet checked on
-      a unit that shows the problem, so please report.
-
-      - Companion sync: a node keeps a sync position for up to 8 apps. When all 8 were taken, a new
-      app was never synced at all; the slot of the app that synced longest ago is now reused.
-
-
-      ## Boards
-
-
-      - **SenseCAP Indicator D1L** is a new board in the web flasher (#682 by @Confituurke): ST7701S
-      screen, FT6336 touch and the SX1262 radio behind the TCA9535 expander. Power off is hidden, as
-      nothing on the board can wake it again.
-
-      - **CrowPanel Advanced 10.1: touch works.** The SD card driver claimed pin 45, the touch
-      controller's data line, and shut the touch bus down after the first card check. Map tiles are
-      kept on the board's own storage and the boot is quieter. Still experimental, so please report
-      what works.
-
-      - **T-Display P4:** Radio settings has "Always use the external antenna (MMCX)", which asks
-      first with a warning, and the control panel has an Antenna tile.
-
-
-      The admin app was checked on a LilyGo T-Deck against a real repeater (guest login). Every
-      other board builds. Please report what you find with "Send a test report" in Settings, or an
-      issue here.

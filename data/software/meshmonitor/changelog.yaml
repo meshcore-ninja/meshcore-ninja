@@ -1,7 +1,130 @@
 source: github
 repo: Yeraze/meshmonitor
-updatedAt: '2026-12-30T05:29:18.430Z'
+updatedAt: '2026-12-31T19:45:27.612Z'
 releases:
+  - version: v4.18.5-rc3
+    name: v4.18.5-rc3
+    datetime: '2026-12-31T14:25:48Z'
+    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.5-rc3
+    prerelease: true
+    notes: >-
+      # MeshMonitor v4.18.5-rc3
+
+
+      > [!WARNING]
+
+      > This is a **pre-release** for testing. Don't run it on a production instance you can't roll
+      back.
+
+
+      ## Summary
+
+
+      The Packet Monitor and Unified Packet Monitor let you resize, reorder and hide columns, and
+      scrolling sideways no longer shows blank space. OIDC logins no longer fail at random with
+      "Invalid session state". MeshCore message history now follows the channel instead of its slot
+      number, so a new channel in a reused slot no longer shows the old channel's messages. A
+      MeshCore channel removed from the companion stays in the channel list, read-only, until you
+      clear its messages. MeshCore reactions show who sent each one. A node's MQTT settings open
+      with a short guide to the setup you need, and the docs have a new etiquette page for bots,
+      scripts and add-ons.
+
+
+      ## Features
+
+      - Packet Monitor and Unified Packet Monitor: resize, reorder and hide columns, with tighter
+      default widths (#7012)
+
+      - MeshCore: removed channels stay in the list, read-only, until you clear their messages
+      (#7007)
+
+      - MeshCore: each reaction chip shows who sent it (#7006)
+
+      - MQTT: a short guide in the node's MQTT settings, and docs that explain each option (#7002)
+
+
+      ## Bug Fixes
+
+      - OIDC: signing in no longer fails at random with "Invalid session state" (#7011)
+
+      - MeshCore: message history follows the channel, not its slot number (#7007)
+
+      - Packet Monitor: scrolling sideways shows the rest of the columns, and the header stays in
+      view (#7012)
+
+
+      ## Documentation
+
+      - Bot, script and add-on etiquette page, linked from the app (#7001)
+
+
+      ## CI/DevOps
+
+      - Version bump (#7013)
+
+
+      ## Dependencies
+
+      - tar 8.2.3 (#7000)
+
+
+      ## Issues Resolved
+
+      - #7003 MeshCore: a reused slot inherits a deleted channel's messages
+
+      - #7004 MeshCore: keep removed channels with stored messages in the channel list
+
+      - #7005 MeshCore: show the reactor's name inside reaction chips
+
+      - #7008 Packet Monitor: blank horizontal scroll, and column resize, reorder and hide
+
+      - #7010 OIDC login randomly fails with "Invalid session state"
+
+
+      Thanks to @maxhayim for the MQTT guide and the etiquette page, and @cdemi for the detailed
+      OIDC report.
+
+
+      ## Upgrade Notes
+
+      - Adds migration 276 (channel names for removed MeshCore channels). It runs on start.
+
+      - An OIDC login in progress during the upgrade has to be started again.
+
+
+      **Full Changelog**: https://github.com/Yeraze/meshmonitor/compare/v4.18.5-rc2...v4.18.5-rc3
+
+
+      ## 🚀 MeshMonitor v4.18.5-rc3
+
+
+      ### 📦 Installation
+
+
+      **Docker (recommended):**
+
+      ```bash
+
+      docker run -d \
+        --name meshmonitor \
+        -p 8080:3001 \
+        -v meshmonitor-data:/data \
+        ghcr.io/Yeraze/meshmonitor:4.18.5-rc3
+      ```
+
+
+      ### 🧪 Testing
+
+      ✅ All tests passed
+
+      ✅ TypeScript checks passed
+
+      ✅ Docker images built for linux/amd64, linux/arm64, linux/arm/v7
+
+
+      ### 📋 Changes
+
+      See commit history for detailed changes.
   - version: v4.18.5-rc2
     name: v4.18.5-rc2
     datetime: '2026-12-30T03:26:06Z'
@@ -2281,112 +2404,3 @@ releases:
       ### 📋 Changes
 
       See commit history for detailed changes.
-  - version: v4.18.1
-    name: v4.18.1
-    datetime: '2026-12-01T01:50:53Z'
-    url: https://github.com/Yeraze/meshmonitor/releases/tag/v4.18.1
-    prerelease: false
-    notes: >-
-      # MeshMonitor v4.18.1
-
-
-      ## Summary
-
-
-      v4.18.1 rolls up ten release candidates of work since v4.18.0. Unified Messages can now send:
-      a composer, replies, tapbacks and delivery status, with a rate limit, a send audit and a
-      per-user sender list. Walkabout coverage arrives: capture phone or host GPS (gpsd / serial
-      NMEA) positions, view coverage on an H3 hex map with per-source SNR bands, and import or
-      export sessions and Coverage Report CSV/GeoJSON. MCOimg IM3/IM4 images now render in chat and
-      can be inserted from the composer on both Meshtastic and MeshCore. Solar monitoring is rebuilt
-      per node on Open-Meteo sunlight and cloud cover, and telemetry charts can show each node's own
-      time zone. MeshCore gains Auto Resend until the required repeaters hear a message, a queue for
-      manual actions that waits for the next RF slot, guided `start ota` for repeaters and room
-      servers, room-post clearing and re-sync, and per-node battery chemistry for an estimated
-      battery percent. A new read-only Firmware Status report checks MeshCore releases, with a
-      per-source release channel. The Telemetry Dashboard gets a per-panel detail view with
-      drag-to-zoom and a node picker for new widgets, and automations gain AI channel summaries,
-      with a ready-made AI Conversation Summary template in the gallery. Several scheduler bugs
-      where a settings save re-timed or disabled Auto Traceroute, Time Sync, remote admin scans, key
-      repair and LocalStats are fixed. The LXC template is smaller, and `meshmonitor-update` can
-      install a pre-built runtime and never leaves the app down.
-
-
-      ## Upgrade Notes
-
-
-      - **Anonymous sending is now opt-in (#6502).** If you gave the `anonymous` account
-      channel/messages write grants so visitors could send, turn on **Settings → Public instance →
-      Allow anonymous sending** after upgrading; until then those sends get 401.
-
-      - **forecast.solar is removed (#6555).** Solar estimates now come from Open-Meteo per node;
-      review the new Open-Meteo settings. See the blog post from #6561 for details.
-
-      - **Helm chart default node IP is now empty (#6467).** Set `meshtasticNodeIp` (or configure
-      sources in the UI) if you relied on the old placeholder.
-
-
-      ## Features
-
-
-      - Unified Messages send groundwork: rate limit, send audit, sender list (#3045 P1) #6492
-
-      - Send composer on Unified Messages (#3045 P2) #6494
-
-      - Reply, tapback and delivery status on Unified Messages (#3045 P3) #6496
-
-      - Walkabout capture and storage (#5891 P1) #6570
-
-      - Walkabout H3 hex map (#5891 P2) #6572
-
-      - Import Coverage Report CSV/GeoJSON (#5891 P3) #6574
-
-      - Repeaters only chip on all map panels (#5891 P4) #6576
-
-      - Per-source SNR bands for the walkabout hex map #6580
-
-      - Export and import walkabout sessions #6581
-
-      - Walkabout host GPS position source via gpsd or serial NMEA #6607
-
-      - MCOimg: render IM3 images in chat #6587
-
-      - MCOimg: render IM4 images with captions #6589
-
-      - MCOimg: insert IM3/IM4 images from the composer #6590
-
-      - MCOimg: show image messages as a label in previews and notifications #6597
-
-      - Per-node Open-Meteo sunlight + cloud cover backend #6554
-
-      - Open-Meteo settings, per-node chart overlay and Analysis report; remove forecast.solar #6555
-
-      - Per-node time zone for telemetry charts #6556
-
-      - Node time zone on Unified Telemetry, packet-rate, transport and trace SNR charts #6560
-
-      - Telemetry per-panel detail modal with own range and drag-to-zoom #6601
-
-      - Dashboard Add Widget node picker with optional telemetry query #6602
-
-      - Per-node battery chemistry and estimated battery percent #6603
-
-      - AI channel summaries automation step #6584
-
-      - AI Conversation Summary template in the Automation Template Gallery #6622
-
-      - Automation Engine honors the per-source airtime cutoff #6476
-
-      - Point built-in automations at the Automation Engine #6475
-
-      - Script Secrets store for user-script API keys #6477
-
-      - MeshCore: Auto Resend until the required repeaters hear it #6488
-
-      - MeshCore: manual actions queue for the next RF slot with a countdown #6497
-
-      - MeshCore: clear stored room posts and re-sync #6582
-
-      - MeshCore: show last-hop SNR/RSSI in 
-
-      …
