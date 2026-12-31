@@ -1,7 +1,79 @@
 source: github
 repo: swannman/meshcore64
-updatedAt: '2026-10-22T19:49:34.056Z'
+updatedAt: '2026-12-31T02:16:43.147Z'
 releases:
+  - version: v0.2.0
+    name: v0.2.0 — Scrollback, long messages, reliability fixes
+    datetime: '2026-12-31T00:08:53Z'
+    url: https://github.com/swannman/meshcore64/releases/tag/v0.2.0
+    prerelease: false
+    notes: >-
+      A reliability and usability release. The protocol layer and the message display were
+      restructured, and the program now has automated protocol tests.
+
+
+      ### New
+
+      - **Long messages** — the input line scrolls sideways, up to the radio's limit (about 150
+      characters); received messages are word-wrapped
+
+      - **Scrollback** — F4 / F6 page through earlier messages in any conversation
+
+      - **Unread marker and chime** — the status bar shows how many other conversations have new
+      messages; F8 jumps to the next one
+
+      - **A conversation per contact** — DMs from someone not in the contact list open their own
+      conversation, named after their key (e.g. `?a1b2c3`)
+
+      - **Delivery status** — a message the radio refuses, or a DM that is never acknowledged, turns
+      red; a late acknowledgement still turns it green
+
+      - Non-ASCII characters (emoji, accents) show as `?` instead of disappearing
+
+
+      ### Fixed
+
+      - Pressing RESTORE after a reconnect could hang the machine
+
+      - A message could be lost if the radio's reply arrived late
+
+      - Radios with more than 32 contacts confused the client; only chat contacts are loaded now
+      (the 32 most recently heard), not repeaters, room servers or sensors
+
+      - DMs from unknown senders, or from contacts beyond the eighth, landed in the wrong
+      conversation
+
+      - Outgoing timestamps now come from the radio's clock
+
+      - Connecting is faster and fails promptly on a wrong address: the modem's CONNECT / NO CARRIER
+      reply is now read
+
+      - Serial input was never actually discarded where the code meant to; receive buffer overflow
+      is now detected
+
+
+      ### For developers
+
+      - `make test` runs the protocol tests on the host; `make d64` builds the disk image
+
+      - `tools/fake_companion.py` is a stand-in radio for testing without hardware
+
+      - GitHub Actions builds the program and disk image on every push
+
+
+      ### Requirements
+
+      - Commodore 64 with SwiftLink cartridge at `$DE00` set to NMI (or Ultimate 64 / 1541 Ultimate,
+      or VICE)
+
+      - MeshCore companion radio reachable over TCP (WiFi companion firmware)
+
+
+      ### Downloads
+
+      - **meshcore64.d64** — Disk image, ready to load on real hardware or VICE
+
+      - **meshcore64.prg** — Standalone PRG file
   - version: v0.1.0
     name: v0.1.0 — Initial Release
     datetime: '2026-03-09T04:42:15Z'
