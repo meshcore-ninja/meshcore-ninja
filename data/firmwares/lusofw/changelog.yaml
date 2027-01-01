@@ -1,7 +1,84 @@
 source: github
 repo: Meshcore-Portugal/lusofw
-updatedAt: '2026-12-25T19:37:59.489Z'
+updatedAt: '2027-01-01T01:15:09.444Z'
 releases:
+  - version: v2026.11.1-rc5-7ba09f5
+    name: v2026.11.1-rc5-7ba09f5
+    datetime: '2026-12-31T21:25:16Z'
+    url: https://github.com/Meshcore-Portugal/lusofw/releases/tag/v2026.11.1-rc5-7ba09f5
+    prerelease: true
+    notes: >-
+      Automated dev prerelease of dev@7ba09f5 for v2026.11.1-rc5.
+
+
+
+      Baseado em MeshCore v1.19.0
+
+      main@a2921870ce519bc05db29e1a8aa6d717ba19624c
+
+
+      ### Funcionalidades
+
+
+      - UPSTREAM: Sincronizado com MeshCore v1.19.0 (companion/repeater/room-server). O upstream
+      passa a descartar sempre os pacotes cujo cabeçalho LoRa indique que não têm CRC; a verificação
+      própria do lusofw (`lastRxHasCRC`, com rejeição em caso de erro do driver) foi removida e a
+      flag `LUSOFW_PACKET_FILTER` passa a cobrir apenas o alinhamento do texto cifrado.
+
+      - UPSTREAM: Sincronizado com MeshCore v1.18.0 (companion/repeater/room-server). Os comandos de
+      rádio (`set/get af`, `dutycycle`, `tx`, `int.thresh`, `cad`, `rxdelay`, `txdelay`,
+      `direct.txdelay`, `agc.reset.interval`, `multi.acks`, `radio.rxgain`, `path.hash.mode`) passam
+      a ser tratados por `CommonRadioPrefs`; `set tx`, `set af` e `set dutycycle` continuam a
+      bloquear o AutoRegions (`radio_manual`).
+
+
+      - NRF52: `start ota` reinicia sempre para o bootloader, que faz a actualização. O serviço BLE
+      DFU do firmware foi removido, o que liberta cerca de 34 KB de flash nos repetidores. O GDFU
+      abre o DFU por rádio; o Adafruit e o OTAFIX abrem o DFU por BLE. A resposta é `OK:
+      0x<target_id>`, os 32 bits inferiores do endereço BLE. **Atenção:** o nó sai da rede enquanto
+      o bootloader espera. O OTAFIX 2.3 não tem timeout e só volta ao firmware depois de uma
+      actualização ou de um reset, por isso não envie `start ota` a um nó remoto com OTAFIX.
+
+      - DOCS: As FAQ passam a recomendar o bootloader GDFU em vez do OTAFIX nas placas nRF52 com
+      SX1262. O OTAFIX fica indicado apenas para o T1000-E, que o GDFU não suporta.
+
+
+      - REPETIDOR: Adicionada uma ponte sem fios de 2,4 GHz para placas nRF52 (flag de build
+      `WITH_NRF52_WIRELESS_BRIDGE`), portada do PR
+      [meshcore-dev/MeshCore#3514](https://github.com/meshcore-dev/MeshCore/pull/3514). Dois
+      repetidores próximos trocam pacotes pelo rádio interno do nRF52 e podem usar parâmetros LoRa
+      diferentes. Nestes builds, a ponte está ligada por omissão. `set bridge.channel` aceita 1-3
+      (2482, 2450 e 2424 MHz) e o novo `set bridge.txpower` aceita de -20 a 8 dBm (4 por omissão). A
+      ponte não comunica com pontes ESP-NOW. Reinicia-se quando o cristal de alta frequência (HFXO)
+      pára, o que acontece ao desligar o cabo USB. O port inclui o commit `1b396058` do PR, que
+      retira o endereço do CRC de hardware (anomalia 245 do nRF52840) e altera o formato no ar: as
+      placas com uma versão anterior da ponte têm de ser actualizadas.
+
+
+      - ADVERTS: Com a flag de build `LUSOFW_ADVERT_VERSION` (activa por omissão), os adverts passam
+      a incluir a versão do lusofw em 2 bytes, no campo `feature 2`. Um bit distingue as builds
+      oficiais de todas as outras. O nome do nó nunca é encurtado. Nos repetidores cujo nome não
+      deixa espaço, um em cada sete flood adverts agendados leva a versão e a localização em vez do
+      nome. Os companions ignoram esse advert e mantêm o nome do contacto. As ferramentas com
+      `meshcore.js` 1.11.0 ou anterior têm de ser actualizadas, porque mostram estes bytes no início
+      do nome.
+
+
+      - CLIENTE: Os companions SenseCAP MeshTracker X1, SenseCAP Solar P1, Seeed T1000-E e Wio
+      Tracker L1 passam a incluir GPS. O companion Heltec T1 deixa de o incluir.
+
+
+      - REPETIDOR: Com a flag de build `LUSOFW_PACKET_FILTER` (activa por omissão), adicionado
+      filtro de reencaminhamento por tipo de pacote (`set filter <tipo> ...`). Para cada tipo de
+      payload (`req`, `resp`, `txt`, `ack`, `advert`, `grp_txt`, `grp_data`, `anon_req`, `path`,
+      `trace`, `multipart`, `control`, `raw`) é possível proibir o reencaminhamento (`deny` para
+      tudo, `deny flood` ou `deny direct` para um só tipo de rota) e, apenas para floods, limitar o
+      número de saltos (`hops <n>`) ou aplicar uma quota por período que permite rajadas (`rate
+      <soft> <hard>`): os primeiros `soft` pacotes saem de imediato, entre `soft` e `hard` sai um
+      pacote a cada `período / (hard - soft)` e, atingido `hard`, o tipo deixa de ser reencaminhado
+      até saírem da janela os pacotes mais antigos. O período (`set filter.p
+
+      …
   - version: v2026.11.1-rc4-0234f6e
     name: v2026.11.1-rc4-0234f6e
     datetime: '2026-12-25T15:48:59Z'
@@ -1287,9 +1364,3 @@ releases:
 
       - Add support for the Seeed P1 Pro bridge type
       - Restrict the “01” advert reduction to repeaters only
-  - version: v2026.5.1
-    name: v2026.5.1
-    datetime: '2026-05-22T16:26:25Z'
-    url: https://github.com/Meshcore-Portugal/lusofw/releases/tag/v2026.5.1
-    prerelease: false
-    notes: "## [v2026.5.1] - 22/05/2026\r\n\r\nBased on MeshCore v1.15.0\r\nmain@ecd0cfc1c133aad93e65257f002151591f6bcfd9\r\n\r\n### Features\r\n\r\n- Update versioning scheme to year.month.release format (e.g. 2026.5.1)\r\n- Include Lora longer preamble #1954 to improve 868MHz performance in Portugal\r\n- Reduce advert rate from 3 to 1 within the permitted broadcast window\r\n- Prevent advert from mobile repeaters identified with (01)\r\n\r\n**Full Changelog**: https://github.com/Meshcore-Portugal/lusofw/compare/v0.0.7...v2026.5.1"
