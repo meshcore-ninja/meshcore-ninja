@@ -1,7 +1,54 @@
 source: github
 repo: MeshCore-Beacon/beacon-server
-updatedAt: '2026-12-16T02:00:36.135Z'
+updatedAt: '2027-01-01T23:28:44.871Z'
 releases:
+  - version: v2.3.6
+    name: v2.3.6
+    datetime: '2027-01-01T22:56:49Z'
+    url: https://github.com/MeshCore-Beacon/beacon-server/releases/tag/v2.3.6
+    prerelease: false
+    notes: >-
+      Beacon Server 2.3.6 uses `https://push.mcbeacon.net` as the default push relay. [Beacon
+      documentation](https://mcbeacon.net/) has moved to its new home.
+
+
+      ## For self-hosters
+
+
+      **An upgrade keeps your configured relay address.** Check `alerts.push.server` in
+      `data/app/config.yaml` on the API host.
+
+
+      - **Old official address** (`https://push.meshcorebeacon.ca`) · Change the existing line under
+      `alerts.push` to `server: https://push.mcbeacon.net` and run `docker compose restart app` in
+      the stock Compose stack. Both names currently reach the same relay.
+
+      - **No address configured** · Upgrade to 2.3.6 to use the new default.
+
+      - **Custom relay or already using the new address** · Leave your configuration as it is.
+
+
+      Keep your Push ID and `BEACON_PUSH_SECRET`. You do not need to register again. With push
+      enabled, check `features.push.server` at `/api/v1/info` to verify the address your server
+      advertises.
+
+
+      ## Upgrading from 2.3.5
+
+
+      If you pin the server image, change its tag to `2.3.6`. Follow the [upgrade
+      guide](https://mcbeacon.net/admin/maintain/update/) to pull and recreate the app. A restart
+      alone only reloads configuration.
+
+
+      There are no new database migrations. Web stays at 2.3.5 and the minimum supported Web and
+      Mobile versions remain 2.3.4. Mobile 2.3.6 keeps existing phone registrations when the server
+      switches between the two official addresses.
+
+
+      [Push setup and
+      verification](https://mcbeacon.net/admin/features/alerts/#move-an-existing-server-to-pushmcbeaconnet)
+      · [Version notes](https://mcbeacon.net/reference/versions/2.3/)
   - version: v2.3.5
     name: v2.3.5
     datetime: '2026-12-16T00:15:45Z'
@@ -776,11 +823,3 @@ releases:
     url: https://github.com/MeshCore-Beacon/beacon-server/releases/tag/v1.5.0
     prerelease: false
     notes: "## Testing\r\n\r\nThis release is primarily a testing overhaul, bringing project coverage from minimal to ~46% with a solid foundation across all major layers.\r\n\r\n### Infrastructure\r\n\r\n- Introduced `sqlc.Querier` interface in `db.Store`, enabling mock-based testing of the database layer without a real PostgreSQL connection\r\n- Added `gomock`-generated mock for `sqlc.Querier` at `db/sqlc/mock`\r\n- Converted `stubReader` in handlers tests to a configurable struct with function fields, eliminating the need for a separate `funcReader` type\r\n- CI coverage filtering now correctly excludes generated code (`db/sqlc`, `docs`, `iatadb/gen`) for accurate badge reporting\r\n\r\n### Coverage by package\r\n\r\n- `db` — store mapping logic, pagination, nil pointer handling, conditional field mapping, type conversions across channels, observers, nodes, packets, traces, routes, scopes, stats, and IATAs\r\n- `internal/api/handlers` — validation paths and happy paths across all handlers including messages, packets, observers, nodes, stats, routes, scopes, and traces\r\n- `internal/cache` — `getOrSet` cache hit/miss/error/corrupt-entry behaviour, TTL resolution fallback chain, node and observer invalidation\r\n- `internal/config` — YAML loading, config seeding, default resolution extracted into testable `Resolve` function\r\n- `internal/hub` — full runtime behaviour including broadcast, subscription lifecycle, lagged notification, OR-scope semantics\r\n- `internal/ingest` — pure function coverage for payload parsing, transport code derivation, capability detection, observer type normalisation\r\n- `internal/keystore` — key derivation, fingerprinting, store lookup, `EntryExists` (moved from `main`)\r\n- `internal/scopestore` — load, replace, copy-on-read semantics\r\n- `internal/background` — scheduler task execution and context cancellation\r\n- `internal/ws` — IP limiter acquire/release/cleanup logic\r\n\r\n## Refactoring\r\n\r\n- `config.Resolve()` extracted from `main.go` to derive runtime defaults with fallback chain — now tested and used at startup\r\n- `keystore.EntryExists()` moved from `main.go` into the keystore package where it belongs\r\n\r\n**Full Changelog**: https://github.com/MeshCore-Beacon/beacon-server/compare/v1.4.1...v1.5.0"
-  - version: v1.4.1
-    name: v1.4.1 assets only
-    datetime: '2026-06-12T18:29:36Z'
-    url: https://github.com/MeshCore-Beacon/beacon-server/releases/tag/v1.4.1
-    prerelease: false
-    notes: >-
-      Most recent release with code changes was
-      https://github.com/MeshCore-Beacon/beacon-server/releases/tag/v1.4.0

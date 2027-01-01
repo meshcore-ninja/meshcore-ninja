@@ -1,7 +1,165 @@
 source: github
 repo: ipnet-mesh/meshcore-hub
-updatedAt: '2026-12-29T23:14:16.469Z'
+updatedAt: '2027-01-01T23:28:48.171Z'
 releases:
+  - version: v0.23.0
+    name: v0.23.0
+    datetime: '2027-01-01T23:13:15Z'
+    url: https://github.com/ipnet-mesh/meshcore-hub/releases/tag/v0.23.0
+    prerelease: false
+    notes: >-
+      Fixes the new Repeaters page on busy meshes, and tidies up the main menu. Upgrading is
+      recommended, especially if you run v0.22.0.
+
+
+      ## ⚠️ Before you upgrade
+
+      - **From v0.22.0:** there are no migrations and no settings to change.
+
+      - **From v0.21.0 or earlier:** the v0.22.0 steps still apply, including backing up your
+      database. See the [upgrade
+      guide](https://github.com/ipnet-mesh/meshcore-hub/blob/v0.23.0/docs/upgrading.md).
+
+      - **The first statistics update can be slow.** On a busy mesh, allow several minutes for each
+      day of raw packets you hold.
+
+
+      ## Highlights
+
+      - **Repeaters page no longer left empty:** a day's statistics could fail to save if an
+      inactive node was being cleaned up at the same time.
+
+      - **Much faster statistics:** updates now add only new packets. On a mesh with 220,000 packet
+      receptions a day, a regular update went from about 8 minutes to 9 seconds.
+
+      - **Slightly delayed figures:** today's statistics run about two minutes behind, and each day
+      is recounted in full once it ends.
+
+      - **Smaller main menu:** pages are grouped under Network, Activity and Community, so the site
+      name is no longer squeezed out. On phones, every page is still one tap away. Page addresses
+      haven't changed.
+
+
+
+      ## What's Changed
+
+      * fix(collector): keep path statistics when a node is deleted mid-pass by @jinglemansweep in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/455
+
+      * perf(collector): only add new packets to today's path statistics by @jinglemansweep in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/456
+
+      * feat(web): group the main menu by @jinglemansweep in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/457
+
+
+
+      **Full Changelog**: https://github.com/ipnet-mesh/meshcore-hub/compare/v0.22.0...v0.23.0
+  - version: v0.22.0
+    name: v0.22.0
+    datetime: '2027-01-01T21:31:34Z'
+    url: https://github.com/ipnet-mesh/meshcore-hub/releases/tag/v0.22.0
+    prerelease: false
+    notes: >-
+      See which repeaters carry your mesh, and filter pages by the observers you care about.
+      Upgrading is recommended.
+
+
+      ## ⚠️ Before you upgrade
+
+      - **Back up your database.** Four migrations run automatically. v0.21.0 will not start on the
+      upgraded database, so going back means downgrading the database first or restoring the backup.
+
+      - **Allow some extra disk space.** Repeater statistics use about 10 MB a day at 110,000 packet
+      receptions a day, and 50 MB at 220,000. That is roughly 1 GB and 4 GB at the default 90-day
+      retention. Lower `PATH_STATS_RETENTION_DAYS` to use less.
+
+      - **`area` tags are no longer used.** Observer filters now use observer names and IATA codes,
+      so you can remove the tags. Saved area choices are not carried over.
+
+
+      No settings need changing. See the [upgrade
+      guide](https://github.com/ipnet-mesh/meshcore-hub/blob/v0.22.0/docs/upgrading.md#v0220) for
+      details, including how to go back.
+
+
+      ## Highlights
+
+      - **New Repeaters page:** repeaters ranked by how many packets they relay. History starts from
+      the raw packets you still hold (2 days by default) and builds from there.
+
+      - **Smarter matching:** repeaters that share a short path hash are told apart using the rest
+      of the packet's path. These are marked "Inferred", and some will be wrong.
+
+      - **Relay activity on node pages**, including busiest hours and direct neighbours.
+
+      - **Links on the map:** turn on "Show Links" in the map filters.
+
+      - **Packets by repeater:** find the packets that passed through a particular repeater.
+
+      - **New observer filter** on Adverts, Messages and Repeaters: pick an observer region (IATA
+      code), individual observers, or both. Your choice is remembered. Regions appear once observers
+      are using at least two different codes.
+
+      - **Observers only:** a new filter on the Nodes page, which also shows each observer's IATA
+      code.
+
+
+
+      ## What's Changed
+
+      * feat: repeater insights and topology map by @jinglemansweep in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/436
+
+      * chore(deps): update dependency vite to v8.4.6 by @renovate[bot] in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/432
+
+      * chore(deps): update ghcr.io/astral-sh/uv docker tag to v0.14.0 by @renovate[bot] in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/433
+
+      * chore(deps): update dependency @testing-library/jest-dom to v8 by @renovate[bot] in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/434
+
+      * chore(deps): update dependency jsdom to v31 by @renovate[bot] in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/435
+
+      * chore(deps): update dependency node to v26 by @renovate[bot] in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/437
+
+      * fix(web): keep Routes quality bar at a fixed position in cards by @jinglemansweep in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/431
+
+      * test(collector): fix flaky path stats schedule test by @jinglemansweep in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/442
+
+      * chore(renovate): only rebase PRs when they conflict by @jinglemansweep in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/441
+
+      * fix(deps): update dependency i18next to v27 by @renovate[bot] in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/439
+
+      * fix(deps): update dependency leaflet.markercluster to v2 by @renovate[bot] in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/440
+
+      * fix(deps): update dependency react-chartjs-2 to v6 by @renovate[bot] in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/443
+
+      * fix(deps): update dependency react-i18next to v18 by @renovate[bot] in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/444
+
+      * feat: infer repeaters from packet paths in the leaderboard by @jinglemansweep in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/445
+
+      * feat: filter by observer name and IATA code, including repeaters by @jinglemansweep in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/448
+
+      * feat: replace observer badges with a multi-select dropdown by @jinglemansweep in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/450
+
+      * docs: move unreleased upgrade notes to v0.22.0 by @jinglemansweep in
+      https://github.com/ipnet-mesh/
+
+      …
   - version: v0.21.0
     name: v0.21.0
     datetime: '2026-12-29T22:06:27Z'
@@ -186,15 +344,3 @@ releases:
     url: https://github.com/ipnet-mesh/meshcore-hub/releases/tag/v0.15.6
     prerelease: false
     notes: "## What's Changed\r\n* feat: persist path_hash_bytes column and add packet list filter by @jinglemansweep in https://github.com/ipnet-mesh/meshcore-hub/pull/293\r\n\r\n\r\n**Full Changelog**: https://github.com/ipnet-mesh/meshcore-hub/compare/v0.15.5...v0.15.6"
-  - version: v0.15.5
-    name: v0.15.5
-    datetime: '2026-07-03T21:46:44Z'
-    url: https://github.com/ipnet-mesh/meshcore-hub/releases/tag/v0.15.5
-    prerelease: false
-    notes: "## What's Changed\r\n* feat(web): expandable JSON tree, packet path flow, chart polish by @jinglemansweep in https://github.com/ipnet-mesh/meshcore-hub/pull/292\r\n\r\n\r\n**Full Changelog**: https://github.com/ipnet-mesh/meshcore-hub/compare/v0.15.4...v0.15.5"
-  - version: v0.15.4
-    name: v0.15.4
-    datetime: '2026-07-03T15:30:57Z'
-    url: https://github.com/ipnet-mesh/meshcore-hub/releases/tag/v0.15.4
-    prerelease: false
-    notes: "## What's Changed\r\n* feat(web): locale-aware number formatting + filter panel redesign by @jinglemansweep in https://github.com/ipnet-mesh/meshcore-hub/pull/291\r\n\r\n\r\n**Full Changelog**: https://github.com/ipnet-mesh/meshcore-hub/compare/v0.15.3...v0.15.4"
