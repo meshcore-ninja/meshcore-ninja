@@ -1,7 +1,34 @@
 source: github
 repo: jooray/roadstr
-updatedAt: '2026-12-21T04:37:07.873Z'
+updatedAt: '2027-01-02T19:15:49.806Z'
 releases:
+  - version: v0.7.1
+    name: v0.7.1
+    datetime: '2027-01-02T15:32:13Z'
+    url: https://github.com/jooray/roadbeacon/releases/tag/v0.7.1
+    prerelease: false
+    notes: >-
+      - On a bad network the app no longer opens several connections to the same relay at once. It
+      tries each relay once at a time and waits longer after every failure. A relay that closes the
+      connection is called again.
+
+      - The report dialog closes even when a relay never answers; you then see how many relays took
+      the report.
+
+      - A report sent while Roadbeacon is stopped now has up to ten seconds to reach a first relay,
+      and the app waits for the answers. Before, it gave up about a second after sending. A second
+      tap on Submit no longer makes a second report.
+
+      - The app targets Android 16. Settings also stays open when you turn the phone, and the arrow
+      in Keys brings you back to the main screen.
+
+
+      This version was tested on an Android 16 emulator and with automatic tests only, not on a
+      phone in a car. If something does not work, please open an issue.
+
+
+      APK signing certificate SHA-256:
+      `79750fb49349ec3729be5a3e825507a15e47c6d987e854ae91d5d50a20b3a24d`
   - version: v0.7.0
     name: Roadbeacon 0.7.0
     datetime: '2026-12-21T00:58:01Z'

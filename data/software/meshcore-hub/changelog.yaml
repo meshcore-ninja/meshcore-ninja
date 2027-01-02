@@ -1,7 +1,71 @@
 source: github
 repo: ipnet-mesh/meshcore-hub
-updatedAt: '2027-01-02T13:14:24.034Z'
+updatedAt: '2027-01-02T19:15:39.889Z'
 releases:
+  - version: v0.25.0
+    name: v0.25.0
+    datetime: '2027-01-02T14:42:22Z'
+    url: https://github.com/ipnet-mesh/meshcore-hub/releases/tag/v0.25.0
+    prerelease: false
+    notes: >-
+      The dashboard can now look back over months and years, not just the last week. Upgrading is
+      recommended, and the sooner you do, the sooner your history starts to build.
+
+
+      ## ⚠️ Before you upgrade
+
+      - **Back up your database.** This release adds three tables. Going back to v0.24.0 needs a
+      downgrade command first, which deletes the new statistics.
+
+      - **History starts from what you still hold.** With default settings, that is about 30 days of
+      messages and adverts and one day of packets.
+
+      - **Dashboard charts and totals no longer include today.** They cover complete days (UTC), and
+      are empty for the first few moments until the collector has recorded them.
+
+      - **Node public keys are kept in the statistics,** even after an inactive node is removed. Set
+      `NODE_ACTIVITY_RETENTION_DAYS` to limit how long.
+
+
+      See the [upgrade
+      guide](https://github.com/ipnet-mesh/meshcore-hub/blob/v0.25.0/docs/upgrading.md#v0250) for
+      details.
+
+
+      ## Highlights
+
+      - **Longer views:** switch the whole dashboard between 7 days, 30 days, 90 days, a year and
+      all time, and share the view by its address.
+
+      - **New cards:** active and new nodes, busiest hours, messages by channel, most active nodes,
+      and all-time records.
+
+      - **Comparisons:** see how each figure has changed since the period before.
+
+      - **Click to explore:** click a point on the packets, messages or adverts chart to list what
+      is behind it, while those events are still held.
+
+      - **Faster to appear:** each card loads by itself, so one slow or failed request no longer
+      holds up the page.
+
+      - **Fixed:** past route health could be recorded too low while old packets were being deleted.
+
+
+
+      ## What's Changed
+
+      * feat: keep permanent daily activity statistics by @jinglemansweep in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/464
+
+      * feat: show months and years on the dashboard by @jinglemansweep in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/465
+
+      * docs: add v0.25.0 rollback steps and new dashboard endpoints by @jinglemansweep in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/466
+
+
+
+      **Full Changelog**: https://github.com/ipnet-mesh/meshcore-hub/compare/v0.24.0...v0.25.0
   - version: v0.24.0
     name: v0.24.0
     datetime: '2027-01-02T11:08:54Z'
@@ -428,9 +492,3 @@ releases:
     url: https://github.com/ipnet-mesh/meshcore-hub/releases/tag/v0.15.9
     prerelease: false
     notes: "## What's Changed\r\n* fix(web): sanitize X-User-Name header to prevent 502 on registration by @jinglemansweep in https://github.com/ipnet-mesh/meshcore-hub/pull/298\r\n\r\n\r\n**Full Changelog**: https://github.com/ipnet-mesh/meshcore-hub/compare/v0.15.8...v0.15.9"
-  - version: v0.15.8
-    name: v0.15.8
-    datetime: '2026-07-04T14:21:41Z'
-    url: https://github.com/ipnet-mesh/meshcore-hub/releases/tag/v0.15.8
-    prerelease: false
-    notes: "## What's Changed\r\n* Updated Observer Documentation/Examples by @jinglemansweep in https://github.com/ipnet-mesh/meshcore-hub/pull/296\r\n* feat: add packet breakdown charts to dashboard by @jinglemansweep in https://github.com/ipnet-mesh/meshcore-hub/pull/297\r\n\r\n\r\n**Full Changelog**: https://github.com/ipnet-mesh/meshcore-hub/compare/v0.15.7...v0.15.8"

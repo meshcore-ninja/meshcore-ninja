@@ -1,7 +1,83 @@
 source: github
 repo: MarekWo/mc-webui
-updatedAt: '2026-11-30T20:56:23.903Z'
+updatedAt: '2027-01-02T19:15:35.511Z'
 releases:
+  - version: v2.21.0
+    name: mc-webui 2.21.0
+    datetime: '2027-01-02T17:18:28Z'
+    url: https://github.com/MarekWo/mc-webui/releases/tag/v2.21.0
+    prerelease: false
+    notes: >-
+      **The next release is 3.0, and it needs preparation.** It adds a login and converts the
+      database, so 2.x cannot use your data afterwards. This version is the one that warns you:
+      install it before 3.0 comes out. What to prepare: [Upgrading to
+      3.0](https://github.com/MarekWo/mc-webui/blob/main/docs/upgrade-to-3.0.md).
+
+
+      ### Security
+
+
+      - **The name of a stranger's node can no longer run code in your browser.** A node name
+      received from the mesh was put into the map, the Path Analyzer and the @mention list as it
+      came, so a name made for the purpose could act as you in mc-webui once you opened it there.
+      Names are now always shown as plain text. Please update; until then, be careful with
+      odd-looking names on the map and in the Path Analyzer.
+
+      - **In demo mode, searching no longer tells a visitor what is in messages they may not see.**
+      Messages with repeaters, room servers and sensors were left out of a visitor's results, but
+      still influenced them.
+
+
+      ### New
+
+
+      - **A major release is no longer installed by accident.** When the first number of the release
+      rises, such as 2.x to 3.0, the update window shows a warning with a link to the upgrade guide,
+      and **Update Now** works only after you tick a separate confirmation. The same happens when
+      the release number cannot be read from GitHub. On an installation from source, `update.sh`
+      (`mcupdate`) stops before it changes anything, unless you run it with `--major`. Nothing can
+      stop a `docker compose pull` you run yourself, or a tool such as Watchtower.
+
+      - **This version refuses to start on a database that 3.0 has converted.** Older versions start
+      on it as if nothing had happened, but with unusable saved passwords. Now the log says what is
+      wrong and how to go back, and the database is left untouched.
+
+      - **Observer: ready-made broker for MeshCore Analyzer EU, no login needed.** In Settings →
+      Observer → Add broker, pick **MeshCore Analyzer EU** from the new **Broker type** list and set
+      a location code (IATA). There is nothing else to type: the broker accepts a token your radio
+      signs with its own key (the private key never leaves the radio), and the app renews it daily.
+      Your observer then shows up on [meshcore-analyzer.eu](https://meshcore-analyzer.eu/). Requires
+      firmware that can sign on request.
+
+      - **Observer: ready-made broker for MarWoj Analyzer (CoreScope).** The same no-password login
+      for [analyzer.marwoj.net](https://analyzer.marwoj.net/). New nodes are accepted at once: pick
+      the preset, set a location code (IATA), and your packets appear on the analyzer.
+
+
+      ### Fixes
+
+
+      - **A page left open no longer downloads your whole contact list every minute.** The
+      private-messages panel, loaded even while it is closed, fetched every known contact again once
+      a minute and on each incoming private message. With about 5,000 contacts that was 1.9 MB a
+      minute, or 2.7 GB a day for each open page, also in a background tab and on a phone's mobile
+      data. It now fetches the list once, when the page opens, and again after you add a contact or
+      channel from a card. New messages arrive as quickly as before.
+
+      - **A browser left open no longer marks your messages as read behind your back.** The
+      private-messages panel stays loaded while it is closed, and it marked every new private
+      message from the last opened conversation as read the moment it arrived, so the unread badge
+      vanished on this and every other device. The open channel did the same in a background tab or
+      under a full-screen panel. Messages are now marked read only once you can see them: when you
+      open the panel, uncover the channel or return to the tab.
+
+      - **Icons and the live connection no longer break for good after a login prompt in front of
+      the app.** When a proxy with its own password (such as Basic Auth in Nginx Proxy Manager)
+      answered a request with "401 Unauthorized", the offline cache stored that answer in place of
+      the icon font or the live-update library, so icons showed as empty boxes and the app stayed on
+      "Connecting…" until the browser was restarted. Only real
+
+      …
   - version: v2.20.2
     name: mc-webui 2.20.2
     datetime: '2026-11-30T15:32:57Z'
@@ -877,66 +953,3 @@ releases:
       places they appear: the repeater list, the header of a repeater's management page, the picker
       for adding a repeater, and the current-path line in the path dialog. A repeater's coordinates
       also no longer get separated from their pin icon when the line wraps.
-  - version: v2.7.0
-    name: mc-webui 2.7.0
-    datetime: '2026-08-07T14:23:20Z'
-    url: https://github.com/MarekWo/mc-webui/releases/tag/v2.7.0
-    prerelease: false
-    notes: >-
-      ### Features
-
-
-      - **The device's Statistics tab now shows everything the device actually reports.** Open the
-      menu, pick **Device**, and switch to **Statistics**: until now it listed the battery, an error
-      counter, the number of packets sent, and then some counts out of mc-webui's own database —
-      while the `stats` command in the Console, reading exactly the same data from exactly the same
-      device, printed a good deal more. The reason was a plain mismatch of field names: the tab
-      asked the device for "uptime", "queue", "airtime" and "packets received" under names the
-      firmware does not use, so those rows quietly disappeared instead of showing up empty, and
-      nobody could tell the difference between a value the device withholds and a value the app
-      failed to ask for. All of them are back, and with them the ones that were never displayed at
-      all — **last RSSI**, **last SNR** and the **noise floor** (worth knowing: how loud the band is
-      where your node sits determines what it can still hear), the split of sent and received
-      packets into **flood** and **direct**, the count of **RX errors**, and **channel
-      utilization**, which is the share of the time since the last reboot that your radio spent
-      either transmitting or receiving. The tab is now laid out in four titled groups — System
-      Information, Radio Statistics, Packet Statistics and Database — the same grouping, in the same
-      order, with the same labels as the status view for a remote repeater under **My Repeaters**,
-      so the two read the same way. Airtime is shown as a duration (`8h 31m`) rather than a number
-      of minutes. Everything here except the Database group is counted from the last device reboot,
-      not for all time.
-
-
-      ### Fixes
-
-
-      - **The Path Analyzer map no longer shows raw HTML in its pop-ups.** Click a repeater on the
-      map — either a hop on the route or one of the amber candidates the analyzer offers where the
-      path is ambiguous — and the pop-up naming it ended the second line with the literal text
-      `<code>47</code>` instead of the repeater's hash in a monospaced box. Only the display was
-      affected; the hash itself was always correct.
-
-      - **A message you sent no longer loses the list of repeaters that heard it when something else
-      goes out at the same moment.** Your own messages find out which repeaters picked them up by
-      listening for their own echo coming back off the mesh a few seconds later — and while waiting,
-      the app could only keep track of one message at a time. Send a message and then press
-      **Resend** on an older one, or send two in quick succession, and the second action took over
-      that slot; when the first message's echo finally arrived it was filed as somebody else's
-      traffic. The message kept its text but never got its signal badge, its repeater list or its
-      **Analyzer** button, and nothing would bring them back. On the test server this affected
-      roughly one message in thirty. The app now keeps every recent send in mind at once, and
-      listens for five minutes instead of one, because repeats do sometimes arrive minutes after the
-      send. **Resend** repairs the damage too: a message with no badge could not be re-armed before
-      — re-arming needed exactly the packet identifier that was missing — so it is now recovered
-      from the copy of the packet the app keeps at send time. Press Resend on a badge-less message,
-      wait for a repeater to pick it up, and the badge appears. One thing this cannot fix: if no
-      repeater in range repeated your message at all, or the repeat was lost on the way, there is no
-      echo to hear and the badge stays empty — that is the radio, not the app.
-
-      - **Resending an old message now asks first.** **Resend** puts the exact same packet back on
-      the air, and repeaters normally recognise it and stay quiet — that is the whole point, it only
-      reaches the ones that missed it the first time. But a repeater only remembers packets it saw
-      recently, so past a certain age nothing recognises it any more and the message spreads across
-      the channel as if it were brand new: everyone sees it again, dated today. 
-
-      …
