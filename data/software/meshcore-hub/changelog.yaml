@@ -1,7 +1,40 @@
 source: github
 repo: ipnet-mesh/meshcore-hub
-updatedAt: '2027-01-01T23:28:48.171Z'
+updatedAt: '2027-01-02T05:18:27.027Z'
 releases:
+  - version: v0.23.1
+    name: v0.23.1
+    datetime: '2027-01-01T23:32:01Z'
+    url: https://github.com/ipnet-mesh/meshcore-hub/releases/tag/v0.23.1
+    prerelease: false
+    notes: >-
+      A small visual update to the main menu. If you already run v0.23.0, upgrading is optional.
+
+
+      ## ⚠️ Before you upgrade
+
+      - **From v0.23.0 or v0.22.0:** there are no migrations and no settings to change.
+
+      - **From v0.21.0 or earlier:** follow the [upgrade
+      guide](https://github.com/ipnet-mesh/meshcore-hub/blob/v0.23.1/docs/upgrading.md), including
+      backing up your database.
+
+
+      ## Highlights
+
+      - **Menu icons:** the Network, Activity and Community groups in the desktop menu now have
+      icons, like the links beside them.
+
+
+
+      ## What's Changed
+
+      * feat(web): add icons to the menu groups by @jinglemansweep in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/458
+
+
+
+      **Full Changelog**: https://github.com/ipnet-mesh/meshcore-hub/compare/v0.23.0...v0.23.1
   - version: v0.23.0
     name: v0.23.0
     datetime: '2027-01-01T23:13:15Z'
@@ -338,9 +371,3 @@ releases:
     url: https://github.com/ipnet-mesh/meshcore-hub/releases/tag/v0.15.7
     prerelease: false
     notes: "## What's Changed\r\n* fix(web): 2x2 dashboard charts on mobile landscape & path-node popover scroll by @jinglemansweep in https://github.com/ipnet-mesh/meshcore-hub/pull/295\r\n* chore(deps): update dependency daisyui to v5.6.13 by @renovate[bot] in https://github.com/ipnet-mesh/meshcore-hub/pull/294\r\n\r\n\r\n**Full Changelog**: https://github.com/ipnet-mesh/meshcore-hub/compare/v0.15.6...v0.15.7"
-  - version: v0.15.6
-    name: v0.15.6
-    datetime: '2026-07-03T23:13:52Z'
-    url: https://github.com/ipnet-mesh/meshcore-hub/releases/tag/v0.15.6
-    prerelease: false
-    notes: "## What's Changed\r\n* feat: persist path_hash_bytes column and add packet list filter by @jinglemansweep in https://github.com/ipnet-mesh/meshcore-hub/pull/293\r\n\r\n\r\n**Full Changelog**: https://github.com/ipnet-mesh/meshcore-hub/compare/v0.15.5...v0.15.6"
