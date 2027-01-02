@@ -1,7 +1,76 @@
 source: github
 repo: ipnet-mesh/meshcore-hub
-updatedAt: '2027-01-02T05:18:27.027Z'
+updatedAt: '2027-01-02T13:14:24.034Z'
 releases:
+  - version: v0.24.0
+    name: v0.24.0
+    datetime: '2027-01-02T11:08:54Z'
+    url: https://github.com/ipnet-mesh/meshcore-hub/releases/tag/v0.24.0
+    prerelease: false
+    notes: >-
+      Search the whole site, filter every list, and follow links between everything related.
+      Upgrading is recommended, as it also fixes a privacy problem with restricted channels.
+
+
+      ## ⚠️ Before you upgrade
+
+      - **No migrations or settings to change.**
+
+      - **Restricted channels:** filtering `GET /api/v1/packets` by sender could reveal who sent
+      packets on channels the viewer can't see. Those packets are now left out, so API clients using
+      that filter may get fewer results.
+
+
+      See the [upgrade
+      guide](https://github.com/ipnet-mesh/meshcore-hub/blob/v0.24.0/docs/upgrading.md#v0240) for
+      details.
+
+
+      ## Highlights
+
+      - **Site search:** find nodes, channels, members and packets from the top bar, or with Ctrl+K
+      or `/`.
+
+      - **Links everywhere:** packets, messages, adverts, nodes, channels and routes now link to
+      everything related to them.
+
+      - **Route pages:** each monitored route has its own page.
+
+      - **More filters:** dates on Messages, Adverts and Packets, text search on Messages, sender
+      and route type on Packets, and search on Repeaters, Channels, Members and Routes.
+
+      - **Shareable views:** map settings and the observer filter are part of the page address.
+
+      - **Easier lists:** filters in use can be removed one at a time, you can choose the page size,
+      and filtering no longer resets your sorting.
+
+      - **Faster Packets page,** several times quicker on busy sites.
+
+      - **Fixes:** direct messages show the sender's node name, and adverts record which node sent
+      the packet.
+
+
+
+      ## What's Changed
+
+      * fix: sender names, list filters and row links by @jinglemansweep in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/459
+
+      * feat: link every page to the things it mentions by @jinglemansweep in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/460
+
+      * feat: search the whole site, and filter every list by @jinglemansweep in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/461
+
+      * docs: prepare the v0.24.0 upgrade notes and guides by @jinglemansweep in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/462
+
+      * perf: load the Packets page faster by @jinglemansweep in
+      https://github.com/ipnet-mesh/meshcore-hub/pull/463
+
+
+
+      **Full Changelog**: https://github.com/ipnet-mesh/meshcore-hub/compare/v0.23.1...v0.24.0
   - version: v0.23.1
     name: v0.23.1
     datetime: '2027-01-01T23:32:01Z'
@@ -365,9 +434,3 @@ releases:
     url: https://github.com/ipnet-mesh/meshcore-hub/releases/tag/v0.15.8
     prerelease: false
     notes: "## What's Changed\r\n* Updated Observer Documentation/Examples by @jinglemansweep in https://github.com/ipnet-mesh/meshcore-hub/pull/296\r\n* feat: add packet breakdown charts to dashboard by @jinglemansweep in https://github.com/ipnet-mesh/meshcore-hub/pull/297\r\n\r\n\r\n**Full Changelog**: https://github.com/ipnet-mesh/meshcore-hub/compare/v0.15.7...v0.15.8"
-  - version: v0.15.7
-    name: v0.15.7
-    datetime: '2026-07-04T09:58:30Z'
-    url: https://github.com/ipnet-mesh/meshcore-hub/releases/tag/v0.15.7
-    prerelease: false
-    notes: "## What's Changed\r\n* fix(web): 2x2 dashboard charts on mobile landscape & path-node popover scroll by @jinglemansweep in https://github.com/ipnet-mesh/meshcore-hub/pull/295\r\n* chore(deps): update dependency daisyui to v5.6.13 by @renovate[bot] in https://github.com/ipnet-mesh/meshcore-hub/pull/294\r\n\r\n\r\n**Full Changelog**: https://github.com/ipnet-mesh/meshcore-hub/compare/v0.15.6...v0.15.7"
